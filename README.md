@@ -101,7 +101,7 @@ yes, 112 epochs for a 101M model is not Chinchilla. it will memorize. validation
 
 details worth knowing:
 
-- AMP on cuda: bf16 if `torch.cuda.is_bf16_supported()` (L4/A100), else fp16 with GradScaler (T4). CPU runs fp32 with AMP off.
+- AMP on cuda: bf16 only when the gpu natively supports it (compute capability >= 8, i.e. L4/A100), else fp16 with GradScaler (T4). `torch.cuda.is_bf16_supported()` alone returns True on T4 via software emulation since torch 2.3, which is slow. CPU runs fp32 with AMP off.
 - eval uses 20 fixed, evenly spaced windows per split (not random batches), so val numbers are comparable across steps and resumes.
 - checkpoints are written to a `.tmp` file then `os.replace`d. an interrupted run saves a resume checkpoint in `finally`.
 - resume restores weights, optimizer, scaler, step and `best_val`. it does not save RNG state, so a resumed run is not bit-identical to an uninterrupted one. lr at a resumed step is recomputed from the current step and current `MAX_STEPS`.

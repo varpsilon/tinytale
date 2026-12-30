@@ -2,7 +2,7 @@
 TinyTale training script.
 
 - Character-level GPT (~101M params) with AdamW + warmup/cosine LR schedule.
-- AMP on CUDA (bf16 when supported, otherwise fp16 with GradScaler).
+- AMP on CUDA (native bf16 on Ampere+, fp16 + GradScaler otherwise).
 - Fixed, evenly spaced evaluation windows for comparable val loss.
 - Atomic checkpoints, separate best-by-val checkpoint, full resume state.
 """
@@ -51,10 +51,17 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 use_amp = device == "cuda"
 amp_dtype = torch.float16
 if use_amp:
+    # torch.cuda.is_bf16_supported() returns True on T4 since torch 2.3
+    # (software emulation), which is far slower than fp16 tensor cores.
+    # Only use bf16 when the GPU natively supports it (compute capability >= 8).
     try:
-        amp_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        native_bf16 = (
+            torch.cuda.is_bf16_supported()
+            and torch.cuda.get_device_capability()[0] >= 8
+        )
     except Exception:
-        amp_dtype = torch.float16
+        native_bf16 = False
+    amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
     torch.backends.cudnn.benchmark = True  # fixed shapes on CUDA
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.set_float32_matmul_precision("high")
