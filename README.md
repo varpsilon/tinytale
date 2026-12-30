@@ -137,7 +137,7 @@ on a two-gpu box (kaggle T4 x2) use both gpus with DDP. the global batch stays 3
 python3 -m torch.distributed.run --standalone --nproc_per_node=2 train.py
 ```
 
-training speed notes: T4 runs fp16 + GradScaler (not emulated bf16), the dataset lives on the gpu, eval runs all 20 windows in one batched forward per split, and DDP averages gradients across both gpus. resume from either a single-gpu or DDP checkpoint.
+training speed notes: T4 runs fp16 + GradScaler (not emulated bf16), the dataset lives on the gpu, eval runs all 20 windows in one batched forward per split, and DDP averages gradients across both gpus. on cuda the model is compiled with `torch.compile` (default mode, warmup checked with eager fallback) and DDP gradients are compressed to bf16 (fp16 fallback) for the all-reduce. disable with `TORCH_COMPILE=0` or `DDP_COMPRESS=0`; pick a compile mode with `TORCH_COMPILE_MODE=...`. resume from either a single-gpu or DDP checkpoint.
 
 full rebuild from raw books (only needed if you change cleaning/splitting/tokenizer):
 

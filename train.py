@@ -75,6 +75,18 @@ if BATCH_SIZE % WORLD_SIZE != 0:
     )
 LOCAL_BATCH_SIZE = BATCH_SIZE // WORLD_SIZE
 
+
+def env_flag(name, default):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() not in ("0", "false", "no", "off")
+
+
+COMPILE_REQUESTED = env_flag("TORCH_COMPILE", USE_CUDA)
+COMPILE_MODE = os.environ.get("TORCH_COMPILE_MODE", "default")
+COMPRESS_GRADIENTS = env_flag("DDP_COMPRESS", WORLD_SIZE > 1)
+
 set_seed(config.SEED)
 
 use_amp = USE_CUDA
@@ -218,13 +230,15 @@ def lr_for_step(step):
     return config.MIN_LR + (config.LEARNING_RATE - config.MIN_LR) * cosine
 
 
+BATCH_OFFSETS = torch.arange(BLOCK_SIZE + 1, device=device)
+
+
 def get_batch(data):
     # Data lives on the GPU already; gather all windows with one indexing op.
     starts = torch.randint(
         len(data) - BLOCK_SIZE, (LOCAL_BATCH_SIZE,), device=device
     )
-    offsets = torch.arange(BLOCK_SIZE + 1, device=device)
-    idx = starts.unsqueeze(1) + offsets.unsqueeze(0)
+    idx = starts.unsqueeze(1) + BATCH_OFFSETS.unsqueeze(0)
     batch = data[idx]
     return batch[:, :-1].contiguous(), batch[:, 1:].contiguous()
 
@@ -345,6 +359,49 @@ if CHECKPOINT.exists():
             if IS_MAIN:
                 print(f"Warning: legacy checkpoint mismatch ({e}); starting from scratch.")
 
+compile_active = False
+compress_name = None
+train_model = raw_model
+
+if COMPILE_REQUESTED:
+    if IS_MAIN:
+        print(f"Compiling model (mode={COMPILE_MODE}) — one-time warmup...", flush=True)
+    try:
+        train_model = torch.compile(
+            raw_model, mode=COMPILE_MODE, dynamic=False
+        )
+        # Trigger compilation and backward once outside DDP, then discard grads.
+        # Weights and optimizer state are untouched; RNG is reseeded after.
+        raw_model.train()
+        optimizer.zero_grad(set_to_none=True)
+        xw, yw = get_batch(train_data)
+        with autocast_context():
+            logits_w = train_model(xw)
+            loss_w = F.cross_entropy(
+                logits_w.view(-1, logits_w.size(-1)), yw.view(-1)
+            )
+        if needs_scaler:
+            scaler.scale(loss_w).backward()
+        else:
+            loss_w.backward()
+        optimizer.zero_grad(set_to_none=True)
+        compile_active = True
+        if IS_MAIN:
+            print("Compile warmup OK.", flush=True)
+    except Exception as e:
+        if IS_MAIN:
+            print(
+                f"torch.compile failed ({type(e).__name__}: {e}); using eager.",
+                flush=True,
+            )
+        try:
+            torch._dynamo.reset()
+        except Exception:
+            pass
+        train_model = raw_model
+        optimizer.zero_grad(set_to_none=True)
+        compile_active = False
+
 if WORLD_SIZE > 1:
     # Data-parallel across GPUs. Each rank gets its own random stream below;
     # gradients are averaged, matching the single-GPU batch math.
@@ -353,14 +410,36 @@ if WORLD_SIZE > 1:
     if USE_CUDA:
         ddp_kwargs["device_ids"] = [LOCAL_RANK]
     try:
-        model = torch.nn.parallel.DistributedDataParallel(raw_model, **ddp_kwargs)
+        model = torch.nn.parallel.DistributedDataParallel(train_model, **ddp_kwargs)
     except (TypeError, RuntimeError):
         model = torch.nn.parallel.DistributedDataParallel(
-            raw_model, device_ids=([LOCAL_RANK] if USE_CUDA else None)
+            train_model, device_ids=([LOCAL_RANK] if USE_CUDA else None)
         )
-    set_seed(config.SEED + RANK)
+    if COMPRESS_GRADIENTS:
+        try:
+            from torch.distributed.algorithms.ddp_comm_hooks import (
+                default_hooks as ddp_hooks,
+            )
+
+            for hook_name in ("bf16_compress_hook", "fp16_compress_hook"):
+                hook = getattr(ddp_hooks, hook_name, None)
+                if hook is None:
+                    continue
+                try:
+                    model.register_comm_hook(None, hook)
+                    compress_name = hook_name.split("_")[0]
+                    break
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        if compress_name is None and IS_MAIN:
+            print("DDP gradient compression unavailable; using fp32 grads.")
 else:
-    model = raw_model
+    model = train_model
+
+# Reset RNG after compile warmup so data/dropout streams are fresh per rank.
+set_seed(config.SEED + RANK)
 
 n_params = sum(p.numel() for p in raw_model.parameters())
 if USE_CUDA:
@@ -380,6 +459,8 @@ if IS_MAIN:
         f"optimizer: {'AdamW fused' if optimizer_fused else 'AdamW'} | "
         f"amp: {'on' if use_amp else 'off'}"
         + (f" ({str(amp_dtype).split('.')[-1]})" if use_amp else "")
+        + f" | compile: {COMPILE_MODE if compile_active else 'off'}"
+        + f" | ddp grad: {compress_name or 'fp32'}"
         + f" | grad clip: {config.GRAD_CLIP} | batch {BATCH_SIZE}"
         f" ({LOCAL_BATCH_SIZE}/gpu) | block {BLOCK_SIZE} | "
         f"steps {start_step}->{MAX_STEPS} | "
