@@ -3,6 +3,10 @@ TinyTale training script.
 
 - Character-level GPT (~101M params) with AdamW + warmup/cosine LR schedule.
 - AMP on CUDA (native bf16 on Ampere+, fp16 + GradScaler otherwise).
+- Runs on one GPU by default, or both GPUs with:
+    python3 -m torch.distributed.run --standalone --nproc_per_node=2 train.py
+  (DDP splits each batch across GPUs; same effective batch and math).
+- Base data stays on the GPU; eval windows run as one batched forward.
 - Fixed, evenly spaced evaluation windows for comparable val loss.
 - Atomic checkpoints, separate best-by-val checkpoint, full resume state.
 """
@@ -14,6 +18,7 @@ import random
 import time
 
 import torch
+import torch.distributed as dist
 import torch.nn.functional as F
 
 import config
@@ -44,11 +49,35 @@ def set_seed(seed):
         torch.cuda.manual_seed_all(seed)
 
 
+# ---- device / distributed / mixed precision setup -----------------------
+WORLD_SIZE = int(os.environ.get("WORLD_SIZE", "1"))
+RANK = int(os.environ.get("RANK", "0"))
+LOCAL_RANK = int(os.environ.get("LOCAL_RANK", "0"))
+IS_MAIN = RANK == 0
+USE_CUDA = torch.cuda.is_available()
+
+if USE_CUDA:
+    torch.cuda.set_device(LOCAL_RANK)
+    device = f"cuda:{LOCAL_RANK}"
+else:
+    device = "cpu"
+
+if WORLD_SIZE > 1:
+    dist.init_process_group(
+        backend="nccl" if USE_CUDA else "gloo",
+        rank=RANK,
+        world_size=WORLD_SIZE,
+    )
+
+if BATCH_SIZE % WORLD_SIZE != 0:
+    raise ValueError(
+        f"BATCH_SIZE ({BATCH_SIZE}) must be divisible by WORLD_SIZE ({WORLD_SIZE})."
+    )
+LOCAL_BATCH_SIZE = BATCH_SIZE // WORLD_SIZE
+
 set_seed(config.SEED)
 
-# ---- device / mixed precision setup -------------------------------------
-device = "cuda" if torch.cuda.is_available() else "cpu"
-use_amp = device == "cuda"
+use_amp = USE_CUDA
 amp_dtype = torch.float16
 if use_amp:
     # torch.cuda.is_bf16_supported() returns True on T4 since torch 2.3
@@ -64,6 +93,7 @@ if use_amp:
     amp_dtype = torch.bfloat16 if native_bf16 else torch.float16
     torch.backends.cudnn.benchmark = True  # fixed shapes on CUDA
     torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = True
     torch.set_float32_matmul_precision("high")
 
 # bf16 needs no loss scaler; fp16 does.
@@ -126,8 +156,8 @@ if tok.decode(train_ids) != train_text or tok.decode(val_ids) != val_text:
         "Tokenizer produced OOV tokens on train/val data. Rebuild tokenizer/vocab.json."
     )
 
-train_data = torch.tensor(train_ids, dtype=torch.long)
-val_data = torch.tensor(val_ids, dtype=torch.long)
+train_data = torch.tensor(train_ids, dtype=torch.long).to(device)
+val_data = torch.tensor(val_ids, dtype=torch.long).to(device)
 if len(train_data) <= BLOCK_SIZE or len(val_data) <= BLOCK_SIZE:
     raise ValueError("Dataset split is too small for the configured BLOCK_SIZE.")
 
@@ -140,6 +170,7 @@ model = GPT(
     config.N_LAYER,
     config.DROPOUT,
 ).to(device)
+raw_model = model
 
 # Decoupled weight decay on weight matrices only; biases and LayerNorm stay
 # undecayed (standard transformer training practice).
@@ -149,14 +180,16 @@ param_groups = [
     {"params": decay_params, "weight_decay": config.WEIGHT_DECAY},
     {"params": no_decay_params, "weight_decay": 0.0},
 ]
+optimizer_fused = False
 try:
     # fused AdamW is faster on CUDA; CPU keeps the default path.
     optimizer = torch.optim.AdamW(
         param_groups,
         lr=config.LEARNING_RATE,
         betas=config.BETAS,
-        fused=(device == "cuda"),
+        fused=USE_CUDA,
     )
+    optimizer_fused = USE_CUDA
 except (TypeError, RuntimeError):
     optimizer = torch.optim.AdamW(
         param_groups, lr=config.LEARNING_RATE, betas=config.BETAS
@@ -186,10 +219,14 @@ def lr_for_step(step):
 
 
 def get_batch(data):
-    starts = torch.randint(len(data) - BLOCK_SIZE, (BATCH_SIZE,))
-    x = torch.stack([data[i:i + BLOCK_SIZE] for i in starts])
-    y = torch.stack([data[i + 1:i + 1 + BLOCK_SIZE] for i in starts])
-    return x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+    # Data lives on the GPU already; gather all windows with one indexing op.
+    starts = torch.randint(
+        len(data) - BLOCK_SIZE, (LOCAL_BATCH_SIZE,), device=device
+    )
+    offsets = torch.arange(BLOCK_SIZE + 1, device=device)
+    idx = starts.unsqueeze(1) + offsets.unsqueeze(0)
+    batch = data[idx]
+    return batch[:, :-1].contiguous(), batch[:, 1:].contiguous()
 
 
 def build_eval_batches(data):
@@ -200,12 +237,9 @@ def build_eval_batches(data):
         starts = [0]
     else:
         starts = [int(round(i * max_start / (n - 1))) for i in range(n)]
-    batches = []
-    for start in starts:
-        x = data[start:start + BLOCK_SIZE]
-        y = data[start + 1:start + 1 + BLOCK_SIZE]
-        batches.append((x.unsqueeze(0).to(device), y.unsqueeze(0).to(device)))
-    return batches
+    xs = torch.stack([data[start:start + BLOCK_SIZE] for start in starts])
+    ys = torch.stack([data[start + 1:start + 1 + BLOCK_SIZE] for start in starts])
+    return xs, ys
 
 
 eval_batches = {
@@ -219,24 +253,23 @@ def estimate_loss():
     was_training = model.training
     model.eval()
     losses = {}
-    for name, batches in eval_batches.items():
-        total = 0.0
-        for x, y in batches:
-            with autocast_context():
-                logits = model(x)
-                loss = F.cross_entropy(
-                    logits.view(-1, logits.size(-1)), y.view(-1)
-                )
-            total += loss.item()
-        losses[name] = total / len(batches)
+    for name, (x, y) in eval_batches.items():
+        with autocast_context():
+            logits = model(x)
+            loss = F.cross_entropy(
+                logits.view(-1, logits.size(-1)), y.view(-1)
+            )
+        losses[name] = loss.item()
     if was_training:
         model.train()
     return losses
 
 
 def save_resume(step, best_val):
+    if not IS_MAIN:
+        return
     state = {
-        "model": model.state_dict(),
+        "model": raw_model.state_dict(),
         "optimizer": optimizer.state_dict(),
         "step": step,
         "best_val": best_val,
@@ -249,8 +282,10 @@ def save_resume(step, best_val):
 
 
 def save_best(step, val_loss):
+    if not IS_MAIN:
+        return
     state = {
-        "model": model.state_dict(),
+        "model": raw_model.state_dict(),
         "step": step,
         "val_loss": val_loss,
         "config": model_config,
@@ -268,57 +303,94 @@ if CHECKPOINT.exists():
     saved = torch_load(CHECKPOINT, device)
     if isinstance(saved, dict) and "model" in saved:
         try:
-            model.load_state_dict(saved["model"])
+            raw_model.load_state_dict(saved["model"])
         except RuntimeError as e:
-            print(f"Warning: checkpoint model mismatch ({e}); starting from scratch.")
+            if IS_MAIN:
+                print(f"Warning: checkpoint model mismatch ({e}); starting from scratch.")
         else:
             if "optimizer" in saved:
                 try:
                     optimizer.load_state_dict(saved["optimizer"])
                 except (KeyError, ValueError) as e:
-                    print(f"Warning: could not restore optimizer ({e}).")
+                    if IS_MAIN:
+                        print(f"Warning: could not restore optimizer ({e}).")
             if needs_scaler and "scaler" in saved:
                 try:
                     scaler.load_state_dict(saved["scaler"])
                 except (KeyError, ValueError) as e:
-                    print(f"Warning: could not restore scaler ({e}).")
+                    if IS_MAIN:
+                        print(f"Warning: could not restore scaler ({e}).")
             start_step = int(saved.get("step", 0))
             best_val = float(saved.get("best_val", float("inf")))
             last_saved_step = start_step
-            print(
-                f"Resumed from step {start_step} "
-                f"(best val {best_val:.4f})"
-            )
+            if IS_MAIN:
+                print(
+                    f"Resumed from step {start_step} "
+                    f"(best val {best_val:.4f})"
+                )
     elif isinstance(saved, dict) and "state_dict" in saved:
         try:
-            model.load_state_dict(saved["state_dict"])
-            print("Loaded legacy weights (starting at step 0).")
+            raw_model.load_state_dict(saved["state_dict"])
+            if IS_MAIN:
+                print("Loaded legacy weights (starting at step 0).")
         except RuntimeError as e:
-            print(f"Warning: legacy checkpoint mismatch ({e}); starting from scratch.")
+            if IS_MAIN:
+                print(f"Warning: legacy checkpoint mismatch ({e}); starting from scratch.")
     elif isinstance(saved, dict):
         try:
-            model.load_state_dict(saved)
-            print("Loaded legacy weights (starting at step 0).")
+            raw_model.load_state_dict(saved)
+            if IS_MAIN:
+                print("Loaded legacy weights (starting at step 0).")
         except RuntimeError as e:
-            print(f"Warning: legacy checkpoint mismatch ({e}); starting from scratch.")
+            if IS_MAIN:
+                print(f"Warning: legacy checkpoint mismatch ({e}); starting from scratch.")
 
-n_params = sum(p.numel() for p in model.parameters())
-print(
-    f"config OK | vocab {len(tok)} | params {n_params:,} | "
-    f"train chars {len(train_text):,} | val chars {len(val_text):,}"
-)
-print(
-    f"device: {device} | amp: {'on' if use_amp else 'off'}"
-    + (f" ({str(amp_dtype).split('.')[-1]})" if use_amp else "")
-    + f" | grad clip: {config.GRAD_CLIP} | batch {BATCH_SIZE} | "
-    f"block {BLOCK_SIZE} | steps {start_step}->{MAX_STEPS} | "
-    f"lr {config.LEARNING_RATE:g}->{config.MIN_LR:g} | "
-    f"warmup {config.WARMUP_STEPS} | wd {config.WEIGHT_DECAY}"
-)
+if WORLD_SIZE > 1:
+    # Data-parallel across GPUs. Each rank gets its own random stream below;
+    # gradients are averaged, matching the single-GPU batch math.
+    raw_model.train()
+    ddp_kwargs = {"gradient_as_bucket_view": True}
+    if USE_CUDA:
+        ddp_kwargs["device_ids"] = [LOCAL_RANK]
+    try:
+        model = torch.nn.parallel.DistributedDataParallel(raw_model, **ddp_kwargs)
+    except (TypeError, RuntimeError):
+        model = torch.nn.parallel.DistributedDataParallel(
+            raw_model, device_ids=([LOCAL_RANK] if USE_CUDA else None)
+        )
+    set_seed(config.SEED + RANK)
+else:
+    model = raw_model
+
+n_params = sum(p.numel() for p in raw_model.parameters())
+if USE_CUDA:
+    gpu_index = LOCAL_RANK if WORLD_SIZE > 1 else 0
+    gpu_name = torch.cuda.get_device_name(gpu_index)
+    gpu_cap = torch.cuda.get_device_capability(gpu_index)
+    gpu_info = f"{gpu_name} sm{gpu_cap[0]}{gpu_cap[1]}"
+else:
+    gpu_info = "cpu"
+if IS_MAIN:
+    print(
+        f"config OK | vocab {len(tok)} | params {n_params:,} | "
+        f"train chars {len(train_text):,} | val chars {len(val_text):,}"
+    )
+    print(
+        f"device: {device} ({gpu_info}) | world: {WORLD_SIZE} | "
+        f"optimizer: {'AdamW fused' if optimizer_fused else 'AdamW'} | "
+        f"amp: {'on' if use_amp else 'off'}"
+        + (f" ({str(amp_dtype).split('.')[-1]})" if use_amp else "")
+        + f" | grad clip: {config.GRAD_CLIP} | batch {BATCH_SIZE}"
+        f" ({LOCAL_BATCH_SIZE}/gpu) | block {BLOCK_SIZE} | "
+        f"steps {start_step}->{MAX_STEPS} | "
+        f"lr {config.LEARNING_RATE:g}->{config.MIN_LR:g} | "
+        f"warmup {config.WARMUP_STEPS} | wd {config.WEIGHT_DECAY}"
+    )
 
 if start_step == 0:
     losses = estimate_loss()
-    print(f"step 0: train {losses['train']:.4f} | val {losses['val']:.4f}")
+    if IS_MAIN:
+        print(f"step 0: train {losses['train']:.4f} | val {losses['val']:.4f}")
     if losses["val"] < best_val:
         best_val = losses["val"]
         save_best(0, best_val)
@@ -363,11 +435,12 @@ try:
                 best_val = losses["val"]
                 save_best(completed_step, best_val)
             elapsed = time.perf_counter() - start_time
-            print(
-                f"step {completed_step}: train {losses['train']:.4f} | "
-                f"val {losses['val']:.4f} | best {best_val:.4f} | "
-                f"lr {lr_for_step(completed_step):.2e} | {elapsed:.1f}s"
-            )
+            if IS_MAIN:
+                print(
+                    f"step {completed_step}: train {losses['train']:.4f} | "
+                    f"val {losses['val']:.4f} | best {best_val:.4f} | "
+                    f"lr {lr_for_step(completed_step):.2e} | {elapsed:.1f}s"
+                )
             if completed_step % SAVE_INTERVAL == 0 or completed_step == MAX_STEPS:
                 save_resume(completed_step, best_val)
                 last_saved_step = completed_step
@@ -375,17 +448,27 @@ try:
             loss_count = 0
         elif completed_step % LOG_INTERVAL == 0:
             avg = (loss_sum / max(1, loss_count)).item()
-            print(
-                f"step {completed_step}: loss {avg:.4f} | lr {lr:.2e} | "
-                f"{time.perf_counter() - start_time:.1f}s"
-            )
+            if IS_MAIN:
+                print(
+                    f"step {completed_step}: loss {avg:.4f} | lr {lr:.2e} | "
+                    f"{time.perf_counter() - start_time:.1f}s"
+                )
             loss_sum = torch.zeros((), device=device)
             loss_count = 0
 except KeyboardInterrupt:
-    print("\nInterrupted — saving resume checkpoint...")
+    if IS_MAIN:
+        print("\nInterrupted — saving resume checkpoint...")
 finally:
     if completed_step != last_saved_step:
         save_resume(completed_step, best_val)
 
-print(f"Resume checkpoint: {CHECKPOINT}")
-print(f"Best checkpoint:   {BEST_CHECKPOINT}")
+if IS_MAIN:
+    print(f"Resume checkpoint: {CHECKPOINT}")
+    print(f"Best checkpoint:   {BEST_CHECKPOINT}")
+
+if dist.is_initialized():
+    try:
+        dist.barrier()
+    except Exception:
+        pass
+    dist.destroy_process_group()

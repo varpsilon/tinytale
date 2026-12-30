@@ -131,6 +131,14 @@ python3 train.py
 python3 generate.py "Once upon a time" 500 0.8 40
 ```
 
+on a two-gpu box (kaggle T4 x2) use both gpus with DDP. the global batch stays 32 (16 per gpu), so the math matches the single-gpu run and checkpoints are compatible:
+
+```bash
+python3 -m torch.distributed.run --standalone --nproc_per_node=2 train.py
+```
+
+training speed notes: T4 runs fp16 + GradScaler (not emulated bf16), the dataset lives on the gpu, eval runs all 20 windows in one batched forward per split, and DDP averages gradients across both gpus. resume from either a single-gpu or DDP checkpoint.
+
 full rebuild from raw books (only needed if you change cleaning/splitting/tokenizer):
 
 ```bash
