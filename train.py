@@ -112,7 +112,7 @@ scaler = make_grad_scaler()
 
 def autocast_context():
     return torch.autocast(
-        device_type="cuda" if device == "cuda" else "cpu",
+        device_type="cuda" if USE_CUDA else "cpu",
         dtype=amp_dtype,
         enabled=use_amp,
     )
