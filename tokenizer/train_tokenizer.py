@@ -14,7 +14,9 @@ train_text = TRAIN_FILE.read_text(encoding="utf-8")
 val_text = VAL_FILE.read_text(encoding="utf-8")
 
 tok = Tokenizer()
-tok.build(train_text)
+# Build vocab from the full processed dataset (train + val), not just the
+# training split, so validation characters never fall back to <unk>.
+tok.build(Path("data/processed/combined.txt").read_text(encoding="utf-8"))
 tok.save(VOCAB_FILE)
 
 print("Tokenizer built!")

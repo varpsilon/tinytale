@@ -1,0 +1,2573 @@
+{
+  "total_chars": 2440794,
+  "total_words": 463511,
+  "stories": 502,
+  "books": [
+    {
+      "file": "grimm.txt",
+      "title": "Grimm's Fairy Tales",
+      "chars": 467356,
+      "words": 89307,
+      "stories": [
+        {
+          "title": "THE FROG-KING; OR, IRON HENRY",
+          "start": 21,
+          "end": 7321
+        },
+        {
+          "title": "THE WOLF AND THE SEVEN LITTLE KIDS",
+          "start": 7321,
+          "end": 13025
+        },
+        {
+          "title": "RAPUNZEL",
+          "start": 13025,
+          "end": 20279
+        },
+        {
+          "title": "LITTLE BROTHER AND LITTLE SISTER",
+          "start": 20279,
+          "end": 32595
+        },
+        {
+          "title": "THE STAR-MONEY",
+          "start": 32595,
+          "end": 34268
+        },
+        {
+          "title": "THE FISHERMAN AND HIS WIFE",
+          "start": 34268,
+          "end": 49881
+        },
+        {
+          "title": "THE WHITE SNAKE",
+          "start": 49881,
+          "end": 58206
+        },
+        {
+          "title": "HAENSEL AND GRETHEL",
+          "start": 58206,
+          "end": 72383
+        },
+        {
+          "title": "THE SEVEN RAVENS",
+          "start": 72383,
+          "end": 77244
+        },
+        {
+          "title": "ASH-MAIDEN",
+          "start": 77244,
+          "end": 91077
+        },
+        {
+          "title": "THE ELVES AND THE SHOEMAKER",
+          "start": 91077,
+          "end": 94496
+        },
+        {
+          "title": "THE THREE BROTHERS",
+          "start": 94496,
+          "end": 97937
+        },
+        {
+          "title": "LITTLE TABLE SET THYSELF, GOLD-ASS, AND CUDGEL OUT OF THE SACK",
+          "start": 97937,
+          "end": 118158
+        },
+        {
+          "title": "IRON JOHN",
+          "start": 118158,
+          "end": 134424
+        },
+        {
+          "title": "CLEVER ELSIE",
+          "start": 134424,
+          "end": 141229
+        },
+        {
+          "title": "THE BREMEN TOWN-MUSICIANS",
+          "start": 141229,
+          "end": 147806
+        },
+        {
+          "title": "THE SIX SWANS",
+          "start": 147806,
+          "end": 157996
+        },
+        {
+          "title": "THE POOR MILLER'S BOY AND THE CAT",
+          "start": 157996,
+          "end": 165149
+        },
+        {
+          "title": "LITTLE RED-CAP",
+          "start": 165149,
+          "end": 170952
+        },
+        {
+          "title": "KING THRUSHBEARD",
+          "start": 170952,
+          "end": 179502
+        },
+        {
+          "title": "THE GOLD-CHILDREN",
+          "start": 179502,
+          "end": 189405
+        },
+        {
+          "title": "LITTLE SNOW-WHITE",
+          "start": 189405,
+          "end": 205623
+        },
+        {
+          "title": "RUMPELSTILTSKIN",
+          "start": 205623,
+          "end": 211226
+        },
+        {
+          "title": "LITTLE BRIAR-ROSE",
+          "start": 211226,
+          "end": 218147
+        },
+        {
+          "title": "THE THREE LITTLE MEN IN THE WOOD",
+          "start": 218147,
+          "end": 226035
+        },
+        {
+          "title": "THE GOLDEN BIRD",
+          "start": 226035,
+          "end": 241266
+        },
+        {
+          "title": "THE QUEEN BEE",
+          "start": 241266,
+          "end": 245503
+        },
+        {
+          "title": "BIRD-FOUND",
+          "start": 245503,
+          "end": 250145
+        },
+        {
+          "title": "THE GOLDEN GOOSE",
+          "start": 250145,
+          "end": 255722
+        },
+        {
+          "title": "MOTHER HOLLE",
+          "start": 255722,
+          "end": 261434
+        },
+        {
+          "title": "THE TWO TRAVELERS",
+          "start": 261434,
+          "end": 282869
+        },
+        {
+          "title": "JORINDA AND JORINGEL",
+          "start": 282869,
+          "end": 287739
+        },
+        {
+          "title": "HOW SIX MEN GOT ON IN THE WORLD",
+          "start": 287739,
+          "end": 298395
+        },
+        {
+          "title": "THE GOOSE-GIRL",
+          "start": 298395,
+          "end": 309938
+        },
+        {
+          "title": "THE SINGING, SOARING LARK",
+          "start": 309938,
+          "end": 321953
+        },
+        {
+          "title": "DOCTOR KNOWALL",
+          "start": 321953,
+          "end": 325089
+        },
+        {
+          "title": "THE BLUE LIGHT",
+          "start": 325089,
+          "end": 334166
+        },
+        {
+          "title": "THE SPINDLE, THE SHUTTLE, AND THE NEEDLE",
+          "start": 334166,
+          "end": 339996
+        },
+        {
+          "title": "THE THREE LUCK-CHILDREN",
+          "start": 339996,
+          "end": 345105
+        },
+        {
+          "title": "THE DONKEY CABBAGES",
+          "start": 345105,
+          "end": 358484
+        },
+        {
+          "title": "CLEVER HANS",
+          "start": 358484,
+          "end": 363859
+        },
+        {
+          "title": "THE IRON STOVE",
+          "start": 363859,
+          "end": 375155
+        },
+        {
+          "title": "SWEET PORRIDGE",
+          "start": 375155,
+          "end": 376427
+        },
+        {
+          "title": "SNOW-WHITE AND ROSE-RED",
+          "start": 376427,
+          "end": 389243
+        },
+        {
+          "title": "THE HEDGE-KING",
+          "start": 389243,
+          "end": 394773
+        },
+        {
+          "title": "ONE-EYE, TWO-EYES, AND THREE-EYES",
+          "start": 394773,
+          "end": 408950
+        },
+        {
+          "title": "THE GOOSE-GIRL AT THE WELL",
+          "start": 408950,
+          "end": 428372
+        },
+        {
+          "title": "THE SHOES THAT WERE DANCED TO PIECES",
+          "start": 428372,
+          "end": 435883
+        },
+        {
+          "title": "THE NIX OF THE MILL-POND",
+          "start": 435883,
+          "end": 447119
+        },
+        {
+          "title": "THE LITTLE HOUSE IN THE WOOD",
+          "start": 447119,
+          "end": 456930
+        },
+        {
+          "title": "MAID MALEEN",
+          "start": 456930,
+          "end": 467377
+        }
+      ]
+    },
+    {
+      "file": "andersen.txt",
+      "title": "Andersen's Fairy Tales",
+      "chars": 298294,
+      "words": 55330,
+      "stories": [
+        {
+          "title": "The Emperor's New Clothes",
+          "start": 467403,
+          "end": 477879
+        },
+        {
+          "title": "The Swineherd",
+          "start": 477879,
+          "end": 486020
+        },
+        {
+          "title": "The Real Princess",
+          "start": 486020,
+          "end": 488219
+        },
+        {
+          "title": "The Shoes of Fortune",
+          "start": 488219,
+          "end": 558605
+        },
+        {
+          "title": "The Fir Tree",
+          "start": 558605,
+          "end": 575827
+        },
+        {
+          "title": "The Snow Queen",
+          "start": 575827,
+          "end": 639525
+        },
+        {
+          "title": "The Leap-Frog",
+          "start": 639525,
+          "end": 643158
+        },
+        {
+          "title": "The Elderbush",
+          "start": 643158,
+          "end": 659214
+        },
+        {
+          "title": "The Bell",
+          "start": 659214,
+          "end": 669953
+        },
+        {
+          "title": "The Old House",
+          "start": 669953,
+          "end": 685866
+        },
+        {
+          "title": "The Happy Family",
+          "start": 685866,
+          "end": 692788
+        },
+        {
+          "title": "The Story of a Mother",
+          "start": 692788,
+          "end": 702985
+        },
+        {
+          "title": "The False Collar",
+          "start": 702985,
+          "end": 707612
+        },
+        {
+          "title": "The Shadow",
+          "start": 707612,
+          "end": 733922
+        },
+        {
+          "title": "The Little Match Girl",
+          "start": 733922,
+          "end": 739424
+        },
+        {
+          "title": "The Dream of Little Tuk",
+          "start": 739424,
+          "end": 749540
+        },
+        {
+          "title": "The Naughty Boy",
+          "start": 749540,
+          "end": 753872
+        },
+        {
+          "title": "The Red Shoes",
+          "start": 753872,
+          "end": 765697
+        }
+      ]
+    },
+    {
+      "file": "aesop.txt",
+      "title": "Aesop's Fables",
+      "chars": 195893,
+      "words": 38024,
+      "stories": [
+        {
+          "title": "THE FOX AND THE GRAPES",
+          "start": 765715,
+          "end": 766135
+        },
+        {
+          "title": "THE GOOSE THAT LAID THE GOLDEN EGGS",
+          "start": 766135,
+          "end": 766717
+        },
+        {
+          "title": "THE CAT AND THE MICE",
+          "start": 766717,
+          "end": 767647
+        },
+        {
+          "title": "THE MISCHIEVOUS DOG",
+          "start": 767647,
+          "end": 768258
+        },
+        {
+          "title": "THE CHARCOAL-BURNER AND THE FULLER",
+          "start": 768258,
+          "end": 768864
+        },
+        {
+          "title": "THE MICE IN COUNCIL",
+          "start": 768864,
+          "end": 769605
+        },
+        {
+          "title": "THE BAT AND THE WEASELS",
+          "start": 769605,
+          "end": 770344
+        },
+        {
+          "title": "THE DOG AND THE SOW",
+          "start": 770344,
+          "end": 770595
+        },
+        {
+          "title": "THE FOX AND THE CROW",
+          "start": 770595,
+          "end": 771278
+        },
+        {
+          "title": "THE HORSE AND THE GROOM",
+          "start": 771278,
+          "end": 771675
+        },
+        {
+          "title": "THE WOLF AND THE LAMB",
+          "start": 771675,
+          "end": 772421
+        },
+        {
+          "title": "THE PEACOCK AND THE CRANE",
+          "start": 772421,
+          "end": 772805
+        },
+        {
+          "title": "THE CAT AND THE BIRDS",
+          "start": 772805,
+          "end": 773228
+        },
+        {
+          "title": "THE SPENDTHRIFT AND THE SWALLOW",
+          "start": 773228,
+          "end": 773784
+        },
+        {
+          "title": "THE OLD WOMAN AND THE DOCTOR",
+          "start": 773784,
+          "end": 775077
+        },
+        {
+          "title": "THE MOON AND HER MOTHER",
+          "start": 775077,
+          "end": 775334
+        },
+        {
+          "title": "MERCURY AND THE WOODMAN",
+          "start": 775334,
+          "end": 776985
+        },
+        {
+          "title": "THE ASS, THE FOX, AND THE LION",
+          "start": 776985,
+          "end": 777925
+        },
+        {
+          "title": "THE LION AND THE MOUSE",
+          "start": 777925,
+          "end": 778843
+        },
+        {
+          "title": "THE CROW AND THE PITCHER",
+          "start": 778843,
+          "end": 779348
+        },
+        {
+          "title": "THE BOYS AND THE FROGS",
+          "start": 779348,
+          "end": 779729
+        },
+        {
+          "title": "THE NORTH WIND AND THE SUN",
+          "start": 779729,
+          "end": 780622
+        },
+        {
+          "title": "THE MISTRESS AND HER SERVANTS",
+          "start": 780622,
+          "end": 781313
+        },
+        {
+          "title": "THE GOODS AND THE ILLS",
+          "start": 781313,
+          "end": 782501
+        },
+        {
+          "title": "THE HARES AND THE FROGS",
+          "start": 782501,
+          "end": 783464
+        },
+        {
+          "title": "THE FOX AND THE STORK",
+          "start": 783464,
+          "end": 784061
+        },
+        {
+          "title": "THE WOLF IN SHEEP'S CLOTHING",
+          "start": 784061,
+          "end": 784597
+        },
+        {
+          "title": "THE STAG IN THE OX-STALL",
+          "start": 784597,
+          "end": 785972
+        },
+        {
+          "title": "THE MILKMAID AND HER PAIL",
+          "start": 785972,
+          "end": 786966
+        },
+        {
+          "title": "THE DOLPHINS, THE WHALES, AND THE SPRAT",
+          "start": 786966,
+          "end": 787480
+        },
+        {
+          "title": "THE FOX AND THE MONKEY",
+          "start": 787480,
+          "end": 788229
+        },
+        {
+          "title": "THE ASS AND THE LAP-DOG",
+          "start": 788229,
+          "end": 789613
+        },
+        {
+          "title": "THE FIR-TREE AND THE BRAMBLE",
+          "start": 789613,
+          "end": 790129
+        },
+        {
+          "title": "THE FROGS' COMPLAINT AGAINST THE SUN",
+          "start": 790129,
+          "end": 790542
+        },
+        {
+          "title": "THE DOG, THE COCK, AND THE FOX",
+          "start": 790542,
+          "end": 791253
+        },
+        {
+          "title": "THE GNAT AND THE BULL",
+          "start": 791253,
+          "end": 791725
+        },
+        {
+          "title": "THE BEAR AND THE TRAVELLERS",
+          "start": 791725,
+          "end": 792603
+        },
+        {
+          "title": "THE SLAVE AND THE LION",
+          "start": 792603,
+          "end": 794495
+        },
+        {
+          "title": "THE FLEA AND THE MAN",
+          "start": 794495,
+          "end": 795186
+        },
+        {
+          "title": "THE BEE AND JUPITER",
+          "start": 795186,
+          "end": 795849
+        },
+        {
+          "title": "THE OAK AND THE REEDS",
+          "start": 795849,
+          "end": 796416
+        },
+        {
+          "title": "THE BLIND MAN AND THE CUB",
+          "start": 796416,
+          "end": 796883
+        },
+        {
+          "title": "THE BOY AND THE SNAILS",
+          "start": 796883,
+          "end": 797372
+        },
+        {
+          "title": "THE APES AND THE TWO TRAVELLERS",
+          "start": 797372,
+          "end": 798692
+        },
+        {
+          "title": "THE ASS AND HIS BURDENS",
+          "start": 798692,
+          "end": 799716
+        },
+        {
+          "title": "THE SHEPHERD'S BOY AND THE WOLF",
+          "start": 799716,
+          "end": 800460
+        },
+        {
+          "title": "THE FOX AND THE GOAT",
+          "start": 800460,
+          "end": 801645
+        },
+        {
+          "title": "THE FISHERMAN AND THE SPRAT",
+          "start": 801645,
+          "end": 802100
+        },
+        {
+          "title": "THE BOASTING TRAVELLER",
+          "start": 802100,
+          "end": 802676
+        },
+        {
+          "title": "THE CRAB AND HIS MOTHER",
+          "start": 802676,
+          "end": 803027
+        },
+        {
+          "title": "THE ASS AND HIS SHADOW",
+          "start": 803027,
+          "end": 803657
+        },
+        {
+          "title": "THE FARMER AND HIS SONS",
+          "start": 803657,
+          "end": 804276
+        },
+        {
+          "title": "THE DOG AND THE COOK",
+          "start": 804276,
+          "end": 805443
+        },
+        {
+          "title": "THE MONKEY AS KING",
+          "start": 805443,
+          "end": 806184
+        },
+        {
+          "title": "THE THIEVES AND THE COCK",
+          "start": 806184,
+          "end": 806736
+        },
+        {
+          "title": "THE FARMER AND FORTUNE",
+          "start": 806736,
+          "end": 807356
+        },
+        {
+          "title": "JUPITER AND THE MONKEY",
+          "start": 807356,
+          "end": 807869
+        },
+        {
+          "title": "FATHER AND SONS",
+          "start": 807869,
+          "end": 808552
+        },
+        {
+          "title": "THE LAMP",
+          "start": 808552,
+          "end": 808938
+        },
+        {
+          "title": "THE OWL AND THE BIRDS",
+          "start": 808938,
+          "end": 810097
+        },
+        {
+          "title": "THE ASS IN THE LION'S SKIN",
+          "start": 810097,
+          "end": 810586
+        },
+        {
+          "title": "THE SHE-GOATS AND THEIR BEARDS",
+          "start": 810586,
+          "end": 811040
+        },
+        {
+          "title": "THE OLD LION",
+          "start": 811040,
+          "end": 811781
+        },
+        {
+          "title": "THE BOY BATHING",
+          "start": 811781,
+          "end": 812205
+        },
+        {
+          "title": "THE QUACK FROG",
+          "start": 812205,
+          "end": 812600
+        },
+        {
+          "title": "THE SWOLLEN FOX",
+          "start": 812600,
+          "end": 813293
+        },
+        {
+          "title": "THE MOUSE, THE FROG, AND THE HAWK",
+          "start": 813293,
+          "end": 814130
+        },
+        {
+          "title": "THE BOY AND THE NETTLES",
+          "start": 814130,
+          "end": 814487
+        },
+        {
+          "title": "THE PEASANT AND THE APPLE-TREE",
+          "start": 814487,
+          "end": 815428
+        },
+        {
+          "title": "THE JACKDAW AND THE PIGEONS",
+          "start": 815428,
+          "end": 816195
+        },
+        {
+          "title": "JUPITER AND THE TORTOISE",
+          "start": 816195,
+          "end": 816792
+        },
+        {
+          "title": "THE DOG IN THE MANGER",
+          "start": 816792,
+          "end": 817128
+        },
+        {
+          "title": "THE TWO BAGS",
+          "start": 817128,
+          "end": 817414
+        },
+        {
+          "title": "THE OXEN AND THE AXLETREES",
+          "start": 817414,
+          "end": 817787
+        },
+        {
+          "title": "THE BOY AND THE FILBERTS",
+          "start": 817787,
+          "end": 818364
+        },
+        {
+          "title": "THE FROGS ASKING FOR A KING",
+          "start": 818364,
+          "end": 819390
+        },
+        {
+          "title": "THE OLIVE-TREE AND THE FIG-TREE",
+          "start": 819390,
+          "end": 819916
+        },
+        {
+          "title": "THE LION AND THE BOAR",
+          "start": 819916,
+          "end": 820547
+        },
+        {
+          "title": "THE WALNUT-TREE",
+          "start": 820547,
+          "end": 820897
+        },
+        {
+          "title": "THE MAN AND THE LION",
+          "start": 820897,
+          "end": 821566
+        },
+        {
+          "title": "THE TORTOISE AND THE EAGLE",
+          "start": 821566,
+          "end": 822229
+        },
+        {
+          "title": "THE KID ON THE HOUSETOP",
+          "start": 822229,
+          "end": 822631
+        },
+        {
+          "title": "THE FOX WITHOUT A TAIL",
+          "start": 822631,
+          "end": 823310
+        },
+        {
+          "title": "THE VAIN JACKDAW",
+          "start": 823310,
+          "end": 824293
+        },
+        {
+          "title": "THE TRAVELLER AND HIS DOG",
+          "start": 824293,
+          "end": 824611
+        },
+        {
+          "title": "THE SHIPWRECKED MAN AND THE SEA",
+          "start": 824611,
+          "end": 825230
+        },
+        {
+          "title": "THE WILD BOAR AND THE FOX",
+          "start": 825230,
+          "end": 825671
+        },
+        {
+          "title": "MERCURY AND THE SCULPTOR",
+          "start": 825671,
+          "end": 826353
+        },
+        {
+          "title": "THE FAWN AND HIS MOTHER",
+          "start": 826353,
+          "end": 826801
+        },
+        {
+          "title": "THE FOX AND THE LION",
+          "start": 826801,
+          "end": 827231
+        },
+        {
+          "title": "THE EAGLE AND HIS CAPTOR",
+          "start": 827231,
+          "end": 827904
+        },
+        {
+          "title": "THE BLACKSMITH AND HIS DOG",
+          "start": 827904,
+          "end": 828440
+        },
+        {
+          "title": "THE STAG AT THE POOL",
+          "start": 828440,
+          "end": 829295
+        },
+        {
+          "title": "THE DOG AND THE SHADOW",
+          "start": 829295,
+          "end": 829731
+        },
+        {
+          "title": "MERCURY AND THE TRADESMEN",
+          "start": 829731,
+          "end": 830307
+        },
+        {
+          "title": "THE MICE AND THE WEASELS",
+          "start": 830307,
+          "end": 831270
+        },
+        {
+          "title": "THE PEACOCK AND JUNO",
+          "start": 831270,
+          "end": 832285
+        },
+        {
+          "title": "THE BEAR AND THE FOX",
+          "start": 832285,
+          "end": 832719
+        },
+        {
+          "title": "THE ASS AND THE OLD PEASANT",
+          "start": 832719,
+          "end": 833302
+        },
+        {
+          "title": "THE OX AND THE FROG",
+          "start": 833302,
+          "end": 834126
+        },
+        {
+          "title": "THE MAN AND THE IMAGE",
+          "start": 834126,
+          "end": 834693
+        },
+        {
+          "title": "HERCULES AND THE WAGGONER",
+          "start": 834693,
+          "end": 835313
+        },
+        {
+          "title": "THE POMEGRANATE, THE APPLE-TREE, AND THE BRAMBLE",
+          "start": 835313,
+          "end": 835708
+        },
+        {
+          "title": "THE LION, THE BEAR, AND THE FOX",
+          "start": 835708,
+          "end": 836321
+        },
+        {
+          "title": "THE BLACKAMOOR",
+          "start": 836321,
+          "end": 836759
+        },
+        {
+          "title": "THE TWO SOLDIERS AND THE ROBBER",
+          "start": 836759,
+          "end": 837631
+        },
+        {
+          "title": "THE LION AND THE WILD ASS",
+          "start": 837631,
+          "end": 838278
+        },
+        {
+          "title": "THE MAN AND THE SATYR",
+          "start": 838278,
+          "end": 838911
+        },
+        {
+          "title": "THE IMAGE-SELLER",
+          "start": 838911,
+          "end": 839545
+        },
+        {
+          "title": "THE EAGLE AND THE ARROW",
+          "start": 839545,
+          "end": 840070
+        },
+        {
+          "title": "THE RICH MAN AND THE TANNER",
+          "start": 840070,
+          "end": 840579
+        },
+        {
+          "title": "THE WOLF, THE MOTHER, AND HER CHILD",
+          "start": 840579,
+          "end": 841260
+        },
+        {
+          "title": "THE OLD WOMAN AND THE WINE-JAR",
+          "start": 841260,
+          "end": 841610
+        },
+        {
+          "title": "THE LIONESS AND THE VIXEN",
+          "start": 841610,
+          "end": 842064
+        },
+        {
+          "title": "THE VIPER AND THE FILE",
+          "start": 842064,
+          "end": 842510
+        },
+        {
+          "title": "THE CAT AND THE COCK",
+          "start": 842510,
+          "end": 843196
+        },
+        {
+          "title": "THE HARE AND THE TORTOISE",
+          "start": 843196,
+          "end": 843954
+        },
+        {
+          "title": "THE SOLDIER AND HIS HORSE",
+          "start": 843954,
+          "end": 844841
+        },
+        {
+          "title": "THE OXEN AND THE BUTCHERS",
+          "start": 844841,
+          "end": 845659
+        },
+        {
+          "title": "THE WOLF AND THE LION",
+          "start": 845659,
+          "end": 846099
+        },
+        {
+          "title": "THE SHEEP, THE WOLF, AND THE STAG",
+          "start": 846099,
+          "end": 846584
+        },
+        {
+          "title": "THE LION AND THE THREE BULLS",
+          "start": 846584,
+          "end": 847191
+        },
+        {
+          "title": "THE HORSE AND HIS RIDER",
+          "start": 847191,
+          "end": 847664
+        },
+        {
+          "title": "THE GOAT AND THE VINE",
+          "start": 847664,
+          "end": 848106
+        },
+        {
+          "title": "THE TWO POTS",
+          "start": 848106,
+          "end": 848519
+        },
+        {
+          "title": "THE OLD HOUND",
+          "start": 848519,
+          "end": 849132
+        },
+        {
+          "title": "THE CLOWN AND THE COUNTRYMAN",
+          "start": 849132,
+          "end": 850850
+        },
+        {
+          "title": "THE LARK AND THE FARMER",
+          "start": 850850,
+          "end": 851834
+        },
+        {
+          "title": "THE LION AND THE ASS",
+          "start": 851834,
+          "end": 852469
+        },
+        {
+          "title": "THE PROPHET",
+          "start": 852469,
+          "end": 853041
+        },
+        {
+          "title": "THE HOUND AND THE HARE",
+          "start": 853041,
+          "end": 853512
+        },
+        {
+          "title": "THE LION, THE MOUSE, AND THE FOX",
+          "start": 853512,
+          "end": 854004
+        },
+        {
+          "title": "THE TRUMPETER TAKEN PRISONER",
+          "start": 854004,
+          "end": 854478
+        },
+        {
+          "title": "THE WOLF AND THE CRANE",
+          "start": 854478,
+          "end": 855051
+        },
+        {
+          "title": "THE EAGLE, THE CAT, AND THE WILD SOW",
+          "start": 855051,
+          "end": 856442
+        },
+        {
+          "title": "THE WOLF AND THE SHEEP",
+          "start": 856442,
+          "end": 856925
+        },
+        {
+          "title": "THE TUNNY-FISH AND THE DOLPHIN",
+          "start": 856925,
+          "end": 857481
+        },
+        {
+          "title": "THE THREE TRADESMEN",
+          "start": 857481,
+          "end": 857989
+        },
+        {
+          "title": "THE MOUSE AND THE BULL",
+          "start": 857989,
+          "end": 858722
+        },
+        {
+          "title": "THE HARE AND THE HOUND",
+          "start": 858722,
+          "end": 859163
+        },
+        {
+          "title": "THE TOWN MOUSE AND THE COUNTRY MOUSE",
+          "start": 859163,
+          "end": 860555
+        },
+        {
+          "title": "THE LION AND THE BULL",
+          "start": 860555,
+          "end": 861282
+        },
+        {
+          "title": "THE WOLF, THE FOX, AND THE APE",
+          "start": 861282,
+          "end": 861724
+        },
+        {
+          "title": "THE EAGLE AND THE COCKS",
+          "start": 861724,
+          "end": 862195
+        },
+        {
+          "title": "THE ESCAPED JACKDAW",
+          "start": 862195,
+          "end": 862805
+        },
+        {
+          "title": "THE FARMER AND THE FOX",
+          "start": 862805,
+          "end": 863331
+        },
+        {
+          "title": "VENUS AND THE CAT",
+          "start": 863331,
+          "end": 863982
+        },
+        {
+          "title": "THE CROW AND THE SWAN",
+          "start": 863982,
+          "end": 864524
+        },
+        {
+          "title": "THE STAG WITH ONE EYE",
+          "start": 864524,
+          "end": 865214
+        },
+        {
+          "title": "THE FLY AND THE DRAUGHT-MULE",
+          "start": 865214,
+          "end": 865656
+        },
+        {
+          "title": "THE COCK AND THE JEWEL",
+          "start": 865656,
+          "end": 865980
+        },
+        {
+          "title": "THE WOLF AND THE SHEPHERD",
+          "start": 865980,
+          "end": 866660
+        },
+        {
+          "title": "THE FARMER AND THE STORK",
+          "start": 866660,
+          "end": 867328
+        },
+        {
+          "title": "THE CHARGER AND THE MILLER",
+          "start": 867328,
+          "end": 868039
+        },
+        {
+          "title": "THE GRASSHOPPER AND THE OWL",
+          "start": 868039,
+          "end": 869056
+        },
+        {
+          "title": "THE GRASSHOPPER AND THE ANTS",
+          "start": 869056,
+          "end": 869780
+        },
+        {
+          "title": "THE FARMER AND THE VIPER",
+          "start": 869780,
+          "end": 870210
+        },
+        {
+          "title": "THE TWO FROGS",
+          "start": 870210,
+          "end": 870854
+        },
+        {
+          "title": "THE COBBLER TURNED DOCTOR",
+          "start": 870854,
+          "end": 871840
+        },
+        {
+          "title": "THE ASS, THE COCK, AND THE LION",
+          "start": 871840,
+          "end": 872624
+        },
+        {
+          "title": "THE BELLY AND THE MEMBERS",
+          "start": 872624,
+          "end": 873272
+        },
+        {
+          "title": "THE BALD MAN AND THE FLY",
+          "start": 873272,
+          "end": 873852
+        },
+        {
+          "title": "THE ASS AND THE WOLF",
+          "start": 873852,
+          "end": 874756
+        },
+        {
+          "title": "THE MONKEY AND THE CAMEL",
+          "start": 874756,
+          "end": 875275
+        },
+        {
+          "title": "THE SICK MAN AND THE DOCTOR",
+          "start": 875275,
+          "end": 876037
+        },
+        {
+          "title": "THE TRAVELLERS AND THE PLANE-TREE",
+          "start": 876037,
+          "end": 876780
+        },
+        {
+          "title": "THE FLEA AND THE OX",
+          "start": 876780,
+          "end": 877400
+        },
+        {
+          "title": "THE BIRDS, THE BEASTS, AND THE BAT",
+          "start": 877400,
+          "end": 878028
+        },
+        {
+          "title": "THE MAN AND HIS TWO SWEETHEARTS",
+          "start": 878028,
+          "end": 878599
+        },
+        {
+          "title": "THE EAGLE, THE JACKDAW, AND THE SHEPHERD",
+          "start": 878599,
+          "end": 879583
+        },
+        {
+          "title": "THE WOLF AND THE BOY",
+          "start": 879583,
+          "end": 880328
+        },
+        {
+          "title": "THE MILLER, HIS SON, AND THEIR ASS",
+          "start": 880328,
+          "end": 882554
+        },
+        {
+          "title": "THE STAG AND THE VINE",
+          "start": 882554,
+          "end": 883214
+        },
+        {
+          "title": "THE LAMB CHASED BY A WOLF",
+          "start": 883214,
+          "end": 883578
+        },
+        {
+          "title": "THE ARCHER AND THE LION",
+          "start": 883578,
+          "end": 884384
+        },
+        {
+          "title": "THE WOLF AND THE GOAT",
+          "start": 884384,
+          "end": 884886
+        },
+        {
+          "title": "THE SICK STAG",
+          "start": 884886,
+          "end": 885401
+        },
+        {
+          "title": "THE ASS AND THE MULE",
+          "start": 885401,
+          "end": 886315
+        },
+        {
+          "title": "BROTHER AND SISTER",
+          "start": 886315,
+          "end": 887217
+        },
+        {
+          "title": "THE HEIFER AND THE OX",
+          "start": 887217,
+          "end": 887755
+        },
+        {
+          "title": "THE KINGDOM OF THE LION",
+          "start": 887755,
+          "end": 888343
+        },
+        {
+          "title": "THE ASS AND HIS DRIVER",
+          "start": 888343,
+          "end": 888866
+        },
+        {
+          "title": "THE LION AND THE HARE",
+          "start": 888866,
+          "end": 889417
+        },
+        {
+          "title": "THE WOLVES AND THE DOGS",
+          "start": 889417,
+          "end": 890231
+        },
+        {
+          "title": "THE BULL AND THE CALF",
+          "start": 890231,
+          "end": 890582
+        },
+        {
+          "title": "THE TREES AND THE AXE",
+          "start": 890582,
+          "end": 891189
+        },
+        {
+          "title": "THE ASTRONOMER",
+          "start": 891189,
+          "end": 891792
+        },
+        {
+          "title": "THE LABOURER AND THE SNAKE",
+          "start": 891792,
+          "end": 892506
+        },
+        {
+          "title": "THE CAGE-BIRD AND THE BAT",
+          "start": 892506,
+          "end": 893228
+        },
+        {
+          "title": "THE ASS AND HIS PURCHASER",
+          "start": 893228,
+          "end": 894080
+        },
+        {
+          "title": "THE KID AND THE WOLF",
+          "start": 894080,
+          "end": 894915
+        },
+        {
+          "title": "THE DEBTOR AND HIS SOW",
+          "start": 894915,
+          "end": 895772
+        },
+        {
+          "title": "THE BALD HUNTSMAN",
+          "start": 895772,
+          "end": 896224
+        },
+        {
+          "title": "THE HERDSMAN AND THE LOST BULL",
+          "start": 896224,
+          "end": 896865
+        },
+        {
+          "title": "THE MULE",
+          "start": 896865,
+          "end": 897393
+        },
+        {
+          "title": "THE HOUND AND THE FOX",
+          "start": 897393,
+          "end": 897858
+        },
+        {
+          "title": "THE FATHER AND HIS DAUGHTERS",
+          "start": 897858,
+          "end": 898821
+        },
+        {
+          "title": "THE THIEF AND THE INNKEEPER",
+          "start": 898821,
+          "end": 900563
+        },
+        {
+          "title": "THE PACK-ASS AND THE WILD ASS",
+          "start": 900563,
+          "end": 901187
+        },
+        {
+          "title": "THE ASS AND HIS MASTERS",
+          "start": 901187,
+          "end": 902067
+        },
+        {
+          "title": "THE PACK-ASS, THE WILD ASS, AND THE LION",
+          "start": 902067,
+          "end": 902874
+        },
+        {
+          "title": "THE ANT",
+          "start": 902874,
+          "end": 903494
+        },
+        {
+          "title": "THE FROGS AND THE WELL",
+          "start": 903494,
+          "end": 904051
+        },
+        {
+          "title": "THE CRAB AND THE FOX",
+          "start": 904051,
+          "end": 904518
+        },
+        {
+          "title": "THE FOX AND THE GRASSHOPPER",
+          "start": 904518,
+          "end": 905185
+        },
+        {
+          "title": "THE FARMER, HIS BOY, AND THE ROOKS",
+          "start": 905185,
+          "end": 906353
+        },
+        {
+          "title": "THE ASS AND THE DOG",
+          "start": 906353,
+          "end": 907137
+        },
+        {
+          "title": "THE ASS CARRYING THE IMAGE",
+          "start": 907137,
+          "end": 907959
+        },
+        {
+          "title": "THE ATHENIAN AND THE THEBAN",
+          "start": 907959,
+          "end": 908965
+        },
+        {
+          "title": "THE GOATHERD AND THE GOAT",
+          "start": 908965,
+          "end": 909490
+        },
+        {
+          "title": "THE SHEEP AND THE DOG",
+          "start": 909490,
+          "end": 910353
+        },
+        {
+          "title": "THE SHEPHERD AND THE WOLF",
+          "start": 910353,
+          "end": 911246
+        },
+        {
+          "title": "THE LION, JUPITER, AND THE ELEPHANT",
+          "start": 911246,
+          "end": 912415
+        },
+        {
+          "title": "THE PIG AND THE SHEEP",
+          "start": 912415,
+          "end": 912952
+        },
+        {
+          "title": "THE GARDENER AND HIS DOG",
+          "start": 912952,
+          "end": 913533
+        },
+        {
+          "title": "THE RIVERS AND THE SEA",
+          "start": 913533,
+          "end": 913910
+        },
+        {
+          "title": "THE LION IN LOVE",
+          "start": 913910,
+          "end": 914581
+        },
+        {
+          "title": "THE BEE-KEEPER",
+          "start": 914581,
+          "end": 915213
+        },
+        {
+          "title": "THE WOLF AND THE HORSE",
+          "start": 915213,
+          "end": 915741
+        },
+        {
+          "title": "THE BAT, THE BRAMBLE, AND THE SEAGULL",
+          "start": 915741,
+          "end": 916661
+        },
+        {
+          "title": "THE DOG AND THE WOLF",
+          "start": 916661,
+          "end": 917484
+        },
+        {
+          "title": "THE WASP AND THE SNAKE",
+          "start": 917484,
+          "end": 917949
+        },
+        {
+          "title": "THE EAGLE AND THE BEETLE",
+          "start": 917949,
+          "end": 919195
+        },
+        {
+          "title": "THE FOWLER AND THE LARK",
+          "start": 919195,
+          "end": 919816
+        },
+        {
+          "title": "THE FISHERMAN PIPING",
+          "start": 919816,
+          "end": 920402
+        },
+        {
+          "title": "THE WEASEL AND THE MAN",
+          "start": 920402,
+          "end": 920970
+        },
+        {
+          "title": "THE PLOUGHMAN, THE ASS, AND THE OX",
+          "start": 920970,
+          "end": 921433
+        },
+        {
+          "title": "DEMADES AND HIS FABLE",
+          "start": 921433,
+          "end": 922082
+        },
+        {
+          "title": "THE MONKEY AND THE DOLPHIN",
+          "start": 922082,
+          "end": 923154
+        },
+        {
+          "title": "THE CROW AND THE SNAKE",
+          "start": 923154,
+          "end": 923573
+        },
+        {
+          "title": "THE DOGS AND THE FOX",
+          "start": 923573,
+          "end": 923838
+        },
+        {
+          "title": "THE NIGHTINGALE AND THE HAWK",
+          "start": 923838,
+          "end": 924423
+        },
+        {
+          "title": "THE ROSE AND THE AMARANTH",
+          "start": 924423,
+          "end": 924877
+        },
+        {
+          "title": "THE MAN, THE HORSE, THE OX, AND THE DOG",
+          "start": 924877,
+          "end": 925908
+        },
+        {
+          "title": "THE WOLVES, THE SHEEP, AND THE RAM",
+          "start": 925908,
+          "end": 926356
+        },
+        {
+          "title": "THE SWAN",
+          "start": 926356,
+          "end": 927083
+        },
+        {
+          "title": "THE SNAKE AND JUPITER",
+          "start": 927083,
+          "end": 927580
+        },
+        {
+          "title": "THE WOLF AND HIS SHADOW",
+          "start": 927580,
+          "end": 928115
+        },
+        {
+          "title": "THE PLOUGHMAN AND THE WOLF",
+          "start": 928115,
+          "end": 928783
+        },
+        {
+          "title": "MERCURY AND THE MAN BITTEN BY AN ANT",
+          "start": 928783,
+          "end": 929385
+        },
+        {
+          "title": "THE WILY LION",
+          "start": 929385,
+          "end": 930258
+        },
+        {
+          "title": "THE PARROT AND THE CAT",
+          "start": 930258,
+          "end": 931053
+        },
+        {
+          "title": "THE STAG AND THE LION",
+          "start": 931053,
+          "end": 931404
+        },
+        {
+          "title": "THE IMPOSTOR",
+          "start": 931404,
+          "end": 932281
+        },
+        {
+          "title": "THE DOGS AND THE HIDES",
+          "start": 932281,
+          "end": 932661
+        },
+        {
+          "title": "THE LION, THE FOX, AND THE ASS",
+          "start": 932661,
+          "end": 933401
+        },
+        {
+          "title": "THE FOWLER, THE PARTRIDGE, AND THE COCK",
+          "start": 933401,
+          "end": 934302
+        },
+        {
+          "title": "THE GNAT AND THE LION",
+          "start": 934302,
+          "end": 935169
+        },
+        {
+          "title": "THE FARMER AND HIS DOGS",
+          "start": 935169,
+          "end": 935710
+        },
+        {
+          "title": "THE EAGLE AND THE FOX",
+          "start": 935710,
+          "end": 936968
+        },
+        {
+          "title": "THE BUTCHER AND HIS CUSTOMERS",
+          "start": 936968,
+          "end": 937643
+        },
+        {
+          "title": "HERCULES AND MINERVA",
+          "start": 937643,
+          "end": 938365
+        },
+        {
+          "title": "THE FOX WHO SERVED A LION",
+          "start": 938365,
+          "end": 938993
+        },
+        {
+          "title": "THE QUACK DOCTOR",
+          "start": 938993,
+          "end": 940293
+        },
+        {
+          "title": "THE LION, THE WOLF, AND THE FOX",
+          "start": 940293,
+          "end": 941480
+        },
+        {
+          "title": "HERCULES AND PLUTUS",
+          "start": 941480,
+          "end": 942125
+        },
+        {
+          "title": "THE FOX AND THE LEOPARD",
+          "start": 942125,
+          "end": 942411
+        },
+        {
+          "title": "THE FOX AND THE HEDGEHOG",
+          "start": 942411,
+          "end": 943185
+        },
+        {
+          "title": "THE CROW AND THE RAVEN",
+          "start": 943185,
+          "end": 943912
+        },
+        {
+          "title": "THE WITCH",
+          "start": 943912,
+          "end": 944492
+        },
+        {
+          "title": "THE OLD MAN AND DEATH",
+          "start": 944492,
+          "end": 945085
+        },
+        {
+          "title": "THE MISER",
+          "start": 945085,
+          "end": 945997
+        },
+        {
+          "title": "THE FOXES AND THE RIVER",
+          "start": 945997,
+          "end": 946777
+        },
+        {
+          "title": "THE HORSE AND THE STAG",
+          "start": 946777,
+          "end": 947489
+        },
+        {
+          "title": "THE FOX AND THE BRAMBLE",
+          "start": 947489,
+          "end": 947938
+        },
+        {
+          "title": "THE FOX AND THE SNAKE",
+          "start": 947938,
+          "end": 948264
+        },
+        {
+          "title": "THE LION, THE FOX, AND THE STAG",
+          "start": 948264,
+          "end": 950819
+        },
+        {
+          "title": "THE MAN WHO LOST HIS SPADE",
+          "start": 950819,
+          "end": 951788
+        },
+        {
+          "title": "THE PARTRIDGE AND THE FOWLER",
+          "start": 951788,
+          "end": 952227
+        },
+        {
+          "title": "THE RUNAWAY SLAVE",
+          "start": 952227,
+          "end": 952624
+        },
+        {
+          "title": "THE HUNTER AND THE WOODMAN",
+          "start": 952624,
+          "end": 953131
+        },
+        {
+          "title": "THE SERPENT AND THE EAGLE",
+          "start": 953131,
+          "end": 953875
+        },
+        {
+          "title": "THE ROGUE AND THE ORACLE",
+          "start": 953875,
+          "end": 954576
+        },
+        {
+          "title": "THE HORSE AND THE ASS",
+          "start": 954576,
+          "end": 955205
+        },
+        {
+          "title": "THE DOG CHASING A WOLF",
+          "start": 955205,
+          "end": 955649
+        },
+        {
+          "title": "GRIEF AND HIS DUE",
+          "start": 955649,
+          "end": 956350
+        },
+        {
+          "title": "THE HAWK, THE KITE, AND THE PIGEONS",
+          "start": 956350,
+          "end": 956714
+        },
+        {
+          "title": "THE WOMAN AND THE FARMER",
+          "start": 956714,
+          "end": 957832
+        },
+        {
+          "title": "PROMETHEUS AND THE MAKING OF MAN",
+          "start": 957832,
+          "end": 958252
+        },
+        {
+          "title": "THE SWALLOW AND THE CROW",
+          "start": 958252,
+          "end": 958685
+        },
+        {
+          "title": "THE HUNTER AND THE HORSEMAN",
+          "start": 958685,
+          "end": 959365
+        },
+        {
+          "title": "THE GOATHERD AND THE WILD GOATS",
+          "start": 959365,
+          "end": 960671
+        },
+        {
+          "title": "THE NIGHTINGALE AND THE SWALLOW",
+          "start": 960671,
+          "end": 961164
+        },
+        {
+          "title": "THE TRAVELLER AND FORTUNE",
+          "start": 961164,
+          "end": 961608
+        }
+      ]
+    },
+    {
+      "file": "english_fairy_tales.txt",
+      "title": "English Fairy Tales",
+      "chars": 264553,
+      "words": 51138,
+      "stories": [
+        {
+          "title": "TOM TIT TOT",
+          "start": 961631,
+          "end": 970417
+        },
+        {
+          "title": "THE THREE SILLIES",
+          "start": 970417,
+          "end": 977152
+        },
+        {
+          "title": "THE ROSE-TREE",
+          "start": 977152,
+          "end": 982098
+        },
+        {
+          "title": "THE OLD WOMAN AND HER PIG",
+          "start": 982098,
+          "end": 985649
+        },
+        {
+          "title": "HOW JACK WENT TO SEEK HIS FORTUNE",
+          "start": 985649,
+          "end": 989015
+        },
+        {
+          "title": "MR. VINEGAR",
+          "start": 989015,
+          "end": 994882
+        },
+        {
+          "title": "NIX NOUGHT NOTHING",
+          "start": 994882,
+          "end": 1004275
+        },
+        {
+          "title": "JACK HANNAFORD",
+          "start": 1004275,
+          "end": 1007756
+        },
+        {
+          "title": "BINNORIE",
+          "start": 1007756,
+          "end": 1011855
+        },
+        {
+          "title": "MOUSE AND MOUSER",
+          "start": 1011855,
+          "end": 1013404
+        },
+        {
+          "title": "CAP O' RUSHES",
+          "start": 1013404,
+          "end": 1020187
+        },
+        {
+          "title": "TEENY-TINY",
+          "start": 1020187,
+          "end": 1022163
+        },
+        {
+          "title": "JACK AND THE BEANSTALK",
+          "start": 1022163,
+          "end": 1034570
+        },
+        {
+          "title": "THE STORY OF THE THREE LITTLE PIGS",
+          "start": 1034570,
+          "end": 1039428
+        },
+        {
+          "title": "THE MASTER AND HIS PUPIL",
+          "start": 1039428,
+          "end": 1043564
+        },
+        {
+          "title": "TITTY MOUSE AND TATTY MOUSE",
+          "start": 1043564,
+          "end": 1047622
+        },
+        {
+          "title": "JACK AND HIS GOLDEN SNUFF-BOX",
+          "start": 1047622,
+          "end": 1065420
+        },
+        {
+          "title": "THE STORY OF THE THREE BEARS",
+          "start": 1065420,
+          "end": 1072390
+        },
+        {
+          "title": "JACK THE GIANT-KILLER",
+          "start": 1072390,
+          "end": 1093669
+        },
+        {
+          "title": "HENNY-PENNY",
+          "start": 1093669,
+          "end": 1098311
+        },
+        {
+          "title": "CHILDE ROWLAND",
+          "start": 1098311,
+          "end": 1108059
+        },
+        {
+          "title": "MOLLY WHUPPIE",
+          "start": 1108059,
+          "end": 1114930
+        },
+        {
+          "title": "THE RED ETTIN",
+          "start": 1114930,
+          "end": 1123259
+        },
+        {
+          "title": "THE GOLDEN ARM",
+          "start": 1123259,
+          "end": 1124643
+        },
+        {
+          "title": "THE HISTORY OF TOM THUMB",
+          "start": 1124643,
+          "end": 1134586
+        },
+        {
+          "title": "MR. FOX",
+          "start": 1134586,
+          "end": 1139693
+        },
+        {
+          "title": "LAZY JACK",
+          "start": 1139693,
+          "end": 1143319
+        },
+        {
+          "title": "JOHNNY-CAKE",
+          "start": 1143319,
+          "end": 1147652
+        },
+        {
+          "title": "EARL MAR'S DAUGHTER",
+          "start": 1147652,
+          "end": 1153404
+        },
+        {
+          "title": "MR. MIACCA",
+          "start": 1153404,
+          "end": 1156621
+        },
+        {
+          "title": "WHITTINGTON AND HIS CAT",
+          "start": 1156621,
+          "end": 1173116
+        },
+        {
+          "title": "THE STRANGE VISITOR",
+          "start": 1173116,
+          "end": 1175949
+        },
+        {
+          "title": "THE LAIDLY WORM OF SPINDLESTON HEUGH",
+          "start": 1175949,
+          "end": 1182638
+        },
+        {
+          "title": "THE CAT AND THE MOUSE",
+          "start": 1182638,
+          "end": 1184565
+        },
+        {
+          "title": "THE FISH AND THE RING",
+          "start": 1184565,
+          "end": 1190563
+        },
+        {
+          "title": "THE MAGPIE'S NEST",
+          "start": 1190563,
+          "end": 1192796
+        },
+        {
+          "title": "KATE CRACKERNUTS",
+          "start": 1192796,
+          "end": 1199059
+        },
+        {
+          "title": "THE CAULD LAD OF HILTON",
+          "start": 1199059,
+          "end": 1201317
+        },
+        {
+          "title": "THE ASS, THE TABLE, AND THE STICK",
+          "start": 1201317,
+          "end": 1207429
+        },
+        {
+          "title": "FAIRY OINTMENT",
+          "start": 1207429,
+          "end": 1211560
+        },
+        {
+          "title": "THE WELL OF THE WORLD'S END",
+          "start": 1211560,
+          "end": 1217113
+        },
+        {
+          "title": "MASTER OF ALL MASTERS",
+          "start": 1217113,
+          "end": 1218752
+        },
+        {
+          "title": "THE THREE HEADS OF THE WELL",
+          "start": 1218752,
+          "end": 1226184
+        }
+      ]
+    },
+    {
+      "file": "the_fairy_book.txt",
+      "title": "The Fairy Book",
+      "chars": 654526,
+      "words": 120227,
+      "stories": [
+        {
+          "title": "THE SLEEPING BEAUTY IN THE WOOD",
+          "start": 1226202,
+          "end": 1238247
+        },
+        {
+          "title": "HOP-O'-MY-THUMB",
+          "start": 1238247,
+          "end": 1258369
+        },
+        {
+          "title": "CINDERELLA; OR, THE LITTLE GLASS SLIPPER",
+          "start": 1258369,
+          "end": 1271573
+        },
+        {
+          "title": "ADVENTURES OF JOHN DIETRICH",
+          "start": 1271573,
+          "end": 1305136
+        },
+        {
+          "title": "BEAUTY AND THE BEAST",
+          "start": 1305136,
+          "end": 1333403
+        },
+        {
+          "title": "LITTLE ONE EYE, LITTLE TWO EYES, AND LITTLE THREE EYES",
+          "start": 1333403,
+          "end": 1347235
+        },
+        {
+          "title": "JACK THE GIANT KILLER",
+          "start": 1347235,
+          "end": 1375465
+        },
+        {
+          "title": "TOM THUMB",
+          "start": 1375465,
+          "end": 1388395
+        },
+        {
+          "title": "RUMPELSTILZCHEN",
+          "start": 1388395,
+          "end": 1393794
+        },
+        {
+          "title": "FORTUNATUS",
+          "start": 1393794,
+          "end": 1413974
+        },
+        {
+          "title": "THE BREMEN TOWN MUSICIANS",
+          "start": 1413974,
+          "end": 1420616
+        },
+        {
+          "title": "RIQUET WITH THE TUFT",
+          "start": 1420616,
+          "end": 1430115
+        },
+        {
+          "title": "HOUSE ISLAND",
+          "start": 1430115,
+          "end": 1449122
+        },
+        {
+          "title": "SNOW-WHITE AND ROSE RED",
+          "start": 1449122,
+          "end": 1462106
+        },
+        {
+          "title": "JACK AND THE BEAN-STALK",
+          "start": 1462106,
+          "end": 1481682
+        },
+        {
+          "title": "GRACIOSA AND PERCINET",
+          "start": 1481682,
+          "end": 1503225
+        },
+        {
+          "title": "THE IRON STOVE",
+          "start": 1503225,
+          "end": 1514950
+        },
+        {
+          "title": "THE INVISIBLE PRINCE",
+          "start": 1514950,
+          "end": 1567782
+        },
+        {
+          "title": "THE WOODCUTTER'S DAUGHTER",
+          "start": 1567782,
+          "end": 1605325
+        },
+        {
+          "title": "BROTHER AND SISTER",
+          "start": 1605325,
+          "end": 1617624
+        },
+        {
+          "title": "LITTLE RED-RIDING-HOOD",
+          "start": 1617624,
+          "end": 1621411
+        },
+        {
+          "title": "PUSS IN BOOTS",
+          "start": 1621411,
+          "end": 1632252
+        },
+        {
+          "title": "THE WOLF AND THE SEVEN YOUNG GOSLINGS",
+          "start": 1632252,
+          "end": 1637721
+        },
+        {
+          "title": "THE FAIR ONE WITH GOLDEN LOOKS",
+          "start": 1637721,
+          "end": 1657603
+        },
+        {
+          "title": "THE BUTTERFLY",
+          "start": 1657603,
+          "end": 1688315
+        },
+        {
+          "title": "THE FROG-PRINCE",
+          "start": 1688315,
+          "end": 1695444
+        },
+        {
+          "title": "THE WHITE CAT",
+          "start": 1695444,
+          "end": 1724187
+        },
+        {
+          "title": "PRINCE CHERRY",
+          "start": 1724187,
+          "end": 1742182
+        },
+        {
+          "title": "LITTLE SNOWDROP",
+          "start": 1742182,
+          "end": 1758048
+        },
+        {
+          "title": "THE BLUE BIRD",
+          "start": 1758048,
+          "end": 1789123
+        },
+        {
+          "title": "THE YELLOW DWARF",
+          "start": 1789123,
+          "end": 1800353
+        },
+        {
+          "title": "THE SIX SWANS",
+          "start": 1800353,
+          "end": 1810564
+        },
+        {
+          "title": "THE PRINCE WITH THE NOSE",
+          "start": 1810564,
+          "end": 1824309
+        },
+        {
+          "title": "THE HIND OF THE FOREST",
+          "start": 1824309,
+          "end": 1858180
+        },
+        {
+          "title": "THE JUNIPER TREE",
+          "start": 1858180,
+          "end": 1873684
+        },
+        {
+          "title": "CLEVER ALICE",
+          "start": 1873684,
+          "end": 1880728
+        }
+      ]
+    },
+    {
+      "file": "celtic_fairy_tales.txt",
+      "title": "Celtic Fairy Tales",
+      "chars": 310925,
+      "words": 60769,
+      "stories": [
+        {
+          "title": "CONNLA AND THE FAIRY MAIDEN",
+          "start": 1880750,
+          "end": 1885258
+        },
+        {
+          "title": "GULEESH",
+          "start": 1885258,
+          "end": 1915496
+        },
+        {
+          "title": "THE FIELD OF BOLIAUNS",
+          "start": 1915496,
+          "end": 1920815
+        },
+        {
+          "title": "THE HORNED WOMEN",
+          "start": 1920815,
+          "end": 1925397
+        },
+        {
+          "title": "CONALL YELLOWCLAW",
+          "start": 1925397,
+          "end": 1946234
+        },
+        {
+          "title": "HUDDEN AND DUDDEN AND DONALD O'NEARY",
+          "start": 1946234,
+          "end": 1957864
+        },
+        {
+          "title": "THE SHEPHERD OF MYDDVAI",
+          "start": 1957864,
+          "end": 1961688
+        },
+        {
+          "title": "THE SPRIGHTLY TAILOR",
+          "start": 1961688,
+          "end": 1965846
+        },
+        {
+          "title": "THE STORY OF DEIRDRE",
+          "start": 1965846,
+          "end": 1991311
+        },
+        {
+          "title": "MUNACHAR AND MANACHAR",
+          "start": 1991311,
+          "end": 1997399
+        },
+        {
+          "title": "GOLD-TREE AND SILVER-TREE",
+          "start": 1997399,
+          "end": 2003106
+        },
+        {
+          "title": "KING O'TOOLE AND HIS GOOSE",
+          "start": 2003106,
+          "end": 2010212
+        },
+        {
+          "title": "THE WOOING OF OLWEN",
+          "start": 2010212,
+          "end": 2028857
+        },
+        {
+          "title": "JACK AND HIS COMRADES",
+          "start": 2028857,
+          "end": 2041263
+        },
+        {
+          "title": "THE SHEE AN GANNON AND THE GRUAGACH GAIRE",
+          "start": 2041263,
+          "end": 2054152
+        },
+        {
+          "title": "THE STORY-TELLER AT FAULT",
+          "start": 2054152,
+          "end": 2070441
+        },
+        {
+          "title": "THE SEA-MAIDEN",
+          "start": 2070441,
+          "end": 2086889
+        },
+        {
+          "title": "A LEGEND OF KNOCKMANY",
+          "start": 2086889,
+          "end": 2104574
+        },
+        {
+          "title": "FAIR, BROWN, AND TREMBLING",
+          "start": 2104574,
+          "end": 2122214
+        },
+        {
+          "title": "JACK AND HIS MASTER",
+          "start": 2122214,
+          "end": 2135463
+        },
+        {
+          "title": "BETH GELLERT",
+          "start": 2135463,
+          "end": 2138021
+        },
+        {
+          "title": "THE TALE OF IVAN",
+          "start": 2138021,
+          "end": 2144239
+        },
+        {
+          "title": "ANDREW COFFEY",
+          "start": 2144239,
+          "end": 2150981
+        },
+        {
+          "title": "THE BATTLE OF THE BIRDS",
+          "start": 2150981,
+          "end": 2174672
+        },
+        {
+          "title": "BREWERY OF EGGSHELLS",
+          "start": 2174672,
+          "end": 2177026
+        },
+        {
+          "title": "THE LAD WITH THE GOAT-SKIN",
+          "start": 2177026,
+          "end": 2191675
+        }
+      ]
+    },
+    {
+      "file": "more_english_fairy_tales.txt",
+      "title": "More English Fairy Tales",
+      "chars": 249090,
+      "words": 48716,
+      "stories": [
+        {
+          "title": "The Pied Piper",
+          "start": 2191703,
+          "end": 2198421
+        },
+        {
+          "title": "Hereafterthis",
+          "start": 2198421,
+          "end": 2204077
+        },
+        {
+          "title": "The Golden Ball",
+          "start": 2204077,
+          "end": 2208782
+        },
+        {
+          "title": "My Own Self",
+          "start": 2208782,
+          "end": 2213900
+        },
+        {
+          "title": "Black Bull of Norroway",
+          "start": 2213900,
+          "end": 2222306
+        },
+        {
+          "title": "Yallery Brown",
+          "start": 2222306,
+          "end": 2233453
+        },
+        {
+          "title": "Three Feathers",
+          "start": 2233453,
+          "end": 2239876
+        },
+        {
+          "title": "Sir Gammer Vans",
+          "start": 2239876,
+          "end": 2242634
+        },
+        {
+          "title": "Tom Hickathrift",
+          "start": 2242634,
+          "end": 2253404
+        },
+        {
+          "title": "The Hedley Kow",
+          "start": 2253404,
+          "end": 2258676
+        },
+        {
+          "title": "Gobborn Seer",
+          "start": 2258676,
+          "end": 2264189
+        },
+        {
+          "title": "Lawkamercyme",
+          "start": 2264189,
+          "end": 2265048
+        },
+        {
+          "title": "Tattercoats",
+          "start": 2265048,
+          "end": 2271815
+        },
+        {
+          "title": "The Wee Bannock",
+          "start": 2271815,
+          "end": 2277983
+        },
+        {
+          "title": "Johnny Gloke",
+          "start": 2277983,
+          "end": 2282405
+        },
+        {
+          "title": "Coat o' Clay",
+          "start": 2282405,
+          "end": 2291454
+        },
+        {
+          "title": "The Three Cows",
+          "start": 2291454,
+          "end": 2294360
+        },
+        {
+          "title": "The Blinded Giant",
+          "start": 2294360,
+          "end": 2296641
+        },
+        {
+          "title": "Scrapefoot",
+          "start": 2296641,
+          "end": 2301124
+        },
+        {
+          "title": "The Pedlar of Swaffham",
+          "start": 2301124,
+          "end": 2303936
+        },
+        {
+          "title": "The Old Witch",
+          "start": 2303936,
+          "end": 2309922
+        },
+        {
+          "title": "The Three Wishes",
+          "start": 2309922,
+          "end": 2313061
+        },
+        {
+          "title": "The Buried Moon",
+          "start": 2313061,
+          "end": 2322785
+        },
+        {
+          "title": "A Son of Adam",
+          "start": 2322785,
+          "end": 2324710
+        },
+        {
+          "title": "The Children in the Wood",
+          "start": 2324710,
+          "end": 2329691
+        },
+        {
+          "title": "The Hobyahs",
+          "start": 2329691,
+          "end": 2333481
+        },
+        {
+          "title": "A Pottle o' Brains",
+          "start": 2333481,
+          "end": 2342124
+        },
+        {
+          "title": "The King of England and His Three Sons",
+          "start": 2342124,
+          "end": 2364102
+        },
+        {
+          "title": "King John and the Abbot of Canterbury",
+          "start": 2364102,
+          "end": 2368467
+        },
+        {
+          "title": "Rushen Coatie",
+          "start": 2368467,
+          "end": 2375686
+        },
+        {
+          "title": "The King o' the Cats",
+          "start": 2375686,
+          "end": 2378427
+        },
+        {
+          "title": "Tamlane",
+          "start": 2378427,
+          "end": 2383359
+        },
+        {
+          "title": "The Stars in the Sky",
+          "start": 2383359,
+          "end": 2388681
+        },
+        {
+          "title": "News!",
+          "start": 2388681,
+          "end": 2390213
+        },
+        {
+          "title": "Puddock, Mousie, and Ratton",
+          "start": 2390213,
+          "end": 2391301
+        },
+        {
+          "title": "The Little Bull-Calf",
+          "start": 2391301,
+          "end": 2397361
+        },
+        {
+          "title": "The Wee, Wee Mannie",
+          "start": 2397361,
+          "end": 2400435
+        },
+        {
+          "title": "Habetrot and Scantlie Mab",
+          "start": 2400435,
+          "end": 2407666
+        },
+        {
+          "title": "Old Mother Wiggle-Waggle",
+          "start": 2407666,
+          "end": 2409885
+        },
+        {
+          "title": "Catskin",
+          "start": 2409885,
+          "end": 2417995
+        },
+        {
+          "title": "Stupid's Cries",
+          "start": 2417995,
+          "end": 2421016
+        },
+        {
+          "title": "The Lambton Worm",
+          "start": 2421016,
+          "end": 2428780
+        },
+        {
+          "title": "The Wise Men of Gotham",
+          "start": 2428780,
+          "end": 2435882
+        },
+        {
+          "title": "Princess of Canterbury",
+          "start": 2435882,
+          "end": 2440793
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Kaggle preinstalls torch; this pin is a minimum floor.
+torch>=2.1
