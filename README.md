@@ -141,21 +141,3 @@ python3 train.py
 ```
 
 `generate.py` args: `prompt`, `max_new_tokens` (default 500), `temperature` (0.8), `top_k` (40).
-
-## kaggle
-
-run from the project root so relative paths (`data/processed/...`, `tokenizer/vocab.json`, `checkpoints/`) resolve.
-
-- kaggle's free gpu is currently T4 x2 (P100 retired sept 2026). `train.py` runs on one GPU (`cuda:0`); the second T4 is unused. T4 gets fp16 + GradScaler; L4/A100 get bf16.
-- 30k steps on a single T4: roughly 2.5-4 hours (plan on ~3-4h). L4 if selectable: ~1.5-2.5h. A100 if selectable: ~45-90m. shared gpu variance is real; after 50 steps check `elapsed_seconds * (30000 / step) / 3600`.
-- fits comfortably in kaggle's 12h session and ~30h weekly quota. checkpoints are ~1.6 GB total (`model.pt` ~1.2 GB + `best.pt` ~386 MB), under the 20 GB `/kaggle/working` limit.
-- re-running `train.py` resumes from `checkpoints/model.pt` (model, optimizer, scaler, step, best val). safe to rerun after a timeout.
-- runtime overrides via env: `MAX_STEPS`, `EVAL_INTERVAL`, `EVAL_ITERS`, `SAVE_INTERVAL`, `LOG_INTERVAL`, `BATCH_SIZE`, `BLOCK_SIZE`, `CHECKPOINT_DIR`. e.g. `MAX_STEPS=8000 SAVE_INTERVAL=500 python3 train.py`, then raise `MAX_STEPS` and rerun to continue.
-
-## loose ends
-
-- `ttale_project.zip` is an old snapshot from the 57M-param / 93-token / 50k-step version. ignore it.
-- `<unk>` is id 0 and decodes literally as the string `<unk>`. train and val have zero OOV, so it never appears in training text, but a sampled id 0 would print `<unk>`.
-- training does not save RNG state (see resume note above).
-- generation recomputes the full context every character because there is no KV cache. fine for a 500-char sample, silly as a throughput benchmark.
-- the model is 101M params trained on 2.2M characters. treat it as a memorizer with good manners, not a scaling-law success story.
