@@ -1,0 +1,460 @@
+{
+  "val_fraction_target": 0.1,
+  "seed": 42,
+  "eos_marker": "<|endoftext|>",
+  "train_docs": 2154,
+  "val_docs": 144,
+  "train_chars": 23548796,
+  "val_chars": 2648427,
+  "novel_books": 20,
+  "books": [
+    {
+      "title": "Aesop's Fables",
+      "stories": 284,
+      "val_stories": 12,
+      "chars": 191627,
+      "val_chars": 19160,
+      "val_method": "seed"
+    },
+    {
+      "title": "English Fairy Tales",
+      "stories": 43,
+      "val_stories": 2,
+      "chars": 264513,
+      "val_chars": 26386,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Fairy Book",
+      "stories": 36,
+      "val_stories": 2,
+      "chars": 654134,
+      "val_chars": 65131,
+      "val_method": "seed"
+    },
+    {
+      "title": "Celtic Fairy Tales",
+      "stories": 26,
+      "val_stories": 1,
+      "chars": 310925,
+      "val_chars": 30238,
+      "val_method": "seed"
+    },
+    {
+      "title": "More English Fairy Tales",
+      "stories": 49,
+      "val_stories": 2,
+      "chars": 248888,
+      "val_chars": 24930,
+      "val_method": "seed"
+    },
+    {
+      "title": "Household Tales (Grimm)",
+      "stories": 211,
+      "val_stories": 6,
+      "chars": 1469704,
+      "val_chars": 147895,
+      "val_method": "seed"
+    },
+    {
+      "title": "Andersen's Fairy Tales",
+      "stories": 126,
+      "val_stories": 3,
+      "chars": 1989767,
+      "val_chars": 198917,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Blue Fairy Book",
+      "stories": 37,
+      "val_stories": 2,
+      "chars": 726995,
+      "val_chars": 72629,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Red Fairy Book",
+      "stories": 37,
+      "val_stories": 2,
+      "chars": 647863,
+      "val_chars": 64549,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Green Fairy Book",
+      "stories": 42,
+      "val_stories": 2,
+      "chars": 617825,
+      "val_chars": 62656,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Yellow Fairy Book",
+      "stories": 48,
+      "val_stories": 2,
+      "chars": 576015,
+      "val_chars": 59109,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Grey Fairy Book",
+      "stories": 35,
+      "val_stories": 2,
+      "chars": 509601,
+      "val_chars": 50693,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Violet Fairy Book",
+      "stories": 35,
+      "val_stories": 2,
+      "chars": 526735,
+      "val_chars": 52744,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Crimson Fairy Book",
+      "stories": 36,
+      "val_stories": 2,
+      "chars": 502232,
+      "val_chars": 50416,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Brown Fairy Book",
+      "stories": 32,
+      "val_stories": 2,
+      "chars": 502758,
+      "val_chars": 49905,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Pink Fairy Book",
+      "stories": 41,
+      "val_stories": 2,
+      "chars": 505157,
+      "val_chars": 50822,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Orange Fairy Book",
+      "stories": 33,
+      "val_stories": 2,
+      "chars": 509468,
+      "val_chars": 51099,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Olive Fairy Book",
+      "stories": 28,
+      "val_stories": 2,
+      "chars": 479164,
+      "val_chars": 48056,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Lilac Fairy Book",
+      "stories": 33,
+      "val_stories": 2,
+      "chars": 506372,
+      "val_chars": 50847,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Arabian Nights Entertainments",
+      "stories": 32,
+      "val_stories": 2,
+      "chars": 589051,
+      "val_chars": 59225,
+      "val_method": "seed"
+    },
+    {
+      "title": "Indian Fairy Tales",
+      "stories": 28,
+      "val_stories": 2,
+      "chars": 303341,
+      "val_chars": 30498,
+      "val_method": "seed"
+    },
+    {
+      "title": "Tales of the Punjab",
+      "stories": 43,
+      "val_stories": 2,
+      "chars": 370905,
+      "val_chars": 37154,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Scottish Fairy Book",
+      "stories": 28,
+      "val_stories": 2,
+      "chars": 339975,
+      "val_chars": 35898,
+      "val_method": "seed"
+    },
+    {
+      "title": "Fairy and Folk Tales of the Irish Peasantry",
+      "stories": 64,
+      "val_stories": 2,
+      "chars": 556638,
+      "val_chars": 55616,
+      "val_method": "seed"
+    },
+    {
+      "title": "Irish Fairy Tales (Stephens)",
+      "stories": 10,
+      "val_stories": 1,
+      "chars": 350594,
+      "val_chars": 31791,
+      "val_method": "seed"
+    },
+    {
+      "title": "Japanese Fairy Tales (Ozaki)",
+      "stories": 21,
+      "val_stories": 2,
+      "chars": 368700,
+      "val_chars": 37422,
+      "val_method": "seed"
+    },
+    {
+      "title": "Japanese Fairy Tales (Grace James)",
+      "stories": 38,
+      "val_stories": 2,
+      "chars": 340995,
+      "val_chars": 33055,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Mabinogion",
+      "stories": 12,
+      "val_stories": 1,
+      "chars": 553460,
+      "val_chars": 54144,
+      "val_method": "seed"
+    },
+    {
+      "title": "Edmund Dulac's Fairy-Book",
+      "stories": 15,
+      "val_stories": 1,
+      "chars": 308490,
+      "val_chars": 30439,
+      "val_method": "seed"
+    },
+    {
+      "title": "Fairy Tales of All Nations",
+      "stories": 28,
+      "val_stories": 3,
+      "chars": 429809,
+      "val_chars": 43201,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Tales of Mother Goose",
+      "stories": 8,
+      "val_stories": 1,
+      "chars": 90405,
+      "val_chars": 8976,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Happy Prince and Other Tales",
+      "stories": 5,
+      "val_stories": 1,
+      "chars": 85528,
+      "val_chars": 8616,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Great Big Treasury of Beatrix Potter",
+      "stories": 19,
+      "val_stories": 2,
+      "chars": 155068,
+      "val_chars": 15137,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Junior Classics, Volume 1",
+      "stories": 115,
+      "val_stories": 3,
+      "chars": 689378,
+      "val_chars": 68773,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Junior Classics, Volume 4",
+      "stories": 79,
+      "val_stories": 4,
+      "chars": 706670,
+      "val_chars": 70703,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Junior Classics, Volume 5",
+      "stories": 38,
+      "val_stories": 2,
+      "chars": 733282,
+      "val_chars": 73663,
+      "val_method": "seed"
+    },
+    {
+      "title": "Alice's Adventures in Wonderland",
+      "stories": 12,
+      "val_stories": 1,
+      "chars": 142535,
+      "val_chars": 11546,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Through the Looking-Glass",
+      "stories": 12,
+      "val_stories": 4,
+      "chars": 158655,
+      "val_chars": 26180,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Anne of Green Gables",
+      "stories": 38,
+      "val_stories": 5,
+      "chars": 558128,
+      "val_chars": 61320,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Black Beauty",
+      "stories": 49,
+      "val_stories": 5,
+      "chars": 301667,
+      "val_chars": 35077,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Gulliver's Travels",
+      "stories": 39,
+      "val_stories": 4,
+      "chars": 569165,
+      "val_chars": 55927,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Jungle Book",
+      "stories": 7,
+      "val_stories": 1,
+      "chars": 270803,
+      "val_chars": 33266,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Second Jungle Book",
+      "stories": 8,
+      "val_stories": 1,
+      "chars": 343643,
+      "val_chars": 43053,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lilith",
+      "stories": 47,
+      "val_stories": 5,
+      "chars": 497946,
+      "val_chars": 44843,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Little Women",
+      "stories": 47,
+      "val_stories": 5,
+      "chars": 1004595,
+      "val_chars": 106003,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Peter Pan",
+      "stories": 17,
+      "val_stories": 1,
+      "chars": 254448,
+      "val_chars": 18283,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Phantastes",
+      "stories": 25,
+      "val_stories": 3,
+      "chars": 369697,
+      "val_chars": 39404,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Princess and Curdie",
+      "stories": 35,
+      "val_stories": 5,
+      "chars": 297907,
+      "val_chars": 29416,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Princess and the Goblin",
+      "stories": 32,
+      "val_stories": 5,
+      "chars": 272486,
+      "val_chars": 25771,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Robinson Crusoe",
+      "stories": 20,
+      "val_stories": 2,
+      "chars": 620344,
+      "val_chars": 58127,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Secret Garden",
+      "stories": 27,
+      "val_stories": 2,
+      "chars": 427431,
+      "val_chars": 43670,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Treasure Island",
+      "stories": 34,
+      "val_stories": 3,
+      "chars": 359918,
+      "val_chars": 31612,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Water-Babies",
+      "stories": 8,
+      "val_stories": 1,
+      "chars": 351940,
+      "val_chars": 58623,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Wind in the Willows",
+      "stories": 12,
+      "val_stories": 1,
+      "chars": 323700,
+      "val_chars": 26294,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Winnie-the-Pooh",
+      "stories": 10,
+      "val_stories": 1,
+      "chars": 120222,
+      "val_chars": 10442,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Wonderful Wizard of Oz",
+      "stories": 24,
+      "val_stories": 4,
+      "chars": 205379,
+      "val_chars": 16873,
+      "val_method": "suffix"
+    }
+  ]
+}

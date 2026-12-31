@@ -6,8 +6,13 @@ venv/
 
 # Model checkpoints
 checkpoints/
+checkpoints_bpe/
 *.pt
 *.pth
+
+# Generated token cache
+data/processed/*.bin
+data/processed/token_cache.json
 
 # Environment variables
 .env
