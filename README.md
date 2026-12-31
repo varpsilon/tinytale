@@ -128,7 +128,7 @@ model:
 | `N_EMBD` | 640 |
 | `N_HEAD` | 10 (head dim 64) |
 | `N_LAYER` | 24 |
-| `DROPOUT` | 0.15 |
+| `DROPOUT` | 0.25 |
 | params | 128,987,392 |
 
 optimization:
@@ -139,14 +139,15 @@ optimization:
 | betas | (0.9, 0.95) |
 | lr | 5e-4 -> 5e-5 cosine |
 | warmup | 800 steps |
-| weight decay | 0.1, weight matrices only (no decay on biases/LayerNorm) |
+| weight decay | 0.2, weight matrices only (no decay on biases/LayerNorm) |
 | grad clip | 1.0 |
+| label smoothing | 0.05 on training loss only (eval loss unsmoothed) |
 | batch / tokens per step | 8 x 512 = 4,096 (4 per GPU on 2x T4) |
 | max steps | 40,000 |
 | total token passes | 163.84M (~27.7 epochs over 5.9M train tokens) |
 | eval | every 250 steps, 32 fixed evenly-spaced windows per split |
 | checkpoints | every 1000 steps + `best.pt` on every val improvement |
-| early stop | 8,000 steps without val improvement |
+| early stop | disabled by default so the full 40k schedule runs (`EARLY_STOP_PATIENCE=0`) |
 | amp | fp16 + GradScaler on T4, native bf16 on Ampere+ (compute capability >= 8) |
 | compile | `torch.compile` default mode on cuda, fixed static shape, warmup with eager fallback |
 | DDP | gradient all-reduce compressed to fp16 on T4 / bf16 on Ampere+ |
@@ -208,12 +209,12 @@ correctness / resume guarantees:
 
 - `train.py` refuses to start on missing split/tokenizer, vocab size mismatch, wrong BPE EOS handling, EOS count mismatch, or encode/decode round-trip mismatch.
 - checkpoints record architecture shape + tokenizer identity (`kind`, `vocab_size`, `eos_token`, `eos_id`, sha256 of vocab metadata + backend tokenizer file); resume checkpoints also record train/val hashes. resume fails loudly on any architecture or tokenizer mismatch; use a fresh `CHECKPOINT_DIR` instead.
-- resume restores weights, optimizer, scaler, step and best val/step. optimizer state is kept while current weight decay/betas are applied, and lr is recomputed from the current step and `MAX_STEPS`. dropout, lr, wd and steps can be changed for a new stage without a shape mismatch.
+- resume restores weights, optimizer, scaler, step and best val/step. optimizer state is kept while current weight decay/betas are applied, and lr is recomputed from the current step and `MAX_STEPS`. dropout, label smoothing, lr, wd and steps can be changed for a new stage without a shape mismatch.
 - legacy weight-only or char-tokenizer checkpoints are rejected by `train.py` for safety; `generate.py` still loads them for inference.
 - RNG state is not saved, so a resumed run is not bit-identical to an uninterrupted one. cross-rank/GPU nondeterminism also applies; val windows and seeds are deterministic.
 - `model.pt` is written at step 0 too, so a crash after the initial best checkpoint still resumes cleanly. a directory with `best.pt` but no `model.pt` raises instead of silently overwriting it.
 
-runtime overrides (env vars): `MAX_STEPS`, `EVAL_INTERVAL`, `EVAL_ITERS`, `SAVE_INTERVAL`, `LOG_INTERVAL`, `BATCH_SIZE`, `BLOCK_SIZE`, `EARLY_STOP_PATIENCE`, `CHECKPOINT_DIR`, `TOKENIZER_FILE`, `TORCH_COMPILE=0`, `TORCH_COMPILE_MODE`, `DDP_COMPRESS=0`, `GPU_DATA_TOKENS`, `START_STEP` (advance step pointer using checkpoint weights/optimizer; requires an existing resume checkpoint).
+runtime overrides (env vars): `MAX_STEPS`, `EVAL_INTERVAL`, `EVAL_ITERS`, `SAVE_INTERVAL`, `LOG_INTERVAL`, `BATCH_SIZE`, `BLOCK_SIZE`, `EARLY_STOP_PATIENCE`, `LABEL_SMOOTHING`, `CHECKPOINT_DIR`, `TOKENIZER_FILE`, `TORCH_COMPILE=0`, `TORCH_COMPILE_MODE`, `DDP_COMPRESS=0`, `GPU_DATA_TOKENS`, `START_STEP` (advance step pointer using checkpoint weights/optimizer; requires an existing resume checkpoint).
 
 ## generation
 
@@ -257,7 +258,7 @@ on two T4s (Kaggle), use both GPUs with DDP; the global batch stays 8 (4 per GPU
 python3 -m torch.distributed.run --standalone --nproc_per_node=2 train.py
 ```
 
-the token cache rebuilds automatically if missing or stale (it is gitignored). resume is automatic from `checkpoints_bpe/model.pt` when present; to extend a run change `MAX_STEPS`, for a new stage use a fresh `CHECKPOINT_DIR`. set `EARLY_STOP_PATIENCE=0` to disable early stopping.
+the token cache rebuilds automatically if missing or stale (it is gitignored). resume is automatic from `checkpoints_bpe/model.pt` when present; to extend a run change `MAX_STEPS`, for a new stage use a fresh `CHECKPOINT_DIR`. early stopping is off by default so the full 40k schedule runs; set `EARLY_STOP_PATIENCE=2500` to re-enable it.
 
 full rebuild from raw books (only needed if you change cleaning/splitting/tokenizer):
 

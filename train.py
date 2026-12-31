@@ -57,6 +57,11 @@ if BATCH_SIZE <= 0 or BLOCK_SIZE <= 0:
 EARLY_STOP_PATIENCE = int(
     os.environ.get("EARLY_STOP_PATIENCE", config.EARLY_STOP_PATIENCE)
 )
+LABEL_SMOOTHING = float(
+    os.environ.get("LABEL_SMOOTHING", getattr(config, "LABEL_SMOOTHING", 0.0))
+)
+if not 0.0 <= LABEL_SMOOTHING < 1.0:
+    raise ValueError("LABEL_SMOOTHING must be in [0, 1).")
 
 # Keep fixed-size training/eval graphs memory-safe on T4; larger corpora fall
 # back to pinned host storage and direct batch slicing.
@@ -84,11 +89,14 @@ else:
     device = "cpu"
 
 if WORLD_SIZE > 1:
-    dist.init_process_group(
-        backend="nccl" if USE_CUDA else "gloo",
-        rank=RANK,
-        world_size=WORLD_SIZE,
-    )
+    pg_kwargs = {
+        "backend": "nccl" if USE_CUDA else "gloo",
+        "rank": RANK,
+        "world_size": WORLD_SIZE,
+    }
+    if USE_CUDA:
+        pg_kwargs["device_id"] = torch.device(device)
+    dist.init_process_group(**pg_kwargs)
 
 if BATCH_SIZE % WORLD_SIZE != 0:
     raise ValueError(
@@ -774,7 +782,9 @@ if COMPILE_REQUESTED:
             with autocast_context():
                 logits_w = compiled_model(xw)
                 loss_w = F.cross_entropy(
-                    logits_w.view(-1, logits_w.size(-1)), yw.view(-1)
+                    logits_w.view(-1, logits_w.size(-1)),
+                    yw.view(-1),
+                    label_smoothing=LABEL_SMOOTHING,
                 )
             if needs_scaler:
                 scaler.scale(loss_w).backward()
@@ -850,6 +860,7 @@ if IS_MAIN:
         + f" | grad clip: {config.GRAD_CLIP} | "
         f"lr {config.LEARNING_RATE:g}->{config.MIN_LR:g} | "
         f"warmup {config.WARMUP_STEPS} | wd {config.WEIGHT_DECAY} | "
+        f"dropout {model_config['dropout']} | label smooth {LABEL_SMOOTHING} | "
         f"early stop: {EARLY_STOP_PATIENCE or 'off'}"
     )
 
@@ -881,7 +892,11 @@ try:
         x, y = get_batch(train_data)
         with autocast_context():
             logits = model(x)
-            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), y.view(-1))
+            loss = F.cross_entropy(
+                logits.view(-1, logits.size(-1)),
+                y.view(-1),
+                label_smoothing=LABEL_SMOOTHING,
+            )
 
         if needs_scaler:
             scaler.scale(loss).backward()
