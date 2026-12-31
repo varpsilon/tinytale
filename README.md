@@ -145,7 +145,7 @@ optimization:
 | max steps | 40,000 |
 | total token passes | 163.84M (~27.7 epochs over 5.9M train tokens) |
 | eval | every 250 steps, 32 fixed evenly-spaced windows per split |
-| checkpoints | every 500 steps + `best.pt` on every val improvement |
+| checkpoints | every 1000 steps + `best.pt` on every val improvement |
 | early stop | 8,000 steps without val improvement |
 | amp | fp16 + GradScaler on T4, native bf16 on Ampere+ (compute capability >= 8) |
 | compile | `torch.compile` default mode on cuda, fixed static shape, warmup with eager fallback |
@@ -198,11 +198,11 @@ positions are a learned absolute table (`spot_pot`, 512 x 640). training crops a
 speed and memory path:
 
 - **token cache**: `train.py` builds `data/processed/train.bin` / `val.bin` (uint16) once from the tokenizer and split hashes, validates EOS counts + exact decode round-trip, then memmaps them. on cuda the whole train/val streams (5.9M / 0.66M tokens <= 20M limit) are copied once into a GPU-resident long tensor so batches are one indexing op with zero host transfer per step. larger corpora fall back to pinned host memory (override `GPU_DATA_TOKENS`).
-- **fixed shapes**: training and eval both run at `LOCAL_BATCH_SIZE x 512`, so `torch.compile(mode=default, dynamic=False)` specializes one graph. a one-time compile warmup runs forward+backward before DDP (with weights/optimizer untouched and grads discarded) and falls back to eager on any failure.
+- **fixed shapes**: training and eval both run at `LOCAL_BATCH_SIZE x 512`, so `torch.compile(mode=default, dynamic=False)` specializes one graph. compile wraps the DDP model so TorchDynamo's built-in DDPOptimizer splits backward at bucket boundaries and overlaps all-reduce with backward compute. a one-time no-sync warmup runs forward+backward (weights/optimizer untouched, grads discarded) and falls back to eager on all ranks if any rank fails.
 - **DDP**: 2x T4 uses `torch.distributed.run`, usually `--nproc_per_node=2`, splitting the global batch (4 per GPU) and averaging gradients. `fp16_compress_hook` is used on T4 and `bf16_compress_hook` on native Ampere+ so gradient communication matches the AMP dtype.
 - **fused optimizer**: AdamW uses `fused=True` on CUDA; `zero_grad(set_to_none=True)` frees gradient buffers; grad clipping and stats avoid extra host syncs.
 - **eval**: 32 fixed evenly-spaced windows per split, sharded across DDP ranks in static chunks with padded rows masked out of the loss and one all-reduce per split. eval runs at step 0 before training, which also warms the eval graph.
-- **atomic checkpoints**: written to `.tmp` then `os.replace`d. `best.pt` is saved whenever val improves; `model.pt` carries model + optimizer + scaler + step + best_val + best_step. an interrupted run saves a resume checkpoint in `finally`.
+- **atomic checkpoints**: written to `.tmp` then `os.replace`d. `best.pt` is saved whenever val improves; `model.pt` carries model + optimizer + scaler + step + best_val + best_step. an interrupted run saves a resume checkpoint in `finally`. resume checkpoints are written every 1000 steps to cut synchronous multi-GB disk writes (only a few minutes of progress at risk).
 
 correctness / resume guarantees:
 

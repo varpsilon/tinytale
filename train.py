@@ -16,6 +16,7 @@ TinyTale training script.
 """
 
 from pathlib import Path
+import contextlib
 import hashlib
 import json
 import math
@@ -705,49 +706,7 @@ if start_step_override is not None:
         best_step = max(best_step, forced_step)
         last_saved_step = forced_step
 
-compile_active = False
 compress_name = None
-train_model = raw_model
-
-if COMPILE_REQUESTED:
-    if IS_MAIN:
-        print(f"Compiling model (mode={COMPILE_MODE}) — one-time warmup...", flush=True)
-    try:
-        train_model = torch.compile(
-            raw_model, mode=COMPILE_MODE, dynamic=False
-        )
-        # Trigger compilation and backward once outside DDP, then discard grads.
-        # Weights and optimizer state are untouched; RNG is reseeded after.
-        raw_model.train()
-        optimizer.zero_grad(set_to_none=True)
-        xw, yw = get_batch(train_data)
-        with autocast_context():
-            logits_w = train_model(xw)
-            loss_w = F.cross_entropy(
-                logits_w.view(-1, logits_w.size(-1)), yw.view(-1)
-            )
-        if needs_scaler:
-            scaler.scale(loss_w).backward()
-        else:
-            loss_w.backward()
-        optimizer.zero_grad(set_to_none=True)
-        compile_active = True
-        if IS_MAIN:
-            print("Compile warmup OK.", flush=True)
-    except Exception as e:
-        if IS_MAIN:
-            print(
-                f"torch.compile failed ({type(e).__name__}: {e}); using eager.",
-                flush=True,
-            )
-        try:
-            torch._dynamo.reset()
-        except Exception:
-            pass
-        train_model = raw_model
-        optimizer.zero_grad(set_to_none=True)
-        compile_active = False
-
 if WORLD_SIZE > 1:
     # Data-parallel across GPUs. Each rank gets its own random stream below;
     # gradients are averaged, matching the single-GPU batch math.
@@ -756,10 +715,10 @@ if WORLD_SIZE > 1:
     if USE_CUDA:
         ddp_kwargs["device_ids"] = [LOCAL_RANK]
     try:
-        model = torch.nn.parallel.DistributedDataParallel(train_model, **ddp_kwargs)
+        model = torch.nn.parallel.DistributedDataParallel(raw_model, **ddp_kwargs)
     except (TypeError, RuntimeError):
         model = torch.nn.parallel.DistributedDataParallel(
-            train_model, device_ids=([LOCAL_RANK] if USE_CUDA else None)
+            raw_model, device_ids=([LOCAL_RANK] if USE_CUDA else None)
         )
     if COMPRESS_GRADIENTS:
         try:
@@ -788,7 +747,78 @@ if WORLD_SIZE > 1:
         if compress_name is None and IS_MAIN:
             print("DDP gradient compression unavailable; using fp32 grads.")
 else:
-    model = train_model
+    model = raw_model
+
+# Compile after DDP wrapping so TorchDynamo's DDPOptimizer can split the
+# backward graph along DDP bucket boundaries and overlap all-reduce with
+# compute. Compiling before DDP fuses backward into one atomic graph, which
+# delays every all-reduce until the full backward finishes.
+compile_active = False
+train_target = model
+if COMPILE_REQUESTED:
+    if IS_MAIN:
+        print(f"Compiling model (mode={COMPILE_MODE}) — one-time warmup...", flush=True)
+    local_compile_ok = False
+    compiled_model = None
+    try:
+        compiled_model = torch.compile(train_target, mode=COMPILE_MODE, dynamic=False)
+        # Trigger compilation and backward once without DDP gradient sync, then
+        # discard grads. Weights/optimizer state stay untouched; RNG is reseeded.
+        raw_model.train()
+        optimizer.zero_grad(set_to_none=True)
+        xw, yw = get_batch(train_data)
+        sync_ctx = (
+            train_target.no_sync() if WORLD_SIZE > 1 else contextlib.nullcontext()
+        )
+        with sync_ctx:
+            with autocast_context():
+                logits_w = compiled_model(xw)
+                loss_w = F.cross_entropy(
+                    logits_w.view(-1, logits_w.size(-1)), yw.view(-1)
+                )
+            if needs_scaler:
+                scaler.scale(loss_w).backward()
+            else:
+                loss_w.backward()
+        optimizer.zero_grad(set_to_none=True)
+        local_compile_ok = True
+    except Exception as e:
+        if IS_MAIN:
+            print(
+                f"torch.compile failed ({type(e).__name__}: {e}); using eager.",
+                flush=True,
+            )
+        compiled_model = None
+        optimizer.zero_grad(set_to_none=True)
+
+    if WORLD_SIZE > 1:
+        # Keep ranks in lockstep: if any rank failed to compile, all run eager.
+        ok = torch.tensor(
+            [1 if local_compile_ok else 0], device=device, dtype=torch.int32
+        )
+        dist.all_reduce(ok, op=dist.ReduceOp.SUM)
+        if int(ok.item()) != WORLD_SIZE:
+            if local_compile_ok:
+                local_compile_ok = False
+                try:
+                    torch._dynamo.reset()
+                except Exception:
+                    pass
+            optimizer.zero_grad(set_to_none=True)
+            if IS_MAIN:
+                print("Compile failed on a rank; all ranks using eager.", flush=True)
+    if local_compile_ok:
+        model = compiled_model
+        compile_active = True
+        if IS_MAIN:
+            print("Compile warmup OK.", flush=True)
+    else:
+        try:
+            torch._dynamo.reset()
+        except Exception:
+            pass
+        model = train_target
+        compile_active = False
 
 # Reset RNG after compile warmup so data/dropout streams are fresh per rank.
 set_seed(config.SEED + RANK)
