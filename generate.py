@@ -252,7 +252,32 @@ def trim_clean_end(prompt_text, full_text, eos_token=None):
     return (prefix + cont).rstrip()
 
 
+def print_help():
+    print(
+        "usage: python3 generate.py [prompt] [max_new_tokens] [temperature] "
+        "[top_k] [top_p] [repetition_penalty] [seed]\n\n"
+        "all positional args are optional. temperature=0 gives greedy decoding.\n"
+        "checkpoint discovery prefers best.pt, then model.pt in checkpoints_bpe/\n"
+        "(override with CHECKPOINT_DIR).\n\n"
+        "defaults:\n"
+        "  prompt              Once upon a time\n"
+        f"  max_new_tokens      {getattr(config, 'GENERATE_MAX_TOKENS', 600)}\n"
+        f"  temperature         {getattr(config, 'TEMPERATURE', 0.8)}\n"
+        f"  top_k               {getattr(config, 'TOP_K', 40)}\n"
+        f"  top_p               {getattr(config, 'TOP_P', 0.95)}\n"
+        f"  repetition_penalty  {getattr(config, 'REPETITION_PENALTY', 1.1)}\n"
+        f"  seed                {getattr(config, 'SEED', 42)}\n\n"
+        "examples:\n"
+        '  python3 generate.py\n'
+        '  python3 generate.py "Once upon a time" 600 0.8 40 0.95 1.1 42'
+    )
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print_help()
+        return
+
     checkpoint = find_checkpoint()
 
     prompt = sys.argv[1] if len(sys.argv) > 1 else "Once upon a time"

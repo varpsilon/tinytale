@@ -227,7 +227,7 @@ python3 generate.py
 python3 generate.py "Once upon a time" 600 0.8 40 0.95 1.1 42
 ```
 
-positional args (all optional): `prompt`, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`. `temperature=0` selects greedy decoding. BPE and legacy char checkpoints are both supported: architecture is read from checkpoint `config`, and the matching tokenizer is located/validated by metadata (or inferred by vocab size for old weight-only checkpoints).
+positional args (all optional): `prompt`, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`. `-h` / `--help` prints the usage and defaults without loading a checkpoint. `temperature=0` selects greedy decoding. BPE and legacy char checkpoints are both supported: architecture is read from checkpoint `config`, and the matching tokenizer is located/validated by metadata (or inferred by vocab size for old weight-only checkpoints).
 
 sampling uses temperature, top-k, top-p, repetition penalty and a KV cache. token ids that would decode to invalid/control text (stray byte fragments, replacement chars, control codes) are masked out of sampling so output stays clean UTF-8. generation stops on `<|endoftext|>` or after `max_new_tokens`, then trims back to the last complete sentence at a real sentence boundary with balanced quotes (with abbreviation/initial handling); if no sentence boundary exists it falls back to a whole-word cut plus `...`, never mid-word. the prompt is always preserved.
 
