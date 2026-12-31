@@ -168,6 +168,37 @@ def blocked_generation_ids(tok):
     return blocked
 
 
+def quote_states(text):
+    """Track whether double and single quotes are open after each char."""
+    states = []
+    double_open = False
+    single_open = False
+    for i, ch in enumerate(text):
+        prev = text[i - 1] if i else ""
+        nxt = text[i + 1] if i + 1 < len(text) else ""
+        if ch == '"':
+            double_open = not double_open
+        elif ch == "“":
+            double_open = True
+        elif ch == "”":
+            double_open = False
+        elif ch == "'":
+            if prev.isalnum() and nxt.isalnum():
+                pass
+            elif single_open:
+                if not prev.isspace():
+                    single_open = False
+            elif not prev or prev.isspace() or prev in "([{—–-":
+                single_open = True
+        elif ch == "‘":
+            single_open = True
+        elif ch == "’":
+            if single_open and not (prev.isalnum() and nxt.isalnum()):
+                single_open = False
+        states.append((double_open, single_open))
+    return states
+
+
 def trim_clean_end(prompt_text, full_text, eos_token=None):
     """Keep prompt + a clean ending at a sentence boundary, never mid-word."""
     cont = full_text
@@ -182,12 +213,18 @@ def trim_clean_end(prompt_text, full_text, eos_token=None):
     if not cont:
         return prefix.rstrip()
 
-    # Already ends at a complete sentence.
-    if re.search(r'[.!?…](?:["\'”’)\]]+)?$', cont):
+    states = quote_states(prefix + cont)
+    balanced = not states or states[-1] == (False, False)
+
+    # Already ends at a complete sentence with no dangling quote.
+    if balanced and re.search(r'[.!?…](?:["\'”’)\]]+)?$', cont):
         return (prefix + cont).rstrip()
 
     # Otherwise walk back to the last real sentence boundary.
     for match in reversed(list(SENTENCE_END_RE.finditer(cont))):
+        end = len(prefix) + match.end()
+        if states[end - 1] != (False, False):
+            continue
         before = cont[:match.start()]
         word_match = re.search(r"([A-Za-z]+)$", before)
         word = word_match.group(1) if word_match else ""
