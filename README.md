@@ -214,6 +214,8 @@ correctness / resume guarantees:
 - RNG state is not saved, so a resumed run is not bit-identical to an uninterrupted one. cross-rank/GPU nondeterminism also applies; val windows and seeds are deterministic.
 - `model.pt` is written at step 0 too, so a crash after the initial best checkpoint still resumes cleanly. a directory with `best.pt` but no `model.pt` raises instead of silently overwriting it.
 
+observed run (2x T4, seed 42): val loss bottomed out at 3.6017 at step 8,500, then climbed to 4.0669 by step 40,000 while train loss fell to 0.8312. `best.pt` stays on the step-8,500 checkpoint and `generate.py` picks it automatically. the 129M model is overfitting the 26M-char corpus; more data is the next thing to try.
+
 runtime overrides (env vars): `MAX_STEPS`, `EVAL_INTERVAL`, `EVAL_ITERS`, `SAVE_INTERVAL`, `LOG_INTERVAL`, `BATCH_SIZE`, `BLOCK_SIZE`, `EARLY_STOP_PATIENCE`, `LABEL_SMOOTHING`, `CHECKPOINT_DIR`, `TOKENIZER_FILE`, `TORCH_COMPILE=0`, `TORCH_COMPILE_MODE`, `DDP_COMPRESS=0`, `GPU_DATA_TOKENS`, `START_STEP` (advance step pointer using checkpoint weights/optimizer; requires an existing resume checkpoint).
 
 ## generation
@@ -227,7 +229,7 @@ python3 generate.py "Once upon a time" 600 0.8 40 0.95 1.1 42
 
 positional args (all optional): `prompt`, `max_new_tokens`, `temperature`, `top_k`, `top_p`, `repetition_penalty`, `seed`. `temperature=0` selects greedy decoding. BPE and legacy char checkpoints are both supported: architecture is read from checkpoint `config`, and the matching tokenizer is located/validated by metadata (or inferred by vocab size for old weight-only checkpoints).
 
-sampling uses temperature, top-k, top-p, repetition penalty and a KV cache. token ids that would decode to invalid/control text (stray byte fragments, replacement chars, control codes) are masked out of sampling so output stays clean UTF-8. generation stops on `<|endoftext|>` or after `max_new_tokens`, then trims back to the last complete sentence at a real sentence boundary (with abbreviation/initial handling); if no sentence boundary exists it falls back to a whole-word cut plus `...`, never mid-word. the prompt is always preserved.
+sampling uses temperature, top-k, top-p, repetition penalty and a KV cache. token ids that would decode to invalid/control text (stray byte fragments, replacement chars, control codes) are masked out of sampling so output stays clean UTF-8. generation stops on `<|endoftext|>` or after `max_new_tokens`, then trims back to the last complete sentence at a real sentence boundary with balanced quotes (with abbreviation/initial handling); if no sentence boundary exists it falls back to a whole-word cut plus `...`, never mid-word. the prompt is always preserved.
 
 ## files
 
@@ -241,6 +243,7 @@ sampling uses temperature, top-k, top-p, repetition penalty and a KV cache. toke
 | `train.py` | uint16 token cache, GPU-resident data, AMP, `torch.compile`, DDP + dtype-matched grad compression, sharded eval, atomic checkpoints, metadata checks, resume, early stop |
 | `generate.py` | load BPE or legacy char checkpoint, sample, block invalid tokens, clean EOS/sentence trim |
 | `config.py` | all hyperparameters above |
+| `tests/` | unit checks for generation cleanup |
 | `requirements.txt` | `torch>=2.1`, `tokenizers>=0.15`, `numpy>=1.24` |
 
 ## run it
@@ -280,4 +283,10 @@ config.WARMUP_STEPS = 2
 runpy.run_path("train.py", run_name="__main__")
 PY
 CHECKPOINT_DIR=/tmp/tinytale_smoke python3 generate.py "Once upon a time" 40
+```
+
+run the unit tests (stdlib `unittest`, no extra install):
+
+```bash
+python3 -m unittest
 ```
