@@ -17,6 +17,7 @@ TinyTale training script.
 
 from pathlib import Path
 import contextlib
+import gzip
 import hashlib
 import json
 import math
@@ -36,6 +37,8 @@ from tokenizer import Tokenizer
 PROCESSED_DIR = Path("data/processed")
 TRAIN_FILE = PROCESSED_DIR / "train.txt"
 VAL_FILE = PROCESSED_DIR / "val.txt"
+TRAIN_GZ = PROCESSED_DIR / "train.txt.gz"
+VAL_GZ = PROCESSED_DIR / "val.txt.gz"
 TRAIN_BIN = PROCESSED_DIR / "train.bin"
 VAL_BIN = PROCESSED_DIR / "val.bin"
 CACHE_META = PROCESSED_DIR / "token_cache.json"
@@ -63,9 +66,10 @@ LABEL_SMOOTHING = float(
 if not 0.0 <= LABEL_SMOOTHING < 1.0:
     raise ValueError("LABEL_SMOOTHING must be in [0, 1).")
 
-# Keep fixed-size training/eval graphs memory-safe on T4; larger corpora fall
-# back to pinned host storage and direct batch slicing.
-GPU_DATA_TOKEN_LIMIT = int(os.environ.get("GPU_DATA_TOKENS", "20000000"))
+# Keep fixed-size training/eval graphs memory-safe on T4; the 5x expanded
+# ~33M-token train split fits this limit for zero-host-transfer batches, while
+# still falling back to pinned host storage on smaller GPUs via env override.
+GPU_DATA_TOKEN_LIMIT = int(os.environ.get("GPU_DATA_TOKENS", "50000000"))
 
 
 def set_seed(seed):
@@ -184,9 +188,27 @@ def atomic_write_text(text, path):
 
 
 # ---- tokenizer / pre-tokenized binary cache ------------------------------
-if not TRAIN_FILE.exists() or not VAL_FILE.exists():
+def resolve_text_path(plain, compressed):
+    if plain.exists():
+        return plain
+    if compressed.exists():
+        return compressed
+    return plain
+
+
+def read_text_file(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return f.read()
+    return path.read_text(encoding="utf-8")
+
+
+TRAIN_INPUT = resolve_text_path(TRAIN_FILE, TRAIN_GZ)
+VAL_INPUT = resolve_text_path(VAL_FILE, VAL_GZ)
+if not TRAIN_INPUT.exists() or not VAL_INPUT.exists():
     raise FileNotFoundError(
-        "Missing train/val split. Run prepare_data.py and split_data.py first."
+        "Missing train/val split (train.txt[.gz], val.txt[.gz]). "
+        "Run prepare_corpus.py and split_data.py first."
     )
 if not VOCAB_FILE.exists():
     raise FileNotFoundError(
@@ -235,9 +257,18 @@ def tokenizer_signature(vocab_file):
     return h.hexdigest()
 
 
+def text_file_sha256(path):
+    h = hashlib.sha256()
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 TOKENIZER_SHA = tokenizer_signature(VOCAB_FILE)
-TRAIN_TEXT_SHA = file_sha256(TRAIN_FILE)
-VAL_TEXT_SHA = file_sha256(VAL_FILE)
+TRAIN_TEXT_SHA = text_file_sha256(TRAIN_INPUT)
+VAL_TEXT_SHA = text_file_sha256(VAL_INPUT)
 TOKEN_CACHE_KEY = {
     "version": 1,
     "dtype": "uint16",
@@ -325,8 +356,8 @@ def _encode_split_to_uint16(path, label, text):
 
 
 def build_token_cache():
-    train_text = TRAIN_FILE.read_text(encoding="utf-8")
-    val_text = VAL_FILE.read_text(encoding="utf-8")
+    train_text = read_text_file(TRAIN_INPUT)
+    val_text = read_text_file(VAL_INPUT)
     train_tokens = _encode_split_to_uint16(TRAIN_BIN, "train", train_text)
     val_tokens = _encode_split_to_uint16(VAL_BIN, "val", val_text)
     if train_tokens <= BLOCK_SIZE or val_tokens <= BLOCK_SIZE:

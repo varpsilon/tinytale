@@ -14,12 +14,12 @@ WEIGHT_DECAY = 0.2
 BETAS = (0.9, 0.95)
 GRAD_CLIP = 1.0
 LABEL_SMOOTHING = 0.05
-MAX_STEPS = 40000
+MAX_STEPS = 50000
 EVAL_INTERVAL = 250
 EVAL_ITERS = 32
 SAVE_INTERVAL = 1000
 LOG_INTERVAL = 50
-EARLY_STOP_PATIENCE = 0  # full 40k-step schedule; set >0 to re-enable
+EARLY_STOP_PATIENCE = 0  # full 50k-step schedule; set >0 to re-enable
 
 # Generation defaults
 GENERATE_MAX_TOKENS = 600

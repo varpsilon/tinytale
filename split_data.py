@@ -2,7 +2,7 @@
 Story-aware 90/10 train/validation split for TinyTale.
 
 Reads data/processed/combined.txt and data/processed/manifest.json (written by
-prepare_data.py) and holds out whole stories so validation never cuts through a
+prepare_corpus.py / prepare_data.py) and holds out whole stories so validation never cuts through a
 story or word:
 
 - Anthologies/collections: a deterministic shuffled subset of whole stories,
@@ -10,16 +10,21 @@ story or word:
 - Novels/chapter books: a contiguous suffix of whole chapters near 10% of the
   book (a clean held-out ending, not chapters scattered through the plot).
 
+The per-book `kind` field in data/processed/manifest.json drives the choice;
+NOVEL_FILES is kept only as a legacy fallback for older manifests without it.
+
 Each story is written as its own document separated by the <|endoftext|>
 marker so the byte-level BPE tokenizer can reserve an explicit EOS token and
 the language model learns where stories end.
 """
 
 from pathlib import Path
+import gzip
 import json
 import random
 
 SOURCE_FILE = Path("data/processed/combined.txt")
+SOURCE_GZ = Path("data/processed/combined.txt.gz")
 MANIFEST_FILE = Path("data/processed/manifest.json")
 OUTPUT_DIR = Path("data/processed")
 
@@ -28,6 +33,7 @@ SEED = 42
 EOS_MARKER = "<|endoftext|>"
 DOC_SEPARATOR = f"\n\n{EOS_MARKER}\n\n"
 
+# Legacy fallback for old manifests that lack a per-book `kind` field.
 # Narrative books with a single continuous story arc: hold out a contiguous
 # suffix of chapters so validation is a coherent piece of the novel.
 NOVEL_FILES = {
@@ -117,20 +123,28 @@ def build_split_text(docs):
 
 
 def main():
-    if not SOURCE_FILE.exists():
-        raise FileNotFoundError(f"Dataset not found: {SOURCE_FILE}")
+    source = SOURCE_FILE
+    if not source.exists() and SOURCE_GZ.exists():
+        source = SOURCE_GZ
+    if not source.exists():
+        raise FileNotFoundError(f"Dataset not found: {SOURCE_FILE} (or .gz)")
     if not MANIFEST_FILE.exists():
         raise FileNotFoundError(
-            f"Story manifest not found: {MANIFEST_FILE} (run prepare_data.py first)"
+            f"Story manifest not found: {MANIFEST_FILE} (run prepare_corpus.py first)"
         )
 
-    text = SOURCE_FILE.read_text(encoding="utf-8")
+    if source.suffix == ".gz":
+        with gzip.open(source, "rt", encoding="utf-8") as f:
+            text = f.read()
+    else:
+        text = source.read_text(encoding="utf-8")
     if not text.strip():
         raise ValueError("Dataset is empty")
     manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
     if manifest.get("total_chars") != len(text):
         raise ValueError(
-            "manifest.json does not match combined.txt; re-run prepare_data.py"
+            "manifest.json does not match combined.txt(.gz); "
+            "re-run prepare_corpus.py"
         )
 
     train_docs, val_docs = [], []
@@ -141,7 +155,13 @@ def main():
 
     for book_idx, book in enumerate(manifest["books"]):
         stories = book["stories"]
-        if book["file"] in NOVEL_FILES:
+        kind = book.get("kind")
+        is_novel = (
+            kind == "novel"
+            if kind in ("novel", "collection")
+            else book["file"] in NOVEL_FILES
+        )
+        if is_novel:
             novel_books += 1
             val_idx = select_val_suffix(stories)
             method = "suffix"
@@ -155,7 +175,17 @@ def main():
         val_chars = sum(stories[i]["end"] - stories[i]["start"] for i in val_idx)
         book_chars = sum(s["end"] - s["start"] for s in stories)
         per_book.append(
-            (book["title"], len(stories), len(val_idx), book_chars, val_chars, method)
+            (
+                book["title"],
+                len(stories),
+                len(val_idx),
+                book_chars,
+                val_chars,
+                method,
+                kind if kind in ("novel", "collection") else (
+                    "novel" if is_novel else "collection"
+                ),
+            )
         )
 
         for selected, docs in ((False, train_docs), (True, val_docs)):
@@ -180,6 +210,12 @@ def main():
     val_path = OUTPUT_DIR / "val.txt"
     train_path.write_text(train_text, encoding="utf-8")
     val_path.write_text(val_text, encoding="utf-8")
+    (OUTPUT_DIR / "train.txt.gz").write_bytes(
+        gzip.compress(train_text.encode("utf-8"), compresslevel=9, mtime=0)
+    )
+    (OUTPUT_DIR / "val.txt.gz").write_bytes(
+        gzip.compress(val_text.encode("utf-8"), compresslevel=9, mtime=0)
+    )
 
     split_meta = {
         "val_fraction_target": VAL_FRACTION,
@@ -195,11 +231,12 @@ def main():
                 "title": title,
                 "stories": n_stories,
                 "val_stories": n_val,
+                "kind": kind,
                 "chars": book_chars,
                 "val_chars": book_val_chars,
                 "val_method": method,
             }
-            for title, n_stories, n_val, book_chars, book_val_chars, method
+            for title, n_stories, n_val, book_chars, book_val_chars, method, kind
             in per_book
         ],
     }
@@ -210,10 +247,10 @@ def main():
     total_split = len(train_text) + len(val_text)
     print("Story-aware dataset splitting completed!")
     print("-" * 52)
-    for title, n_stories, n_val, book_chars, val_chars, method in per_book:
+    for title, n_stories, n_val, book_chars, val_chars, method, kind in per_book:
         ratio = val_chars / book_chars * 100 if book_chars else 0
         print(
-            f"  {title:<32} stories {n_stories:>3} | val {n_val:>2} "
+            f"  {title[:32]:<32} stories {n_stories:>3} | val {n_val:>2} "
             f"| val chars {ratio:5.1f}% | {method}"
         )
     print("-" * 52)

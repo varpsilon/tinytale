@@ -2,16 +2,17 @@
   "val_fraction_target": 0.1,
   "seed": 42,
   "eos_marker": "<|endoftext|>",
-  "train_docs": 2154,
-  "val_docs": 144,
-  "train_chars": 23548796,
-  "val_chars": 2648427,
-  "novel_books": 20,
+  "train_docs": 6510,
+  "val_docs": 623,
+  "train_chars": 117763620,
+  "val_chars": 13167746,
+  "novel_books": 179,
   "books": [
     {
       "title": "Aesop's Fables",
       "stories": 284,
       "val_stories": 12,
+      "kind": "collection",
       "chars": 191627,
       "val_chars": 19160,
       "val_method": "seed"
@@ -20,6 +21,7 @@
       "title": "English Fairy Tales",
       "stories": 43,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 264513,
       "val_chars": 26386,
       "val_method": "seed"
@@ -28,6 +30,7 @@
       "title": "The Fairy Book",
       "stories": 36,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 654134,
       "val_chars": 65131,
       "val_method": "seed"
@@ -36,6 +39,7 @@
       "title": "Celtic Fairy Tales",
       "stories": 26,
       "val_stories": 1,
+      "kind": "collection",
       "chars": 310925,
       "val_chars": 30238,
       "val_method": "seed"
@@ -44,6 +48,7 @@
       "title": "More English Fairy Tales",
       "stories": 49,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 248888,
       "val_chars": 24930,
       "val_method": "seed"
@@ -52,6 +57,7 @@
       "title": "Household Tales (Grimm)",
       "stories": 211,
       "val_stories": 6,
+      "kind": "collection",
       "chars": 1469704,
       "val_chars": 147895,
       "val_method": "seed"
@@ -60,6 +66,7 @@
       "title": "Andersen's Fairy Tales",
       "stories": 126,
       "val_stories": 3,
+      "kind": "collection",
       "chars": 1989767,
       "val_chars": 198917,
       "val_method": "seed"
@@ -68,6 +75,7 @@
       "title": "The Blue Fairy Book",
       "stories": 37,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 726995,
       "val_chars": 72629,
       "val_method": "seed"
@@ -76,6 +84,7 @@
       "title": "The Red Fairy Book",
       "stories": 37,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 647863,
       "val_chars": 64549,
       "val_method": "seed"
@@ -84,6 +93,7 @@
       "title": "The Green Fairy Book",
       "stories": 42,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 617825,
       "val_chars": 62656,
       "val_method": "seed"
@@ -92,6 +102,7 @@
       "title": "The Yellow Fairy Book",
       "stories": 48,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 576015,
       "val_chars": 59109,
       "val_method": "seed"
@@ -100,6 +111,7 @@
       "title": "The Grey Fairy Book",
       "stories": 35,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 509601,
       "val_chars": 50693,
       "val_method": "seed"
@@ -108,6 +120,7 @@
       "title": "The Violet Fairy Book",
       "stories": 35,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 526735,
       "val_chars": 52744,
       "val_method": "seed"
@@ -116,6 +129,7 @@
       "title": "The Crimson Fairy Book",
       "stories": 36,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 502232,
       "val_chars": 50416,
       "val_method": "seed"
@@ -124,6 +138,7 @@
       "title": "The Brown Fairy Book",
       "stories": 32,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 502758,
       "val_chars": 49905,
       "val_method": "seed"
@@ -132,6 +147,7 @@
       "title": "The Pink Fairy Book",
       "stories": 41,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 505157,
       "val_chars": 50822,
       "val_method": "seed"
@@ -140,6 +156,7 @@
       "title": "The Orange Fairy Book",
       "stories": 33,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 509468,
       "val_chars": 51099,
       "val_method": "seed"
@@ -148,6 +165,7 @@
       "title": "The Olive Fairy Book",
       "stories": 28,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 479164,
       "val_chars": 48056,
       "val_method": "seed"
@@ -156,6 +174,7 @@
       "title": "The Lilac Fairy Book",
       "stories": 33,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 506372,
       "val_chars": 50847,
       "val_method": "seed"
@@ -164,6 +183,7 @@
       "title": "The Arabian Nights Entertainments",
       "stories": 32,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 589051,
       "val_chars": 59225,
       "val_method": "seed"
@@ -172,6 +192,7 @@
       "title": "Indian Fairy Tales",
       "stories": 28,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 303341,
       "val_chars": 30498,
       "val_method": "seed"
@@ -180,6 +201,7 @@
       "title": "Tales of the Punjab",
       "stories": 43,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 370905,
       "val_chars": 37154,
       "val_method": "seed"
@@ -188,6 +210,7 @@
       "title": "The Scottish Fairy Book",
       "stories": 28,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 339975,
       "val_chars": 35898,
       "val_method": "seed"
@@ -196,6 +219,7 @@
       "title": "Fairy and Folk Tales of the Irish Peasantry",
       "stories": 64,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 556638,
       "val_chars": 55616,
       "val_method": "seed"
@@ -204,6 +228,7 @@
       "title": "Irish Fairy Tales (Stephens)",
       "stories": 10,
       "val_stories": 1,
+      "kind": "collection",
       "chars": 350594,
       "val_chars": 31791,
       "val_method": "seed"
@@ -212,6 +237,7 @@
       "title": "Japanese Fairy Tales (Ozaki)",
       "stories": 21,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 368700,
       "val_chars": 37422,
       "val_method": "seed"
@@ -220,6 +246,7 @@
       "title": "Japanese Fairy Tales (Grace James)",
       "stories": 38,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 340995,
       "val_chars": 33055,
       "val_method": "seed"
@@ -228,6 +255,7 @@
       "title": "The Mabinogion",
       "stories": 12,
       "val_stories": 1,
+      "kind": "collection",
       "chars": 553460,
       "val_chars": 54144,
       "val_method": "seed"
@@ -236,6 +264,7 @@
       "title": "Edmund Dulac's Fairy-Book",
       "stories": 15,
       "val_stories": 1,
+      "kind": "collection",
       "chars": 308490,
       "val_chars": 30439,
       "val_method": "seed"
@@ -244,6 +273,7 @@
       "title": "Fairy Tales of All Nations",
       "stories": 28,
       "val_stories": 3,
+      "kind": "collection",
       "chars": 429809,
       "val_chars": 43201,
       "val_method": "seed"
@@ -252,6 +282,7 @@
       "title": "The Tales of Mother Goose",
       "stories": 8,
       "val_stories": 1,
+      "kind": "collection",
       "chars": 90405,
       "val_chars": 8976,
       "val_method": "seed"
@@ -260,6 +291,7 @@
       "title": "The Happy Prince and Other Tales",
       "stories": 5,
       "val_stories": 1,
+      "kind": "collection",
       "chars": 85528,
       "val_chars": 8616,
       "val_method": "seed"
@@ -268,6 +300,7 @@
       "title": "The Great Big Treasury of Beatrix Potter",
       "stories": 19,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 155068,
       "val_chars": 15137,
       "val_method": "seed"
@@ -276,6 +309,7 @@
       "title": "The Junior Classics, Volume 1",
       "stories": 115,
       "val_stories": 3,
+      "kind": "collection",
       "chars": 689378,
       "val_chars": 68773,
       "val_method": "seed"
@@ -284,6 +318,7 @@
       "title": "The Junior Classics, Volume 4",
       "stories": 79,
       "val_stories": 4,
+      "kind": "collection",
       "chars": 706670,
       "val_chars": 70703,
       "val_method": "seed"
@@ -292,6 +327,7 @@
       "title": "The Junior Classics, Volume 5",
       "stories": 38,
       "val_stories": 2,
+      "kind": "collection",
       "chars": 733282,
       "val_chars": 73663,
       "val_method": "seed"
@@ -300,6 +336,7 @@
       "title": "Alice's Adventures in Wonderland",
       "stories": 12,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 142535,
       "val_chars": 11546,
       "val_method": "suffix"
@@ -308,6 +345,7 @@
       "title": "Through the Looking-Glass",
       "stories": 12,
       "val_stories": 4,
+      "kind": "novel",
       "chars": 158655,
       "val_chars": 26180,
       "val_method": "suffix"
@@ -316,6 +354,7 @@
       "title": "Anne of Green Gables",
       "stories": 38,
       "val_stories": 5,
+      "kind": "novel",
       "chars": 558128,
       "val_chars": 61320,
       "val_method": "suffix"
@@ -324,6 +363,7 @@
       "title": "Black Beauty",
       "stories": 49,
       "val_stories": 5,
+      "kind": "novel",
       "chars": 301667,
       "val_chars": 35077,
       "val_method": "suffix"
@@ -332,6 +372,7 @@
       "title": "Gulliver's Travels",
       "stories": 39,
       "val_stories": 4,
+      "kind": "novel",
       "chars": 569165,
       "val_chars": 55927,
       "val_method": "suffix"
@@ -340,6 +381,7 @@
       "title": "The Jungle Book",
       "stories": 7,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 270803,
       "val_chars": 33266,
       "val_method": "suffix"
@@ -348,6 +390,7 @@
       "title": "The Second Jungle Book",
       "stories": 8,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 343643,
       "val_chars": 43053,
       "val_method": "suffix"
@@ -356,6 +399,7 @@
       "title": "Lilith",
       "stories": 47,
       "val_stories": 5,
+      "kind": "novel",
       "chars": 497946,
       "val_chars": 44843,
       "val_method": "suffix"
@@ -364,6 +408,7 @@
       "title": "Little Women",
       "stories": 47,
       "val_stories": 5,
+      "kind": "novel",
       "chars": 1004595,
       "val_chars": 106003,
       "val_method": "suffix"
@@ -372,6 +417,7 @@
       "title": "Peter Pan",
       "stories": 17,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 254448,
       "val_chars": 18283,
       "val_method": "suffix"
@@ -380,6 +426,7 @@
       "title": "Phantastes",
       "stories": 25,
       "val_stories": 3,
+      "kind": "novel",
       "chars": 369697,
       "val_chars": 39404,
       "val_method": "suffix"
@@ -388,6 +435,7 @@
       "title": "The Princess and Curdie",
       "stories": 35,
       "val_stories": 5,
+      "kind": "novel",
       "chars": 297907,
       "val_chars": 29416,
       "val_method": "suffix"
@@ -396,6 +444,7 @@
       "title": "The Princess and the Goblin",
       "stories": 32,
       "val_stories": 5,
+      "kind": "novel",
       "chars": 272486,
       "val_chars": 25771,
       "val_method": "suffix"
@@ -404,6 +453,7 @@
       "title": "Robinson Crusoe",
       "stories": 20,
       "val_stories": 2,
+      "kind": "novel",
       "chars": 620344,
       "val_chars": 58127,
       "val_method": "suffix"
@@ -412,6 +462,7 @@
       "title": "The Secret Garden",
       "stories": 27,
       "val_stories": 2,
+      "kind": "novel",
       "chars": 427431,
       "val_chars": 43670,
       "val_method": "suffix"
@@ -420,6 +471,7 @@
       "title": "Treasure Island",
       "stories": 34,
       "val_stories": 3,
+      "kind": "novel",
       "chars": 359918,
       "val_chars": 31612,
       "val_method": "suffix"
@@ -428,6 +480,7 @@
       "title": "The Water-Babies",
       "stories": 8,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 351940,
       "val_chars": 58623,
       "val_method": "suffix"
@@ -436,6 +489,7 @@
       "title": "The Wind in the Willows",
       "stories": 12,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 323700,
       "val_chars": 26294,
       "val_method": "suffix"
@@ -444,6 +498,7 @@
       "title": "Winnie-the-Pooh",
       "stories": 10,
       "val_stories": 1,
+      "kind": "novel",
       "chars": 120222,
       "val_chars": 10442,
       "val_method": "suffix"
@@ -452,8 +507,2061 @@
       "title": "The Wonderful Wizard of Oz",
       "stories": 24,
       "val_stories": 4,
+      "kind": "novel",
       "chars": 205379,
       "val_chars": 16873,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Winning His Spurs: A Tale of the Crusades",
+      "stories": 26,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 527968,
+      "val_chars": 42643,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Aunt Jo's scrap-bag, Volume 4",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 244822,
+      "val_chars": 24947,
+      "val_method": "seed"
+    },
+    {
+      "title": "Unknown to History: A Story of the Captivity of Mary of Scotland",
+      "stories": 45,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 923675,
+      "val_chars": 88061,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Story of the Grail and the Passing of Arthur",
+      "stories": 23,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 478932,
+      "val_chars": 44866,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Heidi",
+      "stories": 23,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 486961,
+      "val_chars": 42010,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The White Company",
+      "stories": 38,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 808068,
+      "val_chars": 93475,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Jack Archer: A Tale of the Crimea",
+      "stories": 25,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 533728,
+      "val_chars": 48546,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Her Father's Daughter",
+      "stories": 33,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 707408,
+      "val_chars": 85961,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Allan Quatermain",
+      "stories": 26,
+      "val_stories": 5,
+      "kind": "novel",
+      "chars": 560189,
+      "val_chars": 58046,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Erling the Bold",
+      "stories": 25,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 541336,
+      "val_chars": 57037,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Snowflakes and Sunbeams; Or, The Young Fur-traders: A Tale of the Far North",
+      "stories": 31,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 677735,
+      "val_chars": 74126,
+      "val_method": "suffix"
+    },
+    {
+      "title": "King Solomon's Mines",
+      "stories": 20,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 437992,
+      "val_chars": 49340,
+      "val_method": "suffix"
+    },
+    {
+      "title": "\"Us,\" An Old Fashioned Story",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 266214,
+      "val_chars": 25884,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Aunt Jo's scrap-bag, Volume 3",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 223157,
+      "val_chars": 22486,
+      "val_method": "seed"
+    },
+    {
+      "title": "Fairy tales from far and near",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 269701,
+      "val_chars": 26927,
+      "val_method": "seed"
+    },
+    {
+      "title": "Jack and Jill",
+      "stories": 22,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 495940,
+      "val_chars": 48396,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Puritan Twins",
+      "stories": 6,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 135258,
+      "val_chars": 19470,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Children of the New Forest",
+      "stories": 27,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 609037,
+      "val_chars": 70385,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Wet Magic",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 270711,
+      "val_chars": 19854,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Boys and I: A Child's Story for Children",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 270904,
+      "val_chars": 28526,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Eyebright: A Story",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 272080,
+      "val_chars": 24270,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Prince and the Page: A Story of the Last Crusade",
+      "stories": 16,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 364002,
+      "val_chars": 28353,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Story of the Champions of the Round Table",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 639020,
+      "val_chars": 60235,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Ivanhoe: A Romance",
+      "stories": 44,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 1005576,
+      "val_chars": 101043,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Countess Kate",
+      "stories": 15,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 343469,
+      "val_chars": 48606,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Rose in Bloom A Sequel to \"Eight Cousins\"",
+      "stories": 22,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 504490,
+      "val_chars": 45215,
+      "val_method": "suffix"
+    },
+    {
+      "title": "A little Swiss boy",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 253877,
+      "val_chars": 25058,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Railway Children",
+      "stories": 14,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 324254,
+      "val_chars": 43192,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Pioneers; Or, The Sources of the Susquehanna",
+      "stories": 41,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 952885,
+      "val_chars": 93880,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Lion of the North: A Tale of the Times of Gustavus Adolphus",
+      "stories": 25,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 584858,
+      "val_chars": 67058,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Story of King Arthur and his Knights",
+      "stories": 25,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 585960,
+      "val_chars": 66046,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Count of Monte Cristo",
+      "stories": 111,
+      "val_stories": 13,
+      "kind": "novel",
+      "chars": 2603345,
+      "val_chars": 256604,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Settlers: A Tale of Virginia",
+      "stories": 14,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 330316,
+      "val_chars": 28652,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Just Patty",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 284683,
+      "val_chars": 29859,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Story of Sir Launcelot and His Companions",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 664891,
+      "val_chars": 62613,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Spy",
+      "stories": 35,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 831647,
+      "val_chars": 76125,
+      "val_method": "suffix"
+    },
+    {
+      "title": "In the Eastern Seas",
+      "stories": 37,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 879398,
+      "val_chars": 83043,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Dove in the Eagle's Nest",
+      "stories": 25,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 597293,
+      "val_chars": 68008,
+      "val_method": "suffix"
+    },
+    {
+      "title": "In Freedom's Cause : A Story of Wallace and Bruce",
+      "stories": 27,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 648860,
+      "val_chars": 70041,
+      "val_method": "suffix"
+    },
+    {
+      "title": "A Little Country Girl",
+      "stories": 11,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 264517,
+      "val_chars": 33450,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Tapestry Room: A Child's Romance",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 267199,
+      "val_chars": 22420,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Jo's Boys",
+      "stories": 22,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 534475,
+      "val_chars": 63833,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Freckles",
+      "stories": 18,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 440790,
+      "val_chars": 40328,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lulu's Library, Volume 2 (of 3)",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 270627,
+      "val_chars": 25716,
+      "val_method": "seed"
+    },
+    {
+      "title": "Morning Star",
+      "stories": 18,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 445199,
+      "val_chars": 44255,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Grandmother Dear: A Book for Boys and Girls",
+      "stories": 12,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 296867,
+      "val_chars": 28873,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Further Chronicles of Avonlea",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 373643,
+      "val_chars": 39558,
+      "val_method": "seed"
+    },
+    {
+      "title": "Hindu Tales from the Sanskrit",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 224644,
+      "val_chars": 22437,
+      "val_method": "seed"
+    },
+    {
+      "title": "Twilight Land",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 375038,
+      "val_chars": 35607,
+      "val_method": "seed"
+    },
+    {
+      "title": "The call of the wild",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 175213,
+      "val_chars": 34315,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Pilot: A Tale of the Sea",
+      "stories": 35,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 877543,
+      "val_chars": 88530,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Hoodie",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 303943,
+      "val_chars": 27464,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Last of the Mohicans; A narrative of 1757",
+      "stories": 33,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 837333,
+      "val_chars": 82355,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Talisman",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 714305,
+      "val_chars": 79582,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Sir Nigel",
+      "stories": 27,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 692487,
+      "val_chars": 66745,
+      "val_method": "suffix"
+    },
+    {
+      "title": "A Girl of the Limberlost",
+      "stories": 25,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 643902,
+      "val_chars": 74049,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Aunt Jo's scrap-bag, Volume 6",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 284094,
+      "val_chars": 28621,
+      "val_method": "seed"
+    },
+    {
+      "title": "Oswald Bastable and Others",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 389419,
+      "val_chars": 35155,
+      "val_method": "seed"
+    },
+    {
+      "title": "Five Children and It",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 287048,
+      "val_chars": 22253,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Clover",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 287511,
+      "val_chars": 23063,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Lost World",
+      "stories": 16,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 418471,
+      "val_chars": 36373,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Magic World",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 313978,
+      "val_chars": 30730,
+      "val_method": "seed"
+    },
+    {
+      "title": "The South Sea Whaler",
+      "stories": 15,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 394097,
+      "val_chars": 51557,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Book of Romance",
+      "stories": 19,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 500358,
+      "val_chars": 50616,
+      "val_method": "seed"
+    },
+    {
+      "title": "On the Pampas; Or, The Young Settlers",
+      "stories": 18,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 474537,
+      "val_chars": 34870,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Nine Unlikely Tales",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 237402,
+      "val_chars": 24580,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Merry Adventures of Robin Hood",
+      "stories": 22,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 582199,
+      "val_chars": 58582,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Magic City",
+      "stories": 12,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 318303,
+      "val_chars": 30622,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Little Men: Life at Plumfield With Jo's Boys",
+      "stories": 21,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 558255,
+      "val_chars": 67987,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Cornelli",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 266479,
+      "val_chars": 41443,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Dream Days",
+      "stories": 8,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 213879,
+      "val_chars": 21802,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Story of the Amulet",
+      "stories": 14,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 377413,
+      "val_chars": 32553,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Poison Belt",
+      "stories": 6,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 162598,
+      "val_chars": 17472,
+      "val_method": "suffix"
+    },
+    {
+      "title": "In the High Valley Being the fifth and last volume of the Katy Did series",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 271569,
+      "val_chars": 20792,
+      "val_method": "suffix"
+    },
+    {
+      "title": "A Summer in a Canyon: A California Story",
+      "stories": 11,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 299811,
+      "val_chars": 24865,
+      "val_method": "suffix"
+    },
+    {
+      "title": "New Treasure Seekers; Or, The Bastable Children in Search of a Fortune",
+      "stories": 13,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 356401,
+      "val_chars": 22705,
+      "val_method": "suffix"
+    },
+    {
+      "title": "What Katy Did Next",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 308184,
+      "val_chars": 45199,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The House of Arden: A Story for Children",
+      "stories": 14,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 393383,
+      "val_chars": 29102,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Phoenix and the Carpet",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 337441,
+      "val_chars": 26366,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Mate of the \"Lily\"; Or, Notes from Harry Musgrave's Log Book",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 198568,
+      "val_chars": 37309,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Vinzi: A Story of the Swiss Alps",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 314219,
+      "val_chars": 28775,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lulu's Library, Volume 3 (of 3)",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 257414,
+      "val_chars": 23391,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Daisy Chain, or Aspirations",
+      "stories": 57,
+      "val_stories": 5,
+      "kind": "novel",
+      "chars": 1633752,
+      "val_chars": 148647,
+      "val_method": "suffix"
+    },
+    {
+      "title": "An Old-Fashioned Girl",
+      "stories": 19,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 546331,
+      "val_chars": 41618,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Wonder-Box Tales",
+      "stories": 4,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 116333,
+      "val_chars": 13968,
+      "val_method": "seed"
+    },
+    {
+      "title": "Nine Little Goslings",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 262398,
+      "val_chars": 26007,
+      "val_method": "seed"
+    },
+    {
+      "title": "\"Captains Courageous\": A Story of the Grand Banks",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 293717,
+      "val_chars": 38327,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Wouldbegoods: Being the Further Adventures of the Treasure Seekers",
+      "stories": 14,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 413820,
+      "val_chars": 28979,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Bonnie Prince Charlie : a Tale of Fontenoy and Culloden",
+      "stories": 20,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 601910,
+      "val_chars": 50673,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Chronicles of Avonlea",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 362322,
+      "val_chars": 34964,
+      "val_method": "seed"
+    },
+    {
+      "title": "Harding's luck",
+      "stories": 12,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 366357,
+      "val_chars": 41262,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Ernest Bracebridge: School Days",
+      "stories": 17,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 528017,
+      "val_chars": 53306,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Caged Lion",
+      "stories": 19,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 591927,
+      "val_chars": 59772,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Enchanted Castle",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 376978,
+      "val_chars": 24066,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Wulf the Saxon: A Story of the Norman Conquest",
+      "stories": 22,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 692643,
+      "val_chars": 64501,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Legends of the Middle Ages Narrated with Special Reference to Literature and Art",
+      "stories": 18,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 567522,
+      "val_chars": 63922,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Book of Dragons",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 222077,
+      "val_chars": 25102,
+      "val_method": "seed"
+    },
+    {
+      "title": "Tom Brown's School Days",
+      "stories": 18,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 574267,
+      "val_chars": 54212,
+      "val_method": "suffix"
+    },
+    {
+      "title": "At Agincourt",
+      "stories": 20,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 640222,
+      "val_chars": 74793,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Spinning-Wheel Stories",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 389418,
+      "val_chars": 37181,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Pathfinder; Or, The Inland Sea",
+      "stories": 30,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 977154,
+      "val_chars": 98615,
+      "val_method": "suffix"
+    },
+    {
+      "title": "In the Reign of Terror: The Adventures of a Westminster Boy",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 494347,
+      "val_chars": 35019,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Brothers of Pity and Other Tales of Beasts and Men",
+      "stories": 6,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 198606,
+      "val_chars": 16039,
+      "val_method": "seed"
+    },
+    {
+      "title": "With Lee in Virginia: A Story of the American Civil War",
+      "stories": 20,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 665985,
+      "val_chars": 67695,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Trial; Or, More Links of the Daisy Chain",
+      "stories": 30,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 1001070,
+      "val_chars": 108548,
+      "val_method": "suffix"
+    },
+    {
+      "title": "New Chronicles of Rebecca",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 339225,
+      "val_chars": 59045,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Master of Ballantrae: A Winter's Tale",
+      "stories": 13,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 454213,
+      "val_chars": 55162,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Rewards and Fairies",
+      "stories": 11,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 393975,
+      "val_chars": 40482,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Laughing Prince: Jugoslav Folk and Fairy Tales",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 250723,
+      "val_chars": 25050,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Deerslayer",
+      "stories": 32,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 1179035,
+      "val_chars": 114689,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Harvester",
+      "stories": 21,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 781365,
+      "val_chars": 99619,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Kim",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 576161,
+      "val_chars": 47125,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Maezli: A Story of the Swiss Valleys",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 346131,
+      "val_chars": 49262,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Michael O'Halloran",
+      "stories": 19,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 753000,
+      "val_chars": 52244,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Mary Marie",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 359139,
+      "val_chars": 54896,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Melchior's Dream and Other Tales",
+      "stories": 8,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 326975,
+      "val_chars": 30602,
+      "val_method": "seed"
+    },
+    {
+      "title": "Aunt Jo's scrap bag, Volume 2",
+      "stories": 6,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 246388,
+      "val_chars": 24055,
+      "val_method": "seed"
+    },
+    {
+      "title": "Stalky & Co.",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 369719,
+      "val_chars": 36696,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Adventures of Gerard",
+      "stories": 8,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 346978,
+      "val_chars": 36085,
+      "val_method": "seed"
+    },
+    {
+      "title": "Laddie: A True Blue Story",
+      "stories": 18,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 811790,
+      "val_chars": 85562,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Red Book of Heroes",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 555019,
+      "val_chars": 55842,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Three Admirals",
+      "stories": 19,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 947232,
+      "val_chars": 80565,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Tanglewood Tales",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 360072,
+      "val_chars": 39801,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Brownies and Other Tales",
+      "stories": 5,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 260906,
+      "val_chars": 22896,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Parent's Assistant; Or, Stories for Children",
+      "stories": 16,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 895007,
+      "val_chars": 81537,
+      "val_method": "seed"
+    },
+    {
+      "title": "Puck of Pook's Hill",
+      "stories": 5,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 311334,
+      "val_chars": 31275,
+      "val_method": "seed"
+    },
+    {
+      "title": "A Garland for Girls",
+      "stories": 6,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 381578,
+      "val_chars": 36833,
+      "val_method": "seed"
+    },
+    {
+      "title": "Tales of Folk and Fairies",
+      "stories": 14,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 274566,
+      "val_chars": 28203,
+      "val_method": "seed"
+    },
+    {
+      "title": "Fairy Tales Every Child Should Know",
+      "stories": 7,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 547609,
+      "val_chars": 59572,
+      "val_method": "seed"
+    },
+    {
+      "title": "Christmas-Tree Land",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 248572,
+      "val_chars": 23852,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Story of Siegfried",
+      "stories": 22,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 410834,
+      "val_chars": 31987,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Flower Fables",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 185289,
+      "val_chars": 18902,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Iron Horse",
+      "stories": 25,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 511592,
+      "val_chars": 44415,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Five Little Peppers at School",
+      "stories": 25,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 464334,
+      "val_chars": 38279,
+      "val_method": "suffix"
+    },
+    {
+      "title": "A Round Dozen",
+      "stories": 13,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 258568,
+      "val_chars": 24679,
+      "val_method": "seed"
+    },
+    {
+      "title": "Lucy Maud Montgomery Short Stories, 1909 to 1922",
+      "stories": 27,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 582648,
+      "val_chars": 61642,
+      "val_method": "seed"
+    },
+    {
+      "title": "Lulu's Library, Volume 1 (of 3)",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 258883,
+      "val_chars": 27306,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Rectory Children",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 230677,
+      "val_chars": 29697,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Palace in the Garden",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 219568,
+      "val_chars": 19466,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Gorilla Hunters",
+      "stories": 25,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 506811,
+      "val_chars": 56828,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Book of the Epic: The World's Great Epics Told in Story",
+      "stories": 20,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 423671,
+      "val_chars": 41871,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Red Eric",
+      "stories": 28,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 538596,
+      "val_chars": 59360,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Cuckoo Clock",
+      "stories": 11,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 202903,
+      "val_chars": 15071,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Gritli's Children",
+      "stories": 16,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 303788,
+      "val_chars": 19400,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Red Romance Book",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 524777,
+      "val_chars": 52166,
+      "val_method": "seed"
+    },
+    {
+      "title": "Little Miss Peggy: Only a Nursery Story",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 211435,
+      "val_chars": 19665,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Five Little Peppers Grown Up",
+      "stories": 24,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 436676,
+      "val_chars": 39107,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Michael Strogoff; Or, The Courier of the Czar",
+      "stories": 32,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 540681,
+      "val_chars": 61606,
+      "val_method": "suffix"
+    },
+    {
+      "title": "\"Carrots:\" Just a Little Boy",
+      "stories": 12,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 205499,
+      "val_chars": 31034,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Carved Lions",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 211046,
+      "val_chars": 15510,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Peter the Whaler",
+      "stories": 36,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 637369,
+      "val_chars": 70146,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Girls and I: A Veracious History",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 210865,
+      "val_chars": 22054,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Little Duke: Richard the Fearless",
+      "stories": 12,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 217607,
+      "val_chars": 21990,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lucy Maud Montgomery Short Stories, 1904",
+      "stories": 8,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 253211,
+      "val_chars": 21345,
+      "val_method": "seed"
+    },
+    {
+      "title": "A Story of the Golden Age",
+      "stories": 23,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 371268,
+      "val_chars": 44010,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Catriona",
+      "stories": 30,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 520922,
+      "val_chars": 45489,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Pirate City: An Algerine Tale",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 488857,
+      "val_chars": 44332,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Junior Classics, Volume 7: Stories of Courage and Heroism",
+      "stories": 45,
+      "val_stories": 3,
+      "kind": "collection",
+      "chars": 754258,
+      "val_chars": 75559,
+      "val_method": "seed"
+    },
+    {
+      "title": "Five Little Peppers and their Friends",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 473345,
+      "val_chars": 42553,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Mr. Midshipman Easy",
+      "stories": 41,
+      "val_stories": 6,
+      "kind": "novel",
+      "chars": 763298,
+      "val_chars": 81772,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Dog Crusoe and His Master: A Story of Adventure in the Western Prairies",
+      "stories": 28,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 479246,
+      "val_chars": 51667,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lucy Maud Montgomery Short Stories, 1902 to 1903",
+      "stories": 21,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 397404,
+      "val_chars": 39985,
+      "val_method": "seed"
+    },
+    {
+      "title": "A Chinese Wonder Book",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 255190,
+      "val_chars": 24198,
+      "val_method": "seed"
+    },
+    {
+      "title": "Lucy Maud Montgomery Short Stories, 1907 to 1908",
+      "stories": 24,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 472621,
+      "val_chars": 47309,
+      "val_method": "seed"
+    },
+    {
+      "title": "David Balfour Being Memoirs Of His Adventures At Home And Abroad, The Second Part: In Which Are Set Forth His Misfortunes Anent The Appin Murder; His Troubles With Lord Advocate Grant; Captivity On The Bass Rock; Journey Into Holland And France; And Singular Relations With James More Drummond Or Macgregor, A Son Of The Notorious Rob Roy, And His Daughter Catriona",
+      "stories": 31,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 521461,
+      "val_chars": 45614,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Stories Polly Pepper Told to the Five Little Peppers in the Little Brown House",
+      "stories": 26,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 435079,
+      "val_chars": 43471,
+      "val_method": "seed"
+    },
+    {
+      "title": "Ungava",
+      "stories": 36,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 629875,
+      "val_chars": 53087,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Wonderful Garden; or, The Three Cs",
+      "stories": 23,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 384329,
+      "val_chars": 34151,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lucy Maud Montgomery Short Stories, 1896 to 1901",
+      "stories": 20,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 342249,
+      "val_chars": 34588,
+      "val_method": "seed"
+    },
+    {
+      "title": "Fairy Tales from Many Lands",
+      "stories": 9,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 169660,
+      "val_chars": 16412,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Junior Classics, Volume 9: Stories of To-day",
+      "stories": 40,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 717304,
+      "val_chars": 71626,
+      "val_method": "seed"
+    },
+    {
+      "title": "Guy Mannering",
+      "stories": 57,
+      "val_stories": 6,
+      "kind": "novel",
+      "chars": 933725,
+      "val_chars": 101321,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Toni, the Little Woodcarver",
+      "stories": 4,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 55829,
+      "val_chars": 18066,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Ben Pepper",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 468034,
+      "val_chars": 41411,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The fur country",
+      "stories": 43,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 716104,
+      "val_chars": 65245,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Five Little Peppers Abroad",
+      "stories": 28,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 448315,
+      "val_chars": 48881,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Eric Brighteyes",
+      "stories": 33,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 559715,
+      "val_chars": 62724,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Nada the Lily",
+      "stories": 36,
+      "val_stories": 5,
+      "kind": "novel",
+      "chars": 582868,
+      "val_chars": 63885,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Five Little Peppers Midway",
+      "stories": 24,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 389185,
+      "val_chars": 42155,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Adventures of Joel Pepper",
+      "stories": 27,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 438546,
+      "val_chars": 32352,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Sunbridge Girls at Six Star Ranch",
+      "stories": 26,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 409072,
+      "val_chars": 34094,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The New-Year's Bargain",
+      "stories": 13,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 193711,
+      "val_chars": 18139,
+      "val_method": "seed"
+    },
+    {
+      "title": "Dick Sands, the Boy Captain",
+      "stories": 36,
+      "val_stories": 5,
+      "kind": "novel",
+      "chars": 575240,
+      "val_chars": 59941,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Burgess Bird Book for Children",
+      "stories": 20,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 391936,
+      "val_chars": 35505,
+      "val_method": "seed"
+    },
+    {
+      "title": "Myths of Greece and Rome Narrated with Special Reference to Literature and Art",
+      "stories": 30,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 582354,
+      "val_chars": 58144,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Junior Classics, Volume 6: Old-Fashioned Tales",
+      "stories": 38,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 712296,
+      "val_chars": 71039,
+      "val_method": "seed"
+    },
+    {
+      "title": "Godfrey Morgan: A Californian Mystery",
+      "stories": 22,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 316828,
+      "val_chars": 35427,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Lucy Maud Montgomery Short Stories, 1905 to 1906",
+      "stories": 31,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 488893,
+      "val_chars": 48872,
+      "val_method": "seed"
+    },
+    {
+      "title": "Aunt Jo's scrap-bag, Volume 5",
+      "stories": 13,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 206550,
+      "val_chars": 21651,
+      "val_method": "seed"
+    },
+    {
+      "title": "Our Davie Pepper",
+      "stories": 31,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 472050,
+      "val_chars": 49318,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Tales of Bengal",
+      "stories": 16,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 228375,
+      "val_chars": 21658,
+      "val_method": "seed"
+    },
+    {
+      "title": "American Fairy Tales",
+      "stories": 12,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 173685,
+      "val_chars": 17533,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Wizard",
+      "stories": 22,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 318723,
+      "val_chars": 27134,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Not Quite Eighteen",
+      "stories": 16,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 235905,
+      "val_chars": 24482,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Wonder Clock; or, four & twenty marvellous Tales being one for each hour of the day",
+      "stories": 24,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 368651,
+      "val_chars": 36969,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Master of the World",
+      "stories": 17,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 229022,
+      "val_chars": 26141,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Captain Mugford: Our Salt and Fresh Water Tutors",
+      "stories": 20,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 340556,
+      "val_chars": 28532,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Peter Simple; and, The Three Cutters, Vol. 1-2",
+      "stories": 72,
+      "val_stories": 7,
+      "kind": "novel",
+      "chars": 1149932,
+      "val_chars": 119116,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Story Girl",
+      "stories": 32,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 474414,
+      "val_chars": 45853,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Off on a Comet! a Journey through Planetary Space",
+      "stories": 43,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 586455,
+      "val_chars": 50031,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The house at Pooh Corner",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 141211,
+      "val_chars": 13951,
+      "val_method": "seed"
+    },
+    {
+      "title": "More Celtic Fairy Tales",
+      "stories": 18,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 287048,
+      "val_chars": 29055,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Spartan Twins",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 108209,
+      "val_chars": 10386,
+      "val_method": "suffix"
+    },
+    {
+      "title": "An Antarctic Mystery",
+      "stories": 26,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 445195,
+      "val_chars": 44765,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Wonder-Child: An Australian Story",
+      "stories": 22,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 310613,
+      "val_chars": 25827,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Swiss Twins",
+      "stories": 6,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 91764,
+      "val_chars": 11283,
+      "val_method": "suffix"
+    },
+    {
+      "title": "In Search of the Castaways; Or, The Children of Captain Grant",
+      "stories": 66,
+      "val_stories": 6,
+      "kind": "novel",
+      "chars": 891592,
+      "val_chars": 83604,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Dutch Twins",
+      "stories": 7,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 102977,
+      "val_chars": 35593,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Poor Jack",
+      "stories": 51,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 754278,
+      "val_chars": 75116,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Robur the Conqueror",
+      "stories": 23,
+      "val_stories": 3,
+      "kind": "novel",
+      "chars": 296098,
+      "val_chars": 35703,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Timothy's Quest A Story for Anybody, Young or Old, Who Cares to Read It",
+      "stories": 16,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 207494,
+      "val_chars": 24810,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Black Arrow: A Tale of the Two Roses",
+      "stories": 32,
+      "val_stories": 4,
+      "kind": "novel",
+      "chars": 404070,
+      "val_chars": 41272,
+      "val_method": "suffix"
+    },
+    {
+      "title": "The Voyages and Adventures of Captain Hatteras",
+      "stories": 59,
+      "val_stories": 5,
+      "kind": "novel",
+      "chars": 739865,
+      "val_chars": 68421,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Phronsie Pepper",
+      "stories": 28,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 389154,
+      "val_chars": 35594,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Bunyip Land: A Story of Adventure in New Guinea",
+      "stories": 42,
+      "val_stories": 6,
+      "kind": "novel",
+      "chars": 553216,
+      "val_chars": 55740,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Myths of northern lands",
+      "stories": 26,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 497967,
+      "val_chars": 50636,
+      "val_method": "seed"
+    },
+    {
+      "title": "Waverley; or, 'Tis sixty years since",
+      "stories": 72,
+      "val_stories": 7,
+      "kind": "novel",
+      "chars": 979042,
+      "val_chars": 94410,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Mopsa the Fairy",
+      "stories": 16,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 214821,
+      "val_chars": 22936,
+      "val_method": "suffix"
+    },
+    {
+      "title": "When Patty Went to College",
+      "stories": 15,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 210351,
+      "val_chars": 19039,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Tales of Wonder Every Child Should Know",
+      "stories": 34,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 672321,
+      "val_chars": 68051,
+      "val_method": "seed"
+    },
+    {
+      "title": "Steve Young",
+      "stories": 42,
+      "val_stories": 6,
+      "kind": "novel",
+      "chars": 596615,
+      "val_chars": 63368,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Dutch Fairy Tales for Young Folks",
+      "stories": 20,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 263579,
+      "val_chars": 27112,
+      "val_method": "seed"
+    },
+    {
+      "title": "The Fairy Ring",
+      "stories": 29,
+      "val_stories": 1,
+      "kind": "collection",
+      "chars": 499054,
+      "val_chars": 55490,
+      "val_method": "seed"
+    },
+    {
+      "title": "Prince Ricardo of Pantouflia: Being the Adventures of Prince Prigio's Son",
+      "stories": 10,
+      "val_stories": 1,
+      "kind": "novel",
+      "chars": 127504,
+      "val_chars": 14110,
+      "val_method": "suffix"
+    },
+    {
+      "title": "Swiss Fairy Tales",
+      "stories": 24,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 307870,
+      "val_chars": 30725,
+      "val_method": "seed"
+    },
+    {
+      "title": "Legends of Switzerland",
+      "stories": 16,
+      "val_stories": 2,
+      "kind": "collection",
+      "chars": 356587,
+      "val_chars": 36795,
+      "val_method": "seed"
+    },
+    {
+      "title": "Mother Carey's Chicken: Her Voyage to the Unknown Isle",
+      "stories": 47,
+      "val_stories": 6,
+      "kind": "novel",
+      "chars": 631342,
+      "val_chars": 61686,
+      "val_method": "suffix"
+    },
+    {
+      "title": "In the Mist of the Mountains",
+      "stories": 24,
+      "val_stories": 2,
+      "kind": "novel",
+      "chars": 286167,
+      "val_chars": 27377,
       "val_method": "suffix"
     }
   ]

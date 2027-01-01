@@ -1,0 +1,4612 @@
+[
+  {
+    "id": 47,
+    "file": "anne_avonlea.txt",
+    "title": "Anne of Avonlea",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 103,
+    "file": "around_world.txt",
+    "title": "Around the World in Eighty Days",
+    "author": "Verne, Jules, 1828-1905; Towle, George M. (George Makepeace), 1841-1893 [Translator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1948,
+    "file": "bad_boy.txt",
+    "title": "The Story of a Bad Boy",
+    "author": "Aldrich, Thomas Bailey, 1836-1907",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2818,
+    "file": "beautiful_joe.txt",
+    "title": "Beautiful Joe: An Autobiography",
+    "author": "Saunders, Marshall, 1861-1947; Butterworth, Hezekiah, 1839-1905 [Author of introduction, etc.]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 23661,
+    "file": "book_of_dragons.txt",
+    "title": "The Book of Dragons",
+    "author": "Nesbit, E. (Edith), 1858-1924; Fell, Herbert Granville, 1872-1951 [Illustrator]; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 215,
+    "file": "call_of_wild.txt",
+    "title": "The call of the wild",
+    "author": "London, Jack, 1876-1916",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2186,
+    "file": "captains_courageous.txt",
+    "title": "\"Captains Courageous\": A Story of the Grand Banks",
+    "author": "Kipling, Rudyard, 1865-1936",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1354,
+    "file": "chronicles_avonlea.txt",
+    "title": "Chronicles of Avonlea",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 86,
+    "file": "connecticut_yankee.txt",
+    "title": "A Connecticut Yankee in King Arthur's Court",
+    "author": "Twain, Mark, 1835-1910",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 646,
+    "file": "coral_island.txt",
+    "title": "The Coral Island: A Tale of the Pacific Ocean",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 501,
+    "file": "doctor_dolittle.txt",
+    "title": "The Story of Doctor Dolittle",
+    "author": "Lofting, Hugh, 1886-1947; Walpole, Hugh, 1884-1941 [Author of introduction, etc.]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 270,
+    "file": "dream_days.txt",
+    "title": "Dream Days",
+    "author": "Grahame, Kenneth, 1859-1932",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2726,
+    "file": "eight_cousins.txt",
+    "title": "Eight Cousins",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 61236,
+    "file": "emily_new_moon.txt",
+    "title": "Emily of New Moon",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942; Kirk, Maria Louise, 1860-1938 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 3536,
+    "file": "enchanted_castle.txt",
+    "title": "The Enchanted Castle",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 778,
+    "file": "five_children.txt",
+    "title": "Five Children and It",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2770,
+    "file": "five_little_peppers.txt",
+    "title": "Five Little Peppers and How They Grew",
+    "author": "Sidney, Margaret, 1844-1924",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 5340,
+    "file": "further_avonlea.txt",
+    "title": "Further Chronicles of Avonlea",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 961,
+    "file": "glinda_oz.txt",
+    "title": "Glinda of Oz In Which Are Related the Exciting Experiences of Princess Ozma of Oz, and Dorothy, in Their Hazardous Journey to the Home of the Flatheads, and to the Magic Isle of the Skeezers, and How They Were Rescued from Dire Peril by the Sorcery of Glinda the Good",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 291,
+    "file": "golden_age.txt",
+    "title": "The Golden Age",
+    "author": "Grahame, Kenneth, 1859-1932",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 764,
+    "file": "hans_brinker.txt",
+    "title": "Hans Brinker; Or, The Silver Skates",
+    "author": "Dodge, Mary Mapes, 1830-1905",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 28725,
+    "file": "hardings_luck.txt",
+    "title": "Harding's luck",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 677,
+    "file": "heroes.txt",
+    "title": "The Heroes; Or, Greek Fairy Tales for My Children",
+    "author": "Kingsley, Charles, 1819-1875",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 57799,
+    "file": "house_of_arden.txt",
+    "title": "The House of Arden: A Story for Children",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 544,
+    "file": "house_of_dreams.txt",
+    "title": "Anne's House of Dreams",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 76,
+    "file": "huckleberry_finn.txt",
+    "title": "Adventures of Huckleberry Finn",
+    "author": "Twain, Mark, 1835-1910; Kemble, E. W. (Edward Windsor), 1861-1933 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2786,
+    "file": "jack_and_jill.txt",
+    "title": "Jack and Jill",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 3499,
+    "file": "jos_boys.txt",
+    "title": "Jo's Boys",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 421,
+    "file": "kidnapped.txt",
+    "title": "Kidnapped",
+    "author": "Stevenson, Robert Louis, 1850-1894",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2226,
+    "file": "kim.txt",
+    "title": "Kim",
+    "author": "Kipling, Rudyard, 1865-1936",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 60184,
+    "file": "king_arthur.txt",
+    "title": "The Story of King Arthur and his Knights",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2166,
+    "file": "king_solomons_mines.txt",
+    "title": "King Solomon's Mines",
+    "author": "Haggard, H. Rider (Henry Rider), 1856-1925",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 18811,
+    "file": "light_princess.txt",
+    "title": "The Light Princess and Other Fairy Stories",
+    "author": "MacDonald, George, 1824-1905",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 479,
+    "file": "little_lord.txt",
+    "title": "Little Lord Fauntleroy",
+    "author": "Burnett, Frances Hodgson, 1849-1924",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2788,
+    "file": "little_men.txt",
+    "title": "Little Men: Life at Plumfield With Jo's Boys",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 146,
+    "file": "little_princess.txt",
+    "title": "A Little Princess Being the whole story of Sara Crewe now told for the first time",
+    "author": "Burnett, Frances Hodgson, 1849-1924",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1376,
+    "file": "little_white_bird.txt",
+    "title": "The Little White Bird; Or, Adventures in Kensington Gardens",
+    "author": "Barrie, J. M. (James Matthew), 1860-1937",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 384,
+    "file": "lost_prince.txt",
+    "title": "The Lost Prince",
+    "author": "Burnett, Frances Hodgson, 1849-1924",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 139,
+    "file": "lost_world.txt",
+    "title": "The Lost World",
+    "author": "Doyle, Arthur Conan, 1859-1930",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 20606,
+    "file": "magic_city.txt",
+    "title": "The Magic City",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 27903,
+    "file": "magic_world.txt",
+    "title": "The Magic World",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]; Pryse, Gerald Spencer, 1882-1956 [Illustrator]",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 54,
+    "file": "marvelous_land_oz.txt",
+    "title": "The Marvelous Land of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919; Neill, John R. (John Rea), 1877-1943 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1557,
+    "file": "men_of_iron.txt",
+    "title": "Men of Iron",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1184,
+    "file": "monte_cristo.txt",
+    "title": "The Count of Monte Cristo",
+    "author": "Dumas, Alexandre, 1802-1870; Maquet, Auguste, 1813-1888",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1268,
+    "file": "mysterious_island.txt",
+    "title": "The Mysterious Island",
+    "author": "Verne, Jules, 1828-1905; Kingston, Agnes Kinloch, 1823-1913 [Translator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 25496,
+    "file": "new_treasure_seekers.txt",
+    "title": "New Treasure Seekers; Or, The Bastable Children in Search of a Fortune",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 10935,
+    "file": "nils.txt",
+    "title": "The Wonderful Adventures of Nils",
+    "author": "Lagerl\u00f6f, Selma, 1858-1940; Howard, Velma Swanston, 1868-1937 [Translator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 225,
+    "file": "north_wind.txt",
+    "title": "At the Back of the North Wind",
+    "author": "MacDonald, George, 1824-1905",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2787,
+    "file": "old_fashioned_girl.txt",
+    "title": "An Old-Fashioned Girl",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2865,
+    "file": "otto_silver_hand.txt",
+    "title": "Otto of the Silver Hand",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 33361,
+    "file": "ozma_oz.txt",
+    "title": "Ozma of Oz A Record of Her Adventures with Dorothy Gale of Kansas, the Yellow Hen, the Scarecrow, the Tin Woodman, Tiktok, the Cowardly Lion, and the Hungry Tiger; Besides Other Good People too Numerous to Mention Faithfully Recorded Herein",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919; Neill, John R. (John Rea), 1877-1943 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 955,
+    "file": "patchwork_girl_oz.txt",
+    "title": "The Patchwork Girl of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 26998,
+    "file": "peter_pan_gardens.txt",
+    "title": "Peter Pan in Kensington Gardens",
+    "author": "Barrie, J. M. (James Matthew), 1860-1937; Rackham, Arthur, 1867-1939 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 836,
+    "file": "phoenix_carpet.txt",
+    "title": "The Phoenix and the Carpet",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 500,
+    "file": "pinocchio.txt",
+    "title": "The Adventures of Pinocchio",
+    "author": "Collodi, Carlo, 1826-1890; Della Chiesa, Carol, 1887-1972 [Translator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1450,
+    "file": "pollyanna.txt",
+    "title": "Pollyanna",
+    "author": "Porter, Eleanor H. (Eleanor Hodgman), 1868-1920",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 6100,
+    "file": "pollyanna_grows_up.txt",
+    "title": "Pollyanna Grows Up",
+    "author": "Porter, Eleanor H. (Eleanor Hodgman), 1868-1920",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1837,
+    "file": "prince_pauper.txt",
+    "title": "The Prince and the Pauper",
+    "author": "Twain, Mark, 1835-1910",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 95,
+    "file": "prisoner_zenda.txt",
+    "title": "The prisoner of Zenda",
+    "author": "Hope, Anthony, 1863-1933",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 557,
+    "file": "puck_pooks_hill.txt",
+    "title": "Puck of Pook's Hill",
+    "author": "Kipling, Rudyard, 1865-1936",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1874,
+    "file": "railway_children.txt",
+    "title": "The Railway Children",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 498,
+    "file": "rebecca_sunnybrook.txt",
+    "title": "Rebecca of Sunnybrook Farm",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 556,
+    "file": "rewards_fairies.txt",
+    "title": "Rewards and Fairies",
+    "author": "Kipling, Rudyard, 1865-1936",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 3796,
+    "file": "rilla_ingleside.txt",
+    "title": "Rilla of Ingleside",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 958,
+    "file": "rinkitink_oz.txt",
+    "title": "Rinkitink in Oz Wherein Is Recorded the Perilous Quest of Prince Inga of Pingaree and King Rinkitink in the Magical Isles That Lie Beyond the Borderland of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 964,
+    "file": "robin_hood.txt",
+    "title": "The Merry Adventures of Robin Hood",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 897,
+    "file": "rose_and_ring.txt",
+    "title": "The Rose and the Ring",
+    "author": "Thackeray, William Makepeace, 1811-1863",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2804,
+    "file": "rose_in_bloom.txt",
+    "title": "Rose in Bloom A Sequel to \"Eight Cousins\"",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 60,
+    "file": "scarlet_pimpernel.txt",
+    "title": "The Scarlet Pimpernel",
+    "author": "Orczy, Emmuska Orczy, Baroness, 1865-1947",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 3006,
+    "file": "stalky_co.txt",
+    "title": "Stalky & Co.",
+    "author": "Kipling, Rudyard, 1865-1936",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 837,
+    "file": "story_amulet.txt",
+    "title": "The Story of the Amulet",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 976,
+    "file": "tanglewood_tales.txt",
+    "title": "Tanglewood Tales",
+    "author": "Hawthorne, Nathaniel, 1804-1864",
+    "group": "extras",
+    "kind": "collection",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1257,
+    "file": "three_musketeers.txt",
+    "title": "The three musketeers",
+    "author": "Dumas, Alexandre, 1802-1870; Maquet, Auguste, 1813-1888",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1480,
+    "file": "tom_brown.txt",
+    "title": "Tom Brown's School Days",
+    "author": "Hughes, Thomas, 1822-1896",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 74,
+    "file": "tom_sawyer.txt",
+    "title": "The Adventures of Tom Sawyer, Complete",
+    "author": "Twain, Mark, 1835-1910",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 770,
+    "file": "treasure_seekers.txt",
+    "title": "The Story of the Treasure Seekers Being the Adventures of the Bastable Children in Search of a Fortune",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 2488,
+    "file": "twenty_thousand_leagues.txt",
+    "title": "Twenty Thousand Leagues Under the Seas: An Underwater Tour of the World",
+    "author": "Verne, Jules, 1828-1905; Walter, Frederick Paul, 1943-2024 [Translator]; Winter, Milo, 1888-1956 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 3795,
+    "file": "under_lilacs.txt",
+    "title": "Under the Lilacs",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 1154,
+    "file": "voyages_dolittle.txt",
+    "title": "The Voyages of Doctor Dolittle",
+    "author": "Lofting, Hugh, 1886-1947",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 8994,
+    "file": "what_katy_did.txt",
+    "title": "What Katy Did",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 8995,
+    "file": "what_katy_next.txt",
+    "title": "What Katy Did Next",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 5141,
+    "file": "what_katy_school.txt",
+    "title": "What Katy Did at School",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 910,
+    "file": "white_fang.txt",
+    "title": "White Fang",
+    "author": "London, Jack, 1876-1916",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 32242,
+    "file": "wonder_book.txt",
+    "title": "A Wonder Book for Girls & Boys",
+    "author": "Hawthorne, Nathaniel, 1804-1864; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "extras",
+    "kind": "auto",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 794,
+    "file": "wouldbegoods.txt",
+    "title": "The Wouldbegoods: Being the Further Adventures of the Treasure Seekers",
+    "author": "Nesbit, E. (Edith), 1858-1924",
+    "group": "extras",
+    "kind": "novel",
+    "priority": 1,
+    "source": "existing_raw"
+  },
+  {
+    "id": 57521,
+    "file": "pg57521.txt",
+    "title": "The Junior Classics, Volume 2: Folk Tales and Myths",
+    "author": "Patten, William, 1868-1936 [Editor]",
+    "group": "junior_classics",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 56887,
+    "file": "pg56887.txt",
+    "title": "The Junior Classics, Volume 3: Tales from Greece and Rome",
+    "author": "Patten, William, 1868-1936 [Editor]",
+    "group": "junior_classics",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6577,
+    "file": "pg6577.txt",
+    "title": "The Junior Classics, Volume 6: Old-Fashioned Tales",
+    "author": "Patten, William, 1868-1936 [Editor]",
+    "group": "junior_classics",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6302,
+    "file": "pg6302.txt",
+    "title": "The Junior Classics, Volume 7: Stories of Courage and Heroism",
+    "author": "Patten, William, 1868-1936 [Editor]",
+    "group": "junior_classics",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 8075,
+    "file": "pg8075.txt",
+    "title": "The Junior Classics, Volume 8: Animal and Nature Stories",
+    "author": "Patten, William, 1868-1936 [Editor]",
+    "group": "junior_classics",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 57522,
+    "file": "pg57522.txt",
+    "title": "The Junior Classics, Volume 9: Stories of To-day",
+    "author": "Patten, William, 1868-1936 [Editor]",
+    "group": "junior_classics",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15186,
+    "file": "pg15186.txt",
+    "title": "Folk-Lore and Legends: Scandinavian",
+    "author": "Tibbitts, Charles John [Editor]",
+    "group": "folk_lore_legends",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 17071,
+    "file": "pg17071.txt",
+    "title": "Folk-Lore and Legends: Scotland",
+    "author": "Anonymous",
+    "group": "folk_lore_legends",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 35334,
+    "file": "pg35334.txt",
+    "title": "Folk-Lore and Legends: Oriental",
+    "author": "Tibbitts, Charles John",
+    "group": "folk_lore_legends",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 47408,
+    "file": "pg47408.txt",
+    "title": "Folk-Lore and Legends: English",
+    "author": "Tibbitts, Charles John [Editor]",
+    "group": "folk_lore_legends",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 49249,
+    "file": "pg49249.txt",
+    "title": "Folk-Lore and Legends: Russian and Polish",
+    "author": "Tibbitts, Charles John [Editor]",
+    "group": "folk_lore_legends",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 22072,
+    "file": "pg22072.txt",
+    "title": "Folk-Lore and Legends: North American Indian",
+    "author": "Anonymous",
+    "group": "folk_lore_legends",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 19078,
+    "file": "pg19078.txt",
+    "title": "The Red Book of Heroes",
+    "author": "Lang, Mrs.; Lang, Andrew, 1844-1912 [Editor]; Mills, Arthur Wallis, 1878-1940 [Illustrator]",
+    "group": "lang_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24624,
+    "file": "pg24624.txt",
+    "title": "The Red Romance Book",
+    "author": "Lang, Andrew, 1844-1912 [Editor]; Ford, H. J. (Henry Justice), 1860-1941 [Illustrator]",
+    "group": "lang_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26646,
+    "file": "pg26646.txt",
+    "title": "The Book of Romance",
+    "author": "Lang, Andrew, 1844-1912 [Editor]; Everard, H. S. C. (Harry Stirling Crawfurd), 1848-1909 [Contributor]; Lang, Mrs. [Contributor]; Ford, H. J. (Henry Justice), 1860-1941 [Illustrator]",
+    "group": "lang_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1973,
+    "file": "pg1973.txt",
+    "title": "Tales of Troy: Ulysses, the Sacker of Cities",
+    "author": "Lang, Andrew, 1844-1912",
+    "group": "lang_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 20850,
+    "file": "pg20850.txt",
+    "title": "Prince Prigio",
+    "author": "Lang, Andrew, 1844-1912; Browne, Gordon, 1858-1932 [Illustrator]",
+    "group": "lang_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21994,
+    "file": "pg21994.txt",
+    "title": "Prince Ricardo of Pantouflia: Being the Adventures of Prince Prigio's Son",
+    "author": "Lang, Andrew, 1844-1912; Browne, Gordon, 1858-1932 [Illustrator]",
+    "group": "lang_other",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21934,
+    "file": "pg21934.txt",
+    "title": "The Gold Of Fairnilee",
+    "author": "Lang, Andrew, 1844-1912",
+    "group": "lang_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26019,
+    "file": "pg26019.txt",
+    "title": "Europa's Fairy Book",
+    "author": "Jacobs, Joseph, 1854-1916; Batten, John Dickson, 1860-1932 [Illustrator]",
+    "group": "jacobs_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 34453,
+    "file": "pg34453.txt",
+    "title": "More Celtic Fairy Tales",
+    "author": "Jacobs, Joseph, 1854-1916 [Editor]; Batten, John Dickson, 1860-1932 [Illustrator]",
+    "group": "jacobs_other",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28497,
+    "file": "pg28497.txt",
+    "title": "Myths of the Norsemen: From the Eddas and Sagas",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 39250,
+    "file": "pg39250.txt",
+    "title": "Myths of Greece and Rome Narrated with Special Reference to Literature and Art",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 12455,
+    "file": "pg12455.txt",
+    "title": "Legends of the Middle Ages Narrated with Special Reference to Literature and Art",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 23495,
+    "file": "pg23495.txt",
+    "title": "The Story of the Greeks",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 73021,
+    "file": "pg73021.txt",
+    "title": "Myths of northern lands",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 64163,
+    "file": "pg64163.txt",
+    "title": "Legends of Switzerland",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 13983,
+    "file": "pg13983.txt",
+    "title": "The Book of the Epic: The World's Great Epics Told in Story",
+    "author": "Guerber, H. A. (H\u00e9l\u00e8ne Adeline), 1859-1929; Esenwein, J. Berg (Joseph Berg), 1867-1946 [Author of introduction, etc.]",
+    "group": "guerber_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6866,
+    "file": "pg6866.txt",
+    "title": "The Story of Siegfried",
+    "author": "Baldwin, James, 1841-1925",
+    "group": "baldwin_myth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 11582,
+    "file": "pg11582.txt",
+    "title": "Old Greek Stories",
+    "author": "Baldwin, James, 1841-1925",
+    "group": "baldwin_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15616,
+    "file": "pg15616.txt",
+    "title": "Hero Tales",
+    "author": "Baldwin, James, 1841-1925",
+    "group": "baldwin_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18442,
+    "file": "pg18442.txt",
+    "title": "Fifty Famous Stories Retold",
+    "author": "Baldwin, James, 1841-1925",
+    "group": "baldwin_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 54214,
+    "file": "pg54214.txt",
+    "title": "A Story of the Golden Age",
+    "author": "Baldwin, James, 1841-1925; Pyle, Howard, 1853-1911 [Illustrator]",
+    "group": "baldwin_myth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 66819,
+    "file": "pg66819.txt",
+    "title": "The Sampo: A Wonder Tale of the Old North",
+    "author": "Baldwin, James, 1841-1925; Wyeth, N. C. (Newell Convers), 1882-1945 [Illustrator]",
+    "group": "baldwin_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6168,
+    "file": "pg6168.txt",
+    "title": "Fifty Famous People: A Book of Short Stories",
+    "author": "Baldwin, James, 1841-1925",
+    "group": "baldwin_myth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 40359,
+    "file": "pg40359.txt",
+    "title": "The Fairy Ring",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923 [Editor]; Smith, Nora Archibald, 1859-1934 [Editor]; MacKinstry, E. (Elizabeth) [Illustrator]",
+    "group": "wiggin_anthologies",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 19461,
+    "file": "pg19461.txt",
+    "title": "Tales of Wonder Every Child Should Know",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923 [Editor]; Smith, Nora Archibald, 1859-1934 [Editor]",
+    "group": "wiggin_anthologies",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 54734,
+    "file": "pg54734.txt",
+    "title": "Tales of Laughter A third fairy book",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923 [Editor]; Smith, Nora Archibald, 1859-1934 [Editor]",
+    "group": "wiggin_anthologies",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 13815,
+    "file": "pg13815.txt",
+    "title": "The Talking Beasts: A Book of Fable Wisdom",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923 [Editor]; Smith, Nora Archibald, 1859-1934 [Editor]",
+    "group": "wiggin_anthologies",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26386,
+    "file": "pg26386.txt",
+    "title": "Laboulaye's Fairy Book",
+    "author": "Laboulaye, \u00c9douard, 1811-1883; Wiggin, Kate Douglas Smith, 1856-1923 [Commentator]; McCandlish, Edward, 1887-1946 [Illustrator]; Booth, Mary L. (Mary Louise), 1831-1889 [Translator]",
+    "group": "wiggin_anthologies",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5835,
+    "file": "pg5835.txt",
+    "title": "The Story Hour: A Book for the Home and the Kindergarten",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923; Smith, Nora Archibald, 1859-1934",
+    "group": "wiggin_anthologies",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14916,
+    "file": "pg14916.txt",
+    "title": "Fairy Tales Every Child Should Know",
+    "author": "Mabie, Hamilton Wright, 1846-1916 [Editor]",
+    "group": "mabie_scudder",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15164,
+    "file": "pg15164.txt",
+    "title": "Folk Tales Every Child Should Know",
+    "author": "Mabie, Hamilton Wright, 1846-1916 [Editor]",
+    "group": "mabie_scudder",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 45384,
+    "file": "pg45384.txt",
+    "title": "The Book of Fables and Folk Stories",
+    "author": "Scudder, Horace Elisha, 1838-1902",
+    "group": "mabie_scudder",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 8933,
+    "file": "pg8933.txt",
+    "title": "Popular Tales from the Norse",
+    "author": "Asbj\u00f8rnsen, Peter Christen, 1812-1885 [Compiler]; Moe, J\u00f8rgen Engebretsen, 1813-1882 [Compiler]; Dasent, George Webbe, Sir, 1817-1896 [Translator]",
+    "group": "norse_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7871,
+    "file": "pg7871.txt",
+    "title": "Dutch Fairy Tales for Young Folks",
+    "author": "Griffis, William Elliot, 1843-1928",
+    "group": "griffis_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 9368,
+    "file": "pg9368.txt",
+    "title": "Welsh Fairy Tales",
+    "author": "Griffis, William Elliot, 1843-1928",
+    "group": "griffis_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 29337,
+    "file": "pg29337.txt",
+    "title": "Japanese Fairy World Stories from the Wonder-Lore of Japan",
+    "author": "Griffis, William Elliot, 1843-1928; Ozawa [Illustrator]",
+    "group": "griffis_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 67180,
+    "file": "pg67180.txt",
+    "title": "Korean Fairy Tales",
+    "author": "Griffis, William Elliot, 1843-1928",
+    "group": "griffis_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 67256,
+    "file": "pg67256.txt",
+    "title": "Belgian Fairy Tales",
+    "author": "Griffis, William Elliot, 1843-1928; Carlson, George L., 1887-1962 [Illustrator]",
+    "group": "griffis_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 69739,
+    "file": "pg69739.txt",
+    "title": "Swiss Fairy Tales",
+    "author": "Griffis, William Elliot, 1843-1928; Carlson, George L., 1887-1962 [Illustrator]",
+    "group": "griffis_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 359,
+    "file": "pg359.txt",
+    "title": "Good Stories for Great Holidays Arranged for Story-Telling and Reading Aloud and for the Children's Own Reading",
+    "author": "Olcott, Frances Jenkins, 1872-1963",
+    "group": "olcott_stories",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 55592,
+    "file": "pg55592.txt",
+    "title": "Good stories for great birthdays arranged for story-telling and reading aloud and for the children's own reading",
+    "author": "Olcott, Frances Jenkins, 1872-1963",
+    "group": "olcott_stories",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 56914,
+    "file": "pg56914.txt",
+    "title": "The Book of Elves and Fairies for Story-Telling and Reading Aloud and for the Children's Own Reading",
+    "author": "Olcott, Frances Jenkins, 1872-1963; Winter, Milo, 1888-1956 [Illustrator]",
+    "group": "olcott_stories",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 25913,
+    "file": "pg25913.txt",
+    "title": "Tales of Folk and Fairies",
+    "author": "Pyle, Katharine, 1863-1938",
+    "group": "pyle_katharine",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 47178,
+    "file": "pg47178.txt",
+    "title": "Fairy Tales from Many Lands",
+    "author": "Pyle, Katharine, 1863-1938",
+    "group": "pyle_katharine",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 48351,
+    "file": "pg48351.txt",
+    "title": "Wonder Tales from Many Lands",
+    "author": "Pyle, Katharine, 1863-1938",
+    "group": "pyle_katharine",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 66919,
+    "file": "pg66919.txt",
+    "title": "Fairy tales from far and near",
+    "author": "Pyle, Katharine, 1863-1938",
+    "group": "pyle_katharine",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 63383,
+    "file": "pg63383.txt",
+    "title": "The Wonder Clock; or, four & twenty marvellous Tales being one for each hour of the day",
+    "author": "Pyle, Howard, 1853-1911; Pyle, Katharine, 1863-1938",
+    "group": "pyle_katharine",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15592,
+    "file": "pg15592.txt",
+    "title": "Old-Fashioned Fairy Tales",
+    "author": "Ewing, Juliana Horatia, 1841-1885",
+    "group": "ewing_tales",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16052,
+    "file": "pg16052.txt",
+    "title": "The Brownies and Other Tales",
+    "author": "Ewing, Juliana Horatia, 1841-1885",
+    "group": "ewing_tales",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16121,
+    "file": "pg16121.txt",
+    "title": "Brothers of Pity and Other Tales of Beasts and Men",
+    "author": "Ewing, Juliana Horatia, 1841-1885",
+    "group": "ewing_tales",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16540,
+    "file": "pg16540.txt",
+    "title": "Melchior's Dream and Other Tales",
+    "author": "Ewing, Juliana Horatia, 1841-1885",
+    "group": "ewing_tales",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 19859,
+    "file": "pg19859.txt",
+    "title": "A Flat Iron for a Farthing; or, Some Passages in the Life of an only Son",
+    "author": "Ewing, Juliana Horatia, 1841-1885; Wheelhouse, M. V. (Mary V.) [Illustrator]",
+    "group": "ewing_tales",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 19644,
+    "file": "pg19644.txt",
+    "title": "Mary's Meadow, and Other Tales of Fields and Flowers",
+    "author": "Ewing, Juliana Horatia, 1841-1885",
+    "group": "ewing_tales",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 67776,
+    "file": "pg67776.txt",
+    "title": "Fairy Tales, Volume 1 (of 2)",
+    "author": "Lansing, Marion Florence, 1883-1966 [Compiler]; Copeland, Charles, 1858-1929 [Illustrator]",
+    "group": "lansing_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 67777,
+    "file": "pg67777.txt",
+    "title": "Fairy Tales, Volume 2 (of 2)",
+    "author": "Lansing, Marion Florence, 1883-1966 [Compiler]; Copeland, Charles, 1858-1929 [Illustrator]",
+    "group": "lansing_fairy",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 68071,
+    "file": "pg68071.txt",
+    "title": "The Fir-Tree Fairy Book: Favorite Fairy Tales",
+    "author": "Johnson, Clifton, 1865-1940 [Editor]; Popini, Alexander, 1878-1962 [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 12851,
+    "file": "pg12851.txt",
+    "title": "Folk Tales from the Russian",
+    "author": "Blumenthal, Verra Xenophontovna Kalamatiano de, 1864-1942; Perkins, Lucy Fitch, 1865-1937 [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 12814,
+    "file": "pg12814.txt",
+    "title": "Philippine Folk Tales",
+    "author": "Cole, Mabel Cook, 1880-1978? [Compiler]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 13015,
+    "file": "pg13015.txt",
+    "title": "Tales of Old Japan",
+    "author": "Redesdale, Algernon Bertram Freeman-Mitford, Baron, 1837-1916",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16867,
+    "file": "pg16867.txt",
+    "title": "The Adventures of Odysseus and The Tales of Troy",
+    "author": "Colum, Padraic, 1881-1972; Pog\u00e1ny, Willy, 1882-1955 [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18674,
+    "file": "pg18674.txt",
+    "title": "A Chinese Wonder Book",
+    "author": "Pitman, Norman Hinsdale, 1876-1925; Li, Chu-T'ang [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 19713,
+    "file": "pg19713.txt",
+    "title": "The Laughing Prince: Jugoslav Folk and Fairy Tales",
+    "author": "Fillmore, Parker, 1878-1944; Van Everen, Jay, 1875-1947 [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 11310,
+    "file": "pg11310.txt",
+    "title": "Hindu Tales from the Sanskrit",
+    "author": "D'Anvers, N., 1844-1933 [Editor]; Mitra, Siddha Mohana, 1856-1925 [Translator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 10999,
+    "file": "pg10999.txt",
+    "title": "Tales of Bengal",
+    "author": "Banerjea, S. B.; Skrine, Francis Henry, 1847-1933 [Editor]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21014,
+    "file": "pg21014.txt",
+    "title": "Wonder-Box Tales",
+    "author": "Ingelow, Jean, 1820-1897; Horne, Diantha W., 1879-1966 [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 32867,
+    "file": "pg32867.txt",
+    "title": "Mopsa the Fairy",
+    "author": "Ingelow, Jean, 1820-1897",
+    "group": "world_folk",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 701,
+    "file": "pg701.txt",
+    "title": "The King of the Golden River",
+    "author": "Ruskin, John, 1819-1900",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3655,
+    "file": "pg3655.txt",
+    "title": "The Parent's Assistant; Or, Stories for Children",
+    "author": "Edgeworth, Maria, 1768-1849; Fraser, Francis Arthur, 1846-1924 [Illustrator]",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1430,
+    "file": "pg1430.txt",
+    "title": "Beautiful Stories from Shakespeare",
+    "author": "Nesbit, E. (Edith), 1858-1924; Shakespeare, William, 1564-1616",
+    "group": "world_folk",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15569,
+    "file": "pg15569.txt",
+    "title": "The Cuckoo Clock",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 17175,
+    "file": "pg17175.txt",
+    "title": "The Tapestry Room: A Child's Romance",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 20963,
+    "file": "pg20963.txt",
+    "title": "Grandmother Dear: A Book for Boys and Girls",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 30845,
+    "file": "pg30845.txt",
+    "title": "The Boys and I: A Child's Story for Children",
+    "author": "Molesworth, Mrs., 1839-1921; Baumer, Lewis Christopher Edward, 1870-1963 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 31007,
+    "file": "pg31007.txt",
+    "title": "The Girls and I: A Veracious History",
+    "author": "Molesworth, Mrs., 1839-1921; Brooke, L. Leslie (Leonard Leslie), 1862-1940 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16954,
+    "file": "pg16954.txt",
+    "title": "\"Us,\" An Old Fashioned Story",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26125,
+    "file": "pg26125.txt",
+    "title": "Hoodie",
+    "author": "Molesworth, Mrs., 1839-1921; Baumer, Lewis Christopher Edward, 1870-1963 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33544,
+    "file": "pg33544.txt",
+    "title": "\"Carrots:\" Just a Little Boy",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 39549,
+    "file": "pg39549.txt",
+    "title": "The Carved Lions",
+    "author": "Molesworth, Mrs., 1839-1921; Brooke, L. Leslie (Leonard Leslie), 1862-1940 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 36431,
+    "file": "pg36431.txt",
+    "title": "The Palace in the Garden",
+    "author": "Molesworth, Mrs., 1839-1921; Bennett, H. M. (Harriet M.) [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 39375,
+    "file": "pg39375.txt",
+    "title": "Christmas-Tree Land",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 38761,
+    "file": "pg38761.txt",
+    "title": "The Man with the Pan-Pipes, and Other Stories",
+    "author": "Molesworth, Mrs., 1839-1921; Morgan, Walter Jenks, 1847-1924 [Illustrator]",
+    "group": "molesworth",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 36015,
+    "file": "pg36015.txt",
+    "title": "Little Miss Peggy: Only a Nursery Story",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18275,
+    "file": "pg18275.txt",
+    "title": "The Rectory Children",
+    "author": "Molesworth, Mrs., 1839-1921; Crane, Walter, 1845-1915 [Illustrator]",
+    "group": "molesworth",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 51,
+    "file": "pg51.txt",
+    "title": "Anne of the Island",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 316,
+    "file": "pg316.txt",
+    "title": "The Golden Road",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5341,
+    "file": "pg5341.txt",
+    "title": "Kilmeny of the Orchard",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5342,
+    "file": "pg5342.txt",
+    "title": "The Story Girl",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5343,
+    "file": "pg5343.txt",
+    "title": "Rainbow Valley",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24873,
+    "file": "pg24873.txt",
+    "title": "Lucy Maud Montgomery Short Stories, 1896 to 1901",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24874,
+    "file": "pg24874.txt",
+    "title": "Lucy Maud Montgomery Short Stories, 1902 to 1903",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24875,
+    "file": "pg24875.txt",
+    "title": "Lucy Maud Montgomery Short Stories, 1904",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24876,
+    "file": "pg24876.txt",
+    "title": "Lucy Maud Montgomery Short Stories, 1905 to 1906",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24877,
+    "file": "pg24877.txt",
+    "title": "Lucy Maud Montgomery Short Stories, 1907 to 1908",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24878,
+    "file": "pg24878.txt",
+    "title": "Lucy Maud Montgomery Short Stories, 1909 to 1922",
+    "author": "Montgomery, L. M. (Lucy Maud), 1874-1942",
+    "group": "montgomery",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 420,
+    "file": "pg420.txt",
+    "title": "Dorothy and the Wizard in Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 485,
+    "file": "pg485.txt",
+    "title": "The Road to Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 517,
+    "file": "pg517.txt",
+    "title": "The Emerald City of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 956,
+    "file": "pg956.txt",
+    "title": "Tik-Tok of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 957,
+    "file": "pg957.txt",
+    "title": "The Scarecrow of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 959,
+    "file": "pg959.txt",
+    "title": "The Lost Princess of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 960,
+    "file": "pg960.txt",
+    "title": "The Tin Woodman of Oz A Faithful Story of the Astonishing Adventure Undertaken by the Tin Woodman, Assisted by Woot the Wanderer, the Scarecrow of Oz, and Polychrome, the Rainbow's Daughter",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 419,
+    "file": "pg419.txt",
+    "title": "The Magic of Oz",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4356,
+    "file": "pg4356.txt",
+    "title": "Sky Island Being the further exciting adventures of Trot and Cap'n Bill after their visit to the sea fairies",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4357,
+    "file": "pg4357.txt",
+    "title": "American Fairy Tales",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4358,
+    "file": "pg4358.txt",
+    "title": "The Sea Fairies",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 436,
+    "file": "pg436.txt",
+    "title": "The Master Key An Electrical Fairy Tale Founded Upon the Mysteries of Electricity",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 518,
+    "file": "pg518.txt",
+    "title": "The Enchanted Island of Yew Whereon Prince Marvel Encountered the High Ki of Twi and Other Surprising People",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 520,
+    "file": "pg520.txt",
+    "title": "The Life and Adventures of Santa Claus",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16259,
+    "file": "pg16259.txt",
+    "title": "The Surprising Adventures of the Magical Monarch of Mo and His People",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919; Ver Beck, Frank, 1858-1933 [Illustrator]",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 47166,
+    "file": "pg47166.txt",
+    "title": "John Dough and the Cherub",
+    "author": "Baum, L. Frank (Lyman Frank), 1856-1919; Neill, John R. (John Rea), 1877-1943 [Illustrator]",
+    "group": "baum",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28804,
+    "file": "pg28804.txt",
+    "title": "Oswald Bastable and Others",
+    "author": "Nesbit, E. (Edith), 1858-1924; Brock, C. E. (Charles Edmund), 1870-1938 [Illustrator]; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "nesbit",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 49913,
+    "file": "pg49913.txt",
+    "title": "Nine Unlikely Tales",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]; Shepperson, Claude A. (Claude Allin), 1867-1921 [Illustrator]",
+    "group": "nesbit",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 50361,
+    "file": "pg50361.txt",
+    "title": "Wet Magic",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "nesbit",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 52907,
+    "file": "pg52907.txt",
+    "title": "The Wonderful Garden; or, The Three Cs",
+    "author": "Nesbit, E. (Edith), 1858-1924; Millar, H. R. (Harold Robert), 1869-1942 [Illustrator]",
+    "group": "nesbit",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 27190,
+    "file": "pg27190.txt",
+    "title": "Pussy and Doggy Tales",
+    "author": "Nesbit, E. (Edith), 1858-1924; Kemp-Welch, Lucy, 1869-1958 [Illustrator]",
+    "group": "nesbit",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 163,
+    "file": "pg163.txt",
+    "title": "Flower Fables",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26041,
+    "file": "pg26041.txt",
+    "title": "Aunt Jo's scrap bag, Volume 1",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 22022,
+    "file": "pg22022.txt",
+    "title": "Aunt Jo's scrap bag, Volume 2",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 57309,
+    "file": "pg57309.txt",
+    "title": "Aunt Jo's scrap-bag, Volume 3",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 57310,
+    "file": "pg57310.txt",
+    "title": "Aunt Jo's scrap-bag, Volume 4",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 22234,
+    "file": "pg22234.txt",
+    "title": "Aunt Jo's scrap-bag, Volume 5",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 27567,
+    "file": "pg27567.txt",
+    "title": "Aunt Jo's scrap-bag, Volume 6",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 36221,
+    "file": "pg36221.txt",
+    "title": "Spinning-Wheel Stories",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 40682,
+    "file": "pg40682.txt",
+    "title": "Lulu's Library, Volume 1 (of 3)",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 32357,
+    "file": "pg32357.txt",
+    "title": "Lulu's Library, Volume 2 (of 3)",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 40683,
+    "file": "pg40683.txt",
+    "title": "Lulu's Library, Volume 3 (of 3)",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5830,
+    "file": "pg5830.txt",
+    "title": "A Garland for Girls",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3806,
+    "file": "pg3806.txt",
+    "title": "A Modern Cinderella; Or, The Little Old Shoe, and Other Stories",
+    "author": "Alcott, Louisa May, 1832-1888",
+    "group": "alcott",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18857,
+    "file": "pg18857.txt",
+    "title": "A Journey to the Centre of the Earth",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 83,
+    "file": "pg83.txt",
+    "title": "From the Earth to the moon; and, round the moon",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1353,
+    "file": "pg1353.txt",
+    "title": "Off on a Comet! a Journey through Planetary Space",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1842,
+    "file": "pg1842.txt",
+    "title": "Michael Strogoff; Or, The Courier of the Czar",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2083,
+    "file": "pg2083.txt",
+    "title": "In Search of the Castaways; Or, The Children of Captain Grant",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3526,
+    "file": "pg3526.txt",
+    "title": "Five Weeks in a Balloon Or, Journeys and Discoveries in Africa by Three Englishmen",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3808,
+    "file": "pg3808.txt",
+    "title": "Robur the Conqueror",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3809,
+    "file": "pg3809.txt",
+    "title": "The Master of the World",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 9150,
+    "file": "pg9150.txt",
+    "title": "Dick Sands, the Boy Captain",
+    "author": "Verne, Jules, 1828-1905; Frewer, Ellen E. (Ellen Elizabeth), 1848-1940 [Translator]",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 8991,
+    "file": "pg8991.txt",
+    "title": "The fur country",
+    "author": "Verne, Jules, 1828-1905; D'Anvers, N., 1844-1933 [Translator]",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 10339,
+    "file": "pg10339.txt",
+    "title": "An Antarctic Mystery",
+    "author": "Verne, Jules, 1828-1905; Hoey, Frances Cashel, 1830-1908 [Translator]",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 29413,
+    "file": "pg29413.txt",
+    "title": "The Voyages and Adventures of Captain Hatteras",
+    "author": "Verne, Jules, 1828-1905; Riou, Edouard, 1833-1900 [Illustrator]",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 23489,
+    "file": "pg23489.txt",
+    "title": "Godfrey Morgan: A Californian Mystery",
+    "author": "Verne, Jules, 1828-1905",
+    "group": "verne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 10745,
+    "file": "pg10745.txt",
+    "title": "The Story of the Champions of the Round Table",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33702,
+    "file": "pg33702.txt",
+    "title": "The Story of Sir Launcelot and His Companions",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 60405,
+    "file": "pg60405.txt",
+    "title": "The Story of the Grail and the Passing of Arthur",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 47564,
+    "file": "pg47564.txt",
+    "title": "Twilight Land",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15664,
+    "file": "pg15664.txt",
+    "title": "Pepper & Salt; or, Seasoning for Young Folk",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 973,
+    "file": "pg973.txt",
+    "title": "Howard Pyle's Book of Pirates Fiction, Fact & Fancy Concerning the Buccaneers & Marooners of the Spanish Main",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 49985,
+    "file": "pg49985.txt",
+    "title": "The Story of Jack Ballister's Fortunes Being the narrative of the adventures of a young gentleman of good family, who was kidnapped in the year 1719 and carried to the plantations of the continent of Virginia, where he fell in with that famous pirate Captain Edward Teach, or Blackbeard; of his escape from the pirates and the rescue of a young lady from out their hands",
+    "author": "Pyle, Howard, 1853-1911",
+    "group": "pyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 903,
+    "file": "pg903.txt",
+    "title": "The White Company",
+    "author": "Doyle, Arthur Conan, 1859-1930",
+    "group": "doyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2845,
+    "file": "pg2845.txt",
+    "title": "Sir Nigel",
+    "author": "Doyle, Arthur Conan, 1859-1930",
+    "group": "doyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1644,
+    "file": "pg1644.txt",
+    "title": "The Adventures of Gerard",
+    "author": "Doyle, Arthur Conan, 1859-1930",
+    "group": "doyle",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 126,
+    "file": "pg126.txt",
+    "title": "The Poison Belt",
+    "author": "Doyle, Arthur Conan, 1859-1930",
+    "group": "doyle",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 711,
+    "file": "pg711.txt",
+    "title": "Allan Quatermain",
+    "author": "Haggard, H. Rider (Henry Rider), 1856-1925",
+    "group": "haggard",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2721,
+    "file": "pg2721.txt",
+    "title": "Eric Brighteyes",
+    "author": "Haggard, H. Rider (Henry Rider), 1856-1925",
+    "group": "haggard",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2722,
+    "file": "pg2722.txt",
+    "title": "Morning Star",
+    "author": "Haggard, H. Rider (Henry Rider), 1856-1925",
+    "group": "haggard",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2893,
+    "file": "pg2893.txt",
+    "title": "The Wizard",
+    "author": "Haggard, H. Rider (Henry Rider), 1856-1925",
+    "group": "haggard",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1207,
+    "file": "pg1207.txt",
+    "title": "Nada the Lily",
+    "author": "Haggard, H. Rider (Henry Rider), 1856-1925",
+    "group": "haggard",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6357,
+    "file": "pg6357.txt",
+    "title": "Snowflakes and Sunbeams; Or, The Young Fur-traders: A Tale of the Far North",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 10929,
+    "file": "pg10929.txt",
+    "title": "The Dog Crusoe and His Master: A Story of Adventure in the Western Prairies",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 13290,
+    "file": "pg13290.txt",
+    "title": "Martin Rattler",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21692,
+    "file": "pg21692.txt",
+    "title": "The Pirate City: An Algerine Tale",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21707,
+    "file": "pg21707.txt",
+    "title": "Ungava",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21730,
+    "file": "pg21730.txt",
+    "title": "Erling the Bold",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21736,
+    "file": "pg21736.txt",
+    "title": "The Gorilla Hunters",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21714,
+    "file": "pg21714.txt",
+    "title": "The Red Eric",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21740,
+    "file": "pg21740.txt",
+    "title": "The Iron Horse",
+    "author": "Ballantyne, R. M. (Robert Michael), 1825-1894",
+    "group": "ballantyne",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21474,
+    "file": "pg21474.txt",
+    "title": "Peter the Whaler",
+    "author": "Kingston, William Henry Giles, 1814-1880",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21479,
+    "file": "pg21479.txt",
+    "title": "The South Sea Whaler",
+    "author": "Kingston, William Henry Giles, 1814-1880; Groome, William H. C., 1860-1914 [Illustrator]",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21387,
+    "file": "pg21387.txt",
+    "title": "In the Eastern Seas",
+    "author": "Kingston, William Henry Giles, 1814-1880",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21447,
+    "file": "pg21447.txt",
+    "title": "The Three Admirals",
+    "author": "Kingston, William Henry Giles, 1814-1880; Staniland, Charles Joseph, 1838-1916 [Illustrator]; Wells, Joseph Robert [Illustrator]",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21452,
+    "file": "pg21452.txt",
+    "title": "Ernest Bracebridge: School Days",
+    "author": "Kingston, William Henry Giles, 1814-1880",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21482,
+    "file": "pg21482.txt",
+    "title": "The Settlers: A Tale of Virginia",
+    "author": "Kingston, William Henry Giles, 1814-1880",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21469,
+    "file": "pg21469.txt",
+    "title": "The Mate of the \"Lily\"; Or, Notes from Harry Musgrave's Log Book",
+    "author": "Kingston, William Henry Giles, 1814-1880",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21453,
+    "file": "pg21453.txt",
+    "title": "Captain Mugford: Our Salt and Fresh Water Tutors",
+    "author": "Kingston, William Henry Giles, 1814-1880; Holloway, W. Herbert (William Herbert), 1878-1923 [Illustrator]",
+    "group": "kingston",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2805,
+    "file": "pg2805.txt",
+    "title": "With Lee in Virginia: A Story of the American Civil War",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3785,
+    "file": "pg3785.txt",
+    "title": "In the Reign of Terror: The Adventures of a Westminster Boy",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4792,
+    "file": "pg4792.txt",
+    "title": "In Freedom's Cause : A Story of Wallace and Bruce",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5075,
+    "file": "pg5075.txt",
+    "title": "The Lion of the North: A Tale of the Times of Gustavus Adolphus",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6472,
+    "file": "pg6472.txt",
+    "title": "On the Pampas; Or, The Young Settlers",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7006,
+    "file": "pg7006.txt",
+    "title": "Bonnie Prince Charlie : a Tale of Fontenoy and Culloden",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7060,
+    "file": "pg7060.txt",
+    "title": "At Agincourt",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 8745,
+    "file": "pg8745.txt",
+    "title": "Wulf the Saxon: A Story of the Norman Conquest",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 12308,
+    "file": "pg12308.txt",
+    "title": "Winning His Spurs: A Tale of the Crusades",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 11058,
+    "file": "pg11058.txt",
+    "title": "Jack Archer: A Tale of the Crimea",
+    "author": "Henty, G. A. (George Alfred), 1832-1902",
+    "group": "henty",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 11097,
+    "file": "pg11097.txt",
+    "title": "Young Robin Hood",
+    "author": "Fenn, George Manville, 1831-1909",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21296,
+    "file": "pg21296.txt",
+    "title": "Mother Carey's Chicken: Her Voyage to the Unknown Isle",
+    "author": "Fenn, George Manville, 1831-1909; Forestier, A. (Am\u00e9d\u00e9e), 1854-1930 [Illustrator]",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21301,
+    "file": "pg21301.txt",
+    "title": "Bunyip Land: A Story of Adventure in New Guinea",
+    "author": "Fenn, George Manville, 1831-1909; Browne, Gordon, 1858-1932 [Illustrator]",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21356,
+    "file": "pg21356.txt",
+    "title": "Nat the Naturalist: A Boy's Adventures in the Eastern Seas",
+    "author": "Fenn, George Manville, 1831-1909",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21314,
+    "file": "pg21314.txt",
+    "title": "King o' the Beach: A Tropic Tale",
+    "author": "Fenn, George Manville, 1831-1909; Greene, J. B. [Illustrator]",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21359,
+    "file": "pg21359.txt",
+    "title": "Off to the Wilds: Being the Adventures of Two Brothers",
+    "author": "Fenn, George Manville, 1831-1909; Hildibrand, Henri Th\u00e9ophile, 1824-1897 [Illustrator]; Riou, Edouard, 1833-1900 [Illustrator]",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21360,
+    "file": "pg21360.txt",
+    "title": "Old Gold: The Cruise of the \"Jason\" Brig",
+    "author": "Fenn, George Manville, 1831-1909; Wood, Stanley L., 1866-1928 [Illustrator]",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21372,
+    "file": "pg21372.txt",
+    "title": "Steve Young",
+    "author": "Fenn, George Manville, 1831-1909",
+    "group": "fenn",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6471,
+    "file": "pg6471.txt",
+    "title": "The Children of the New Forest",
+    "author": "Marryat, Frederick, 1792-1848",
+    "group": "marryat",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1412,
+    "file": "pg1412.txt",
+    "title": "Masterman Ready",
+    "author": "Marryat, Frederick, 1792-1848",
+    "group": "marryat",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6629,
+    "file": "pg6629.txt",
+    "title": "Mr. Midshipman Easy",
+    "author": "Marryat, Frederick, 1792-1848",
+    "group": "marryat",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 13148,
+    "file": "pg13148.txt",
+    "title": "Peter Simple; and, The Three Cutters, Vol. 1-2",
+    "author": "Marryat, Frederick, 1792-1848",
+    "group": "marryat",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6897,
+    "file": "pg6897.txt",
+    "title": "The Little Savage",
+    "author": "Marryat, Frederick, 1792-1848",
+    "group": "marryat",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14222,
+    "file": "pg14222.txt",
+    "title": "Poor Jack",
+    "author": "Marryat, Frederick, 1792-1848",
+    "group": "marryat",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 940,
+    "file": "pg940.txt",
+    "title": "The Last of the Mohicans; A narrative of 1757",
+    "author": "Cooper, James Fenimore, 1789-1851",
+    "group": "cooper",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3285,
+    "file": "pg3285.txt",
+    "title": "The Deerslayer",
+    "author": "Cooper, James Fenimore, 1789-1851",
+    "group": "cooper",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1880,
+    "file": "pg1880.txt",
+    "title": "The Pathfinder; Or, The Inland Sea",
+    "author": "Cooper, James Fenimore, 1789-1851",
+    "group": "cooper",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2275,
+    "file": "pg2275.txt",
+    "title": "The Pioneers; Or, The Sources of the Susquehanna",
+    "author": "Cooper, James Fenimore, 1789-1851",
+    "group": "cooper",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 9845,
+    "file": "pg9845.txt",
+    "title": "The Spy",
+    "author": "Cooper, James Fenimore, 1789-1851",
+    "group": "cooper",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7974,
+    "file": "pg7974.txt",
+    "title": "The Pilot: A Tale of the Sea",
+    "author": "Cooper, James Fenimore, 1789-1851",
+    "group": "cooper",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 82,
+    "file": "pg82.txt",
+    "title": "Ivanhoe: A Romance",
+    "author": "Scott, Walter, 1771-1832",
+    "group": "scott",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1377,
+    "file": "pg1377.txt",
+    "title": "The Talisman",
+    "author": "Scott, Walter, 1771-1832",
+    "group": "scott",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2590,
+    "file": "pg2590.txt",
+    "title": "Guy Mannering",
+    "author": "Scott, Walter, 1771-1832",
+    "group": "scott",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2034,
+    "file": "pg2034.txt",
+    "title": "Waverley; or, 'Tis sixty years since",
+    "author": "Scott, Walter, 1771-1832",
+    "group": "scott",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3048,
+    "file": "pg3048.txt",
+    "title": "The Little Duke: Richard the Fearless",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3696,
+    "file": "pg3696.txt",
+    "title": "The Prince and the Page: A Story of the Last Crusade",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4596,
+    "file": "pg4596.txt",
+    "title": "Unknown to History: A Story of the Captivity of Mary of Scotland",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2573,
+    "file": "pg2573.txt",
+    "title": "The Caged Lion",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3139,
+    "file": "pg3139.txt",
+    "title": "The Dove in the Eagle's Nest",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3259,
+    "file": "pg3259.txt",
+    "title": "Countess Kate",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3610,
+    "file": "pg3610.txt",
+    "title": "The Daisy Chain, or Aspirations",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3744,
+    "file": "pg3744.txt",
+    "title": "The Trial; Or, More Links of the Daisy Chain",
+    "author": "Yonge, Charlotte M. (Charlotte Mary), 1823-1901",
+    "group": "yonge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1448,
+    "file": "pg1448.txt",
+    "title": "Heidi",
+    "author": "Spyri, Johanna, 1827-1901; Edwards, Marion [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6380,
+    "file": "pg6380.txt",
+    "title": "Cornelli",
+    "author": "Spyri, Johanna, 1827-1901",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 9075,
+    "file": "pg9075.txt",
+    "title": "Rico and Wiseli",
+    "author": "Spyri, Johanna, 1827-1901; Brooks, Louise, 1835-1892 [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 10142,
+    "file": "pg10142.txt",
+    "title": "Maezli: A Story of the Swiss Valleys",
+    "author": "Spyri, Johanna, 1827-1901; Stork, Elisabeth P. (Elisabeth Pausinger) [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14128,
+    "file": "pg14128.txt",
+    "title": "Toni, the Little Woodcarver",
+    "author": "Spyri, Johanna, 1827-1901; Dole, Helen B., 1857-1944 [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15727,
+    "file": "pg15727.txt",
+    "title": "Gritli's Children",
+    "author": "Spyri, Johanna, 1827-1901; Brooks, Louise, 1835-1892 [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 38626,
+    "file": "pg38626.txt",
+    "title": "Heimatlos: Two stories for children, and for those who love children",
+    "author": "Spyri, Johanna, 1827-1901; Richardson, Frederick, 1862-1937 [Illustrator]; Hopkins, Emma Stelter, 1870- [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 55089,
+    "file": "pg55089.txt",
+    "title": "Little Miss Grasshopper",
+    "author": "Spyri, Johanna, 1827-1901; Dole, Helen B., 1857-1944 [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 59941,
+    "file": "pg59941.txt",
+    "title": "Vinzi: A Story of the Swiss Alps",
+    "author": "Spyri, Johanna, 1827-1901; Kirk, Maria Louise, 1860-1938 [Illustrator]; Stork, Elisabeth P. (Elisabeth Pausinger) [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 73300,
+    "file": "pg73300.txt",
+    "title": "A little Swiss boy",
+    "author": "Spyri, Johanna, 1827-1901; Brundage, Frances, 1854-1937 [Illustrator]; Coumbe, Clement W., 1855- [Translator]",
+    "group": "spyri",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2557,
+    "file": "pg2557.txt",
+    "title": "Old Mother West Wind",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 20877,
+    "file": "pg20877.txt",
+    "title": "Mother West Wind's Children",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Kerr, George F., 1869-1953 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14958,
+    "file": "pg14958.txt",
+    "title": "Mother West Wind \"Why\" Stories",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 17250,
+    "file": "pg17250.txt",
+    "title": "Mother West Wind \"Where\" Stories",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21286,
+    "file": "pg21286.txt",
+    "title": "Mother West Wind \"How\" Stories",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 46988,
+    "file": "pg46988.txt",
+    "title": "Mother West Wind \"When\" Stories",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1825,
+    "file": "pg1825.txt",
+    "title": "The Adventures of Reddy Fox",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 46866,
+    "file": "pg46866.txt",
+    "title": "The Adventures of Peter Cottontail",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5844,
+    "file": "pg5844.txt",
+    "title": "The Adventures of Johnny Chuck",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14375,
+    "file": "pg14375.txt",
+    "title": "The Adventures of Grandfather Frog",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5846,
+    "file": "pg5846.txt",
+    "title": "The Adventures of Poor Mrs. Quack",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 22816,
+    "file": "pg22816.txt",
+    "title": "The Adventures of Buster Bear",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4980,
+    "file": "pg4980.txt",
+    "title": "Old Granny Fox",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4979,
+    "file": "pg4979.txt",
+    "title": "Blacky the Crow",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 25301,
+    "file": "pg25301.txt",
+    "title": "The Adventures of Danny Meadow Mouse",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4670,
+    "file": "pg4670.txt",
+    "title": "Lightfoot the Deer",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2493,
+    "file": "pg2493.txt",
+    "title": "The Adventures of Paddy the Beaver",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 12630,
+    "file": "pg12630.txt",
+    "title": "The Adventures of Old Mr. Toad",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965; Cady, Harrison, 1877-1970 [Illustrator]",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 2441,
+    "file": "pg2441.txt",
+    "title": "The Burgess Animal Book for Children",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3074,
+    "file": "pg3074.txt",
+    "title": "The Burgess Bird Book for Children",
+    "author": "Burgess, Thornton W. (Thornton Waldo), 1874-1965",
+    "group": "burgess",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5701,
+    "file": "pg5701.txt",
+    "title": "The tale of Fatty Coon",
+    "author": "Bailey, Arthur Scott, 1877-1949",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5955,
+    "file": "pg5955.txt",
+    "title": "The tale of Tommy Fox",
+    "author": "Bailey, Arthur Scott, 1877-1949",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6754,
+    "file": "pg6754.txt",
+    "title": "The tale of Brownie Beaver",
+    "author": "Bailey, Arthur Scott, 1877-1949",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14402,
+    "file": "pg14402.txt",
+    "title": "The tale of old Mr. Crow",
+    "author": "Bailey, Arthur Scott, 1877-1949",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15528,
+    "file": "pg15528.txt",
+    "title": "The tale of Cuffy Bear",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16663,
+    "file": "pg16663.txt",
+    "title": "The tale of Solomon Owl",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18630,
+    "file": "pg18630.txt",
+    "title": "The tale of Frisky Squirrel",
+    "author": "Bailey, Arthur Scott, 1877-1949; Fagan, Eleanore [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18656,
+    "file": "pg18656.txt",
+    "title": "The tale of Pony Twinkleheels",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18953,
+    "file": "pg18953.txt",
+    "title": "The tale of Dickie Deer Mouse",
+    "author": "Bailey, Arthur Scott, 1877-1949; Petersen, Diane [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 20097,
+    "file": "pg20097.txt",
+    "title": "The tale of Mrs. Ladybug",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 20716,
+    "file": "pg20716.txt",
+    "title": "The tale of Timothy Turtle",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21078,
+    "file": "pg21078.txt",
+    "title": "The tale of Miss Kitty Cat",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21203,
+    "file": "pg21203.txt",
+    "title": "The tale of Grandfather Mole",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24628,
+    "file": "pg24628.txt",
+    "title": "The tale of Jimmy Rabbit",
+    "author": "Bailey, Arthur Scott, 1877-1949; Fagan, Eleanore [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24872,
+    "file": "pg24872.txt",
+    "title": "The tale of Master Meadow Mouse",
+    "author": "Bailey, Arthur Scott, 1877-1949; Fagan, Eleanore [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 30667,
+    "file": "pg30667.txt",
+    "title": "The tale of old dog Spot",
+    "author": "Bailey, Arthur Scott, 1877-1949; Smith, Harry L. (Illustrator) [Illustrator]",
+    "group": "bailey",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 1375,
+    "file": "pg1375.txt",
+    "title": "New Chronicles of Rebecca",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 721,
+    "file": "pg721.txt",
+    "title": "The Birds' Christmas Carol",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 10540,
+    "file": "pg10540.txt",
+    "title": "Mother Carey's Chickens",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 18531,
+    "file": "pg18531.txt",
+    "title": "Timothy's Quest A Story for Anybody, Young or Old, Who Cares to Read It",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15630,
+    "file": "pg15630.txt",
+    "title": "Polly Oliver's Problem",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 13506,
+    "file": "pg13506.txt",
+    "title": "The Story of Patsy",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3147,
+    "file": "pg3147.txt",
+    "title": "A Summer in a Canyon: A California Story",
+    "author": "Wiggin, Kate Douglas Smith, 1856-1923",
+    "group": "wiggin",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15798,
+    "file": "pg15798.txt",
+    "title": "Clover",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "coolidge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28724,
+    "file": "pg28724.txt",
+    "title": "In the High Valley Being the fifth and last volume of the Katy Did series",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "coolidge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 27162,
+    "file": "pg27162.txt",
+    "title": "A Little Country Girl",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "coolidge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 27223,
+    "file": "pg27223.txt",
+    "title": "Eyebright: A Story",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "coolidge",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 27678,
+    "file": "pg27678.txt",
+    "title": "Nine Little Goslings",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "coolidge",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 35186,
+    "file": "pg35186.txt",
+    "title": "A Round Dozen",
+    "author": "Coolidge, Susan, 1835-1905; Merrill, Frank T., 1848-1923 [Illustrator]",
+    "group": "coolidge",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 58762,
+    "file": "pg58762.txt",
+    "title": "The New-Year's Bargain",
+    "author": "Coolidge, Susan, 1835-1905; Ledyard, Addie [Illustrator]",
+    "group": "coolidge",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33927,
+    "file": "pg33927.txt",
+    "title": "Not Quite Eighteen",
+    "author": "Coolidge, Susan, 1835-1905",
+    "group": "coolidge",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5632,
+    "file": "pg5632.txt",
+    "title": "Five Little Peppers Midway",
+    "author": "Sidney, Margaret, 1844-1924",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6418,
+    "file": "pg6418.txt",
+    "title": "Five Little Peppers and their Friends",
+    "author": "Sidney, Margaret, 1844-1924",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6987,
+    "file": "pg6987.txt",
+    "title": "Five Little Peppers Abroad",
+    "author": "Sidney, Margaret, 1844-1924",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7434,
+    "file": "pg7434.txt",
+    "title": "The Adventures of Joel Pepper",
+    "author": "Sidney, Margaret, 1844-1924",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7498,
+    "file": "pg7498.txt",
+    "title": "Five Little Peppers Grown Up",
+    "author": "Sidney, Margaret, 1844-1924",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26122,
+    "file": "pg26122.txt",
+    "title": "Five Little Peppers at School",
+    "author": "Sidney, Margaret, 1844-1924; Heyer, Hermann, 1876-1950 [Illustrator]",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 35178,
+    "file": "pg35178.txt",
+    "title": "Ben Pepper",
+    "author": "Sidney, Margaret, 1844-1924; Wireman, Eugenie M., 1875-1934 [Illustrator]",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 49471,
+    "file": "pg49471.txt",
+    "title": "The Stories Polly Pepper Told to the Five Little Peppers in the Little Brown House",
+    "author": "Sidney, Margaret, 1844-1924; Barry, Etheldred B. (Etheldred Breeze), 1870-1967 [Illustrator]; Walcott, Jessie McDermott, 1857-1907 [Illustrator]",
+    "group": "sidney",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 71146,
+    "file": "pg71146.txt",
+    "title": "Phronsie Pepper",
+    "author": "Sidney, Margaret, 1844-1924; Walcott, Jessie McDermott, 1857-1907 [Illustrator]",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 71215,
+    "file": "pg71215.txt",
+    "title": "Our Davie Pepper",
+    "author": "Sidney, Margaret, 1844-1924; Stephens, Alice Barber, 1858-1932 [Illustrator]",
+    "group": "sidney",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 440,
+    "file": "pg440.txt",
+    "title": "Just David",
+    "author": "Porter, Eleanor H. (Eleanor Hodgman), 1868-1920",
+    "group": "porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 11143,
+    "file": "pg11143.txt",
+    "title": "Mary Marie",
+    "author": "Porter, Eleanor H. (Eleanor Hodgman), 1868-1920",
+    "group": "porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 25578,
+    "file": "pg25578.txt",
+    "title": "The Sunbridge Girls at Six Star Ranch",
+    "author": "Porter, Eleanor H. (Eleanor Hodgman), 1868-1920",
+    "group": "porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 36401,
+    "file": "pg36401.txt",
+    "title": "The Turn of the Tide: The Story of How Margaret Solved Her Problem",
+    "author": "Porter, Eleanor H. (Eleanor Hodgman), 1868-1920; Merrill, Frank T., 1848-1923 [Illustrator]",
+    "group": "porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4012,
+    "file": "pg4012.txt",
+    "title": "The Dutch Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3496,
+    "file": "pg3496.txt",
+    "title": "The Japanese Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3497,
+    "file": "pg3497.txt",
+    "title": "The Swiss Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3642,
+    "file": "pg3642.txt",
+    "title": "The Belgian Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3774,
+    "file": "pg3774.txt",
+    "title": "The Eskimo Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4086,
+    "file": "pg4086.txt",
+    "title": "The Scotch Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4091,
+    "file": "pg4091.txt",
+    "title": "The French Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 16644,
+    "file": "pg16644.txt",
+    "title": "The Puritan Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28431,
+    "file": "pg28431.txt",
+    "title": "The Irish Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28426,
+    "file": "pg28426.txt",
+    "title": "The Italian Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28425,
+    "file": "pg28425.txt",
+    "title": "The Cave Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28889,
+    "file": "pg28889.txt",
+    "title": "The Mexican Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 9966,
+    "file": "pg9966.txt",
+    "title": "The Spartan Twins",
+    "author": "Perkins, Lucy Fitch, 1865-1937",
+    "group": "perkins_twins",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 157,
+    "file": "pg157.txt",
+    "title": "Daddy-Long-Legs",
+    "author": "Webster, Jean, 1876-1916",
+    "group": "webster",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 238,
+    "file": "pg238.txt",
+    "title": "Dear Enemy",
+    "author": "Webster, Jean, 1876-1916",
+    "group": "webster",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21048,
+    "file": "pg21048.txt",
+    "title": "Just Patty",
+    "author": "Webster, Jean, 1876-1916; Relyea, C. M. (Charles M.), 1863-1932 [Illustrator]",
+    "group": "webster",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21639,
+    "file": "pg21639.txt",
+    "title": "When Patty Went to College",
+    "author": "Webster, Jean, 1876-1916; Williams, C. D. (Charles D.), 1875-1954 [Illustrator]",
+    "group": "webster",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 20357,
+    "file": "pg20357.txt",
+    "title": "Jerry",
+    "author": "Webster, Jean, 1876-1916",
+    "group": "webster",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 111,
+    "file": "pg111.txt",
+    "title": "Freckles",
+    "author": "Stratton-Porter, Gene, 1863-1924",
+    "group": "stratton_porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 125,
+    "file": "pg125.txt",
+    "title": "A Girl of the Limberlost",
+    "author": "Stratton-Porter, Gene, 1863-1924",
+    "group": "stratton_porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 286,
+    "file": "pg286.txt",
+    "title": "Laddie: A True Blue Story",
+    "author": "Stratton-Porter, Gene, 1863-1924",
+    "group": "stratton_porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 349,
+    "file": "pg349.txt",
+    "title": "The Harvester",
+    "author": "Stratton-Porter, Gene, 1863-1924",
+    "group": "stratton_porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 904,
+    "file": "pg904.txt",
+    "title": "Her Father's Daughter",
+    "author": "Stratton-Porter, Gene, 1863-1924",
+    "group": "stratton_porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 9489,
+    "file": "pg9489.txt",
+    "title": "Michael O'Halloran",
+    "author": "Stratton-Porter, Gene, 1863-1924",
+    "group": "stratton_porter",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 73011,
+    "file": "pg73011.txt",
+    "title": "The house at Pooh Corner",
+    "author": "Milne, A. A. (Alan Alexander), 1882-1956; Shepard, Ernest H. (Ernest Howard), 1879-1976 [Illustrator]",
+    "group": "milne",
+    "kind": "collection",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 66092,
+    "file": "pg66092.txt",
+    "title": "A Gallery of Children",
+    "author": "Milne, A. A. (Alan Alexander), 1882-1956; Willebeek le Mair, H. (Henri\u00ebtte), 1889-1966 [Illustrator]",
+    "group": "milne",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 27771,
+    "file": "pg27771.txt",
+    "title": "Once on a Time",
+    "author": "Milne, A. A. (Alan Alexander), 1882-1956; Robinson, Charles, 1870-1937 [Illustrator]",
+    "group": "milne",
+    "kind": "auto",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 11757,
+    "file": "pg11757.txt",
+    "title": "The Velveteen Rabbit",
+    "author": "Bianco, Margery Williams, 1881-1944",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 3703,
+    "file": "pg3703.txt",
+    "title": "Dot and the Kangaroo",
+    "author": "Pedley, Ethel C., 1860?-1898",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4910,
+    "file": "pg4910.txt",
+    "title": "The Magic Pudding Being the Adventures of Bunyip Bluegum and His Friends Bill Barnacle & Sam Sawnoff",
+    "author": "Lindsay, Norman, 1879-1969",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 42796,
+    "file": "pg42796.txt",
+    "title": "The Box-Car Children",
+    "author": "Warner, Gertrude Chandler, 1890-1979; Gregory, Dorothy Lake [Illustrator]",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4731,
+    "file": "pg4731.txt",
+    "title": "Seven Little Australians",
+    "author": "Turner, Ethel, 1870-1958",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 48304,
+    "file": "pg48304.txt",
+    "title": "The Family at Misrule",
+    "author": "Turner, Ethel, 1870-1958; Johnson, A. J. [Illustrator]",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 45683,
+    "file": "pg45683.txt",
+    "title": "The Wonder-Child: An Australian Story",
+    "author": "Turner, Ethel, 1870-1958; Browne, Gordon, 1858-1932 [Illustrator]",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 24509,
+    "file": "pg24509.txt",
+    "title": "In the Mist of the Mountains",
+    "author": "Turner, Ethel, 1870-1958; Macfarlane, J. [Illustrator]",
+    "group": "classics_short",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 17412,
+    "file": "pg17412.txt",
+    "title": "The Bobbsey Twins Or, Merry Days Indoors and Out",
+    "author": "Hope, Laura Lee",
+    "group": "bobbsey",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 737,
+    "file": "pg737.txt",
+    "title": "The Bobbsey Twins at School",
+    "author": "Hope, Laura Lee",
+    "group": "bobbsey",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 714,
+    "file": "pg714.txt",
+    "title": "The Bobbsey Twins in the Country",
+    "author": "Hope, Laura Lee",
+    "group": "bobbsey",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6950,
+    "file": "pg6950.txt",
+    "title": "The Bobbsey Twins at the Seashore",
+    "author": "Hope, Laura Lee",
+    "group": "bobbsey",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 5948,
+    "file": "pg5948.txt",
+    "title": "The Bobbsey Twins on a Houseboat",
+    "author": "Hope, Laura Lee",
+    "group": "bobbsey",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6055,
+    "file": "pg6055.txt",
+    "title": "The Bobbsey Twins at Snow Lodge",
+    "author": "Hope, Laura Lee",
+    "group": "bobbsey",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15281,
+    "file": "pg15281.txt",
+    "title": "Uncle Wiggily's Adventures",
+    "author": "Garis, Howard Roger, 1873-1962; Wisa, Louis, 1873-1953 [Illustrator]",
+    "group": "uncle_wiggily",
+    "kind": "collection",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15282,
+    "file": "pg15282.txt",
+    "title": "Uncle Wiggily's Travels",
+    "author": "Garis, Howard Roger, 1873-1962; Wisa, Louis, 1873-1953 [Illustrator]",
+    "group": "uncle_wiggily",
+    "kind": "collection",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 17807,
+    "file": "pg17807.txt",
+    "title": "Uncle Wiggily in the Woods",
+    "author": "Garis, Howard Roger, 1873-1962; Wisa, Louis, 1873-1953 [Illustrator]",
+    "group": "uncle_wiggily",
+    "kind": "collection",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 60625,
+    "file": "pg60625.txt",
+    "title": "Uncle Wiggily's Story Book",
+    "author": "Garis, Howard Roger, 1873-1962; Campbell, Lang, 1882-1937 [Illustrator]",
+    "group": "uncle_wiggily",
+    "kind": "collection",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33816,
+    "file": "pg33816.txt",
+    "title": "The Hollow Tree and Deep Woods Book being a new edition in one volume of \"The Hollow Tree\" and \"In The Deep Woods\" with several new stories and pictures added",
+    "author": "Paine, Albert Bigelow, 1861-1937; Cond\u00e9, J. M. [Illustrator]",
+    "group": "hollow_tree",
+    "kind": "collection",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33948,
+    "file": "pg33948.txt",
+    "title": "The Hollow Tree Snowed-In Book Being a continuation of stories about the Hollow Tree and Deep Woods people",
+    "author": "Paine, Albert Bigelow, 1861-1937; Cond\u00e9, J. M. [Illustrator]",
+    "group": "hollow_tree",
+    "kind": "collection",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 25510,
+    "file": "pg25510.txt",
+    "title": "Betty Vivian: A Story of Haddo Court School",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 25870,
+    "file": "pg25870.txt",
+    "title": "A World of Girls: The Story of a School",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28564,
+    "file": "pg28564.txt",
+    "title": "A Bunch of Cherries: A Story of Cherry Court School",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15149,
+    "file": "pg15149.txt",
+    "title": "The Palace Beautiful: A Story for Girls",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 15839,
+    "file": "pg15839.txt",
+    "title": "The Rebel of the School",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 6899,
+    "file": "pg6899.txt",
+    "title": "The Children's Pilgrimage",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21942,
+    "file": "pg21942.txt",
+    "title": "Dickory Dock",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 26409,
+    "file": "pg26409.txt",
+    "title": "The Children of Wilton Chase",
+    "author": "Meade, L. T., 1854-1914",
+    "group": "meade",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28854,
+    "file": "pg28854.txt",
+    "title": "The Leader of the Lower School: A Tale of School Life",
+    "author": "Brazil, Angela, 1869-1947; Campbell, John W. (John William), 1886-1935 [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 25003,
+    "file": "pg25003.txt",
+    "title": "The Nicest Girl in the School: A Story of School Life",
+    "author": "Brazil, Angela, 1869-1947; Dixon, Arthur A. (Arthur Augustus), 1872-1959 [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33387,
+    "file": "pg33387.txt",
+    "title": "The Fortunes of Philippa: A School Story",
+    "author": "Brazil, Angela, 1869-1947",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 21687,
+    "file": "pg21687.txt",
+    "title": "The Youngest Girl in the Fifth: A School Story",
+    "author": "Brazil, Angela, 1869-1947; Davis, Stanley [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 37161,
+    "file": "pg37161.txt",
+    "title": "The Girls of St. Cyprian's: A Tale of School Life",
+    "author": "Brazil, Angela, 1869-1947; Davis, Stanley [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 28974,
+    "file": "pg28974.txt",
+    "title": "The Manor House School",
+    "author": "Brazil, Angela, 1869-1947; Dixon, Arthur A. (Arthur Augustus), 1872-1959 [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33389,
+    "file": "pg33389.txt",
+    "title": "A Pair of Schoolgirls: A Story of School Days",
+    "author": "Brazil, Angela, 1869-1947; Campbell, John W. (John William), 1886-1935 [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 33910,
+    "file": "pg33910.txt",
+    "title": "The Jolliest Term on Record: A Story of School Life",
+    "author": "Brazil, Angela, 1869-1947; Salmon, Balliol, 1868-1953 [Illustrator]",
+    "group": "brazil",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 8730,
+    "file": "pg8730.txt",
+    "title": "A Little Bush Maid",
+    "author": "Bruce, Mary Grant, 1878-1958",
+    "group": "bruce",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 4050,
+    "file": "pg4050.txt",
+    "title": "Mates at Billabong",
+    "author": "Bruce, Mary Grant, 1878-1958",
+    "group": "bruce",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 60446,
+    "file": "pg60446.txt",
+    "title": "Norah of Billabong",
+    "author": "Bruce, Mary Grant, 1878-1958; Macfarlane, J. [Illustrator]",
+    "group": "bruce",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 69610,
+    "file": "pg69610.txt",
+    "title": "Robin",
+    "author": "Bruce, Mary Grant, 1878-1958; Holloway, Edgar A., 1870-1941 [Illustrator]",
+    "group": "bruce",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 7047,
+    "file": "pg7047.txt",
+    "title": "Back to Billabong",
+    "author": "Bruce, Mary Grant, 1878-1958",
+    "group": "bruce",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 60444,
+    "file": "pg60444.txt",
+    "title": "From Billabong to London",
+    "author": "Bruce, Mary Grant, 1878-1958; Leist, Fred, 1873-1945 [Illustrator]",
+    "group": "bruce",
+    "kind": "novel",
+    "priority": 2,
+    "source": "gutenberg"
+  },
+  {
+    "id": 589,
+    "file": "pg589.txt",
+    "title": "Catriona",
+    "author": "Stevenson, Robert Louis, 1850-1894",
+    "group": "stevenson",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 848,
+    "file": "pg848.txt",
+    "title": "The Black Arrow: A Tale of the Two Roses",
+    "author": "Stevenson, Robert Louis, 1850-1894",
+    "group": "stevenson",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 864,
+    "file": "pg864.txt",
+    "title": "The Master of Ballantrae: A Winter's Tale",
+    "author": "Stevenson, Robert Louis, 1850-1894",
+    "group": "stevenson",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  },
+  {
+    "id": 14133,
+    "file": "pg14133.txt",
+    "title": "David Balfour Being Memoirs Of His Adventures At Home And Abroad, The Second Part: In Which Are Set Forth His Misfortunes Anent The Appin Murder; His Troubles With Lord Advocate Grant; Captivity On The Bass Rock; Journey Into Holland And France; And Singular Relations With James More Drummond Or Macgregor, A Son Of The Notorious Rob Roy, And His Daughter Catriona",
+    "author": "Stevenson, Robert Louis, 1850-1894",
+    "group": "stevenson",
+    "kind": "novel",
+    "priority": 1,
+    "source": "gutenberg"
+  }
+]
