@@ -1,8 +1,8 @@
 import math
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
+from torch import nn
 
 
 class MagicBlock(nn.Module):
@@ -148,9 +148,7 @@ class TaleWizard(nn.Module):
             kth = torch.topk(logits, k, dim=-1).values[:, -1:]
             logits = logits.masked_fill(logits < kth, -float("inf"))
         if top_p is not None and 0.0 < top_p < 1.0:
-            sorted_logits, sorted_idx = torch.sort(
-                logits, descending=True, dim=-1
-            )
+            sorted_logits, sorted_idx = torch.sort(logits, descending=True, dim=-1)
             probs = torch.softmax(sorted_logits, dim=-1)
             cum = torch.cumsum(probs, dim=-1)
             remove = cum > top_p
@@ -185,7 +183,9 @@ class TaleWizard(nn.Module):
                     list(blocked_ids), dtype=torch.long, device=idx.device
                 )
 
-        use_autocast = bool(idx.is_cuda) and next(self.parameters()).dtype == torch.float32
+        use_autocast = (
+            bool(idx.is_cuda) and next(self.parameters()).dtype == torch.float32
+        )
         if use_autocast:
             try:
                 native_bf16 = (
@@ -209,7 +209,7 @@ class TaleWizard(nn.Module):
             return logits_out.float(), cache_out
 
         generated = idx
-        context = idx[:, -self.block_size:]
+        context = idx[:, -self.block_size :]
         logits, cache = run_forward(context)
         half = max(1, self.block_size // 2)
         for _ in range(max_new_tokens):

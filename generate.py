@@ -10,12 +10,12 @@ checkpoints_bpe/) and legacy character-level checkpoints (checkpoints/ + the
 79-token char tokenizer).
 """
 
-from pathlib import Path
 import hashlib
 import json
 import os
 import re
 import sys
+from pathlib import Path
 
 import torch
 
@@ -104,9 +104,7 @@ def load_matching_tokenizer(vocab_size, tok_meta):
                 mismatches.append(f"{path} (kind {tok.kind} != {kind})")
                 continue
             if len(tok) != vocab_size:
-                mismatches.append(
-                    f"{path} (vocab {len(tok)} != {vocab_size})"
-                )
+                mismatches.append(f"{path} (vocab {len(tok)} != {vocab_size})")
                 continue
             if tok_meta.get("eos_id") is not None and tok.eos_id != tok_meta["eos_id"]:
                 mismatches.append(f"{path} (eos id mismatch)")
@@ -140,9 +138,33 @@ def load_matching_tokenizer(vocab_size, tok_meta):
 
 
 ABBREVIATIONS = {
-    "mr", "mrs", "ms", "dr", "st", "prof", "capt", "col", "gen", "sr",
-    "jr", "vs", "etc", "mt", "ft", "rev", "hon", "sir", "madam", "mme",
-    "mlle", "mdme", "no", "fig", "vol", "ch", "chap",
+    "mr",
+    "mrs",
+    "ms",
+    "dr",
+    "st",
+    "prof",
+    "capt",
+    "col",
+    "gen",
+    "sr",
+    "jr",
+    "vs",
+    "etc",
+    "mt",
+    "ft",
+    "rev",
+    "hon",
+    "sir",
+    "madam",
+    "mme",
+    "mlle",
+    "mdme",
+    "no",
+    "fig",
+    "vol",
+    "ch",
+    "chap",
 }
 SENTENCE_END_RE = re.compile(r'[.!?…](?:["\'”’)\]]+)?(?=\s|$)')
 
@@ -204,7 +226,7 @@ def trim_clean_end(prompt_text, full_text, eos_token=None):
     cont = full_text
     prefix = prompt_text
     if prefix and full_text.startswith(prefix):
-        cont = full_text[len(prefix):]
+        cont = full_text[len(prefix) :]
     else:
         prefix = ""
     if eos_token:
@@ -225,14 +247,12 @@ def trim_clean_end(prompt_text, full_text, eos_token=None):
         end = len(prefix) + match.end()
         if states[end - 1] != (False, False):
             continue
-        before = cont[:match.start()]
+        before = cont[: match.start()]
         word_match = re.search(r"([A-Za-z]+)$", before)
         word = word_match.group(1) if word_match else ""
-        if word.lower() in ABBREVIATIONS or (
-            len(word) == 1 and word.isupper()
-        ):
+        if word.lower() in ABBREVIATIONS or (len(word) == 1 and word.isupper()):
             continue
-        candidate = cont[:match.end()].rstrip()
+        candidate = cont[: match.end()].rstrip()
         if candidate:
             return (prefix + candidate).rstrip()
 
@@ -244,7 +264,7 @@ def trim_clean_end(prompt_text, full_text, eos_token=None):
             cut = max(stripped.rfind(" "), stripped.rfind("\n"), stripped.rfind("\t"))
             if cut > 0:
                 stripped = stripped[:cut].rstrip()
-        if stripped and not re.search(r'[.!?…]$', stripped):
+        if stripped and not re.search(r"[.!?…]$", stripped):
             stripped = stripped.rstrip(" ,;:")
             if stripped:
                 stripped += "..."
@@ -268,7 +288,7 @@ def print_help():
         f"  repetition_penalty  {getattr(config, 'REPETITION_PENALTY', 1.1)}\n"
         f"  seed                {getattr(config, 'SEED', 42)}\n\n"
         "examples:\n"
-        '  python3 generate.py\n'
+        "  python3 generate.py\n"
         '  python3 generate.py "Once upon a time" 600 0.8 40 0.95 1.1 42'
     )
 
@@ -331,7 +351,7 @@ def main():
     if weights:
         for prefix in ("module.", "_orig_mod."):
             if all(k.startswith(prefix) for k in weights):
-                weights = {k[len(prefix):]: v for k, v in weights.items()}
+                weights = {k[len(prefix) :]: v for k, v in weights.items()}
                 break
 
     if cfg:
@@ -346,9 +366,7 @@ def main():
         embedding_dim = int(weights["word_pot.weight"].shape[1])
         vocab_size = int(weights["word_pot.weight"].shape[0])
         block_size = int(weights["spot_pot.weight"].shape[0])
-        layer_ids = {
-            int(k.split(".")[1]) for k in weights if k.startswith("blocks.")
-        }
+        layer_ids = {int(k.split(".")[1]) for k in weights if k.startswith("blocks.")}
         n_layer = max(layer_ids) + 1 if layer_ids else config.N_LAYER
         n_head = embedding_dim // 64 if embedding_dim % 64 == 0 else config.N_HEAD
         dropout = config.DROPOUT
@@ -359,9 +377,9 @@ def main():
             f"Tokenizer vocab size ({len(tok)}) does not match checkpoint ({vocab_size})."
         )
 
-    model = GPT(
-        vocab_size, block_size, embedding_dim, n_head, n_layer, dropout
-    ).to(device)
+    model = GPT(vocab_size, block_size, embedding_dim, n_head, n_layer, dropout).to(
+        device
+    )
     try:
         model.load_state_dict(weights)
     except RuntimeError as e:

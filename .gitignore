@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+iniesta/stories/
 
 # Model checkpoints
 checkpoints/

@@ -28,11 +28,11 @@ Writes:
   data/processed/manifest.json — book/story character offsets used by split_data.py
 """
 
-from pathlib import Path
-from difflib import SequenceMatcher
 import json
 import re
 import unicodedata
+from difflib import SequenceMatcher
+from pathlib import Path
 
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
@@ -107,7 +107,6 @@ BOOKS = [
         },
         "toc_fuzzy": True,
     },
-
     # --- Andrew Lang's coloured Fairy Books ------------------------------
     {
         "file": "blue.txt",
@@ -209,7 +208,6 @@ BOOKS = [
             r"^(?:West Highland Tales|A Pushto Story|Australian Folk Tale)\.?$",
         ],
     },
-
     # --- Other fairy/folk collections ------------------------------------
     {
         "file": "arabian_lang.txt",
@@ -264,17 +262,38 @@ BOOKS = [
         ],
         "drop_sections": [
             {"start": r"(?i)^THE TROOPING FAIRIES\.?$", "end": r"(?i)^THE FAIRIES\.?$"},
-            {"start": r"(?i)^CHANGELINGS\.?$", "end": r"(?i)^THE BREWERY OF EGG-SHELLS\.?$"},
+            {
+                "start": r"(?i)^CHANGELINGS\.?$",
+                "end": r"(?i)^THE BREWERY OF EGG-SHELLS\.?$",
+            },
             {"start": r"(?i)^THE MERROW\.?$", "end": r"(?i)^THE SOUL CAGES\.?$"},
-            {"start": r"(?i)^THE SOLITARY FAIRIES\.?$", "end": r"(?i)^THE LEPRACAUN; OR, FAIRY SHOEMAKER\.?$"},
-            {"start": r"(?i)^THE BANSHEE\.?$", "end": r"(?i)^HOW THOMAS CONNOLLY MET THE BANSHEE\.?$"},
+            {
+                "start": r"(?i)^THE SOLITARY FAIRIES\.?$",
+                "end": r"(?i)^THE LEPRACAUN; OR, FAIRY SHOEMAKER\.?$",
+            },
+            {
+                "start": r"(?i)^THE BANSHEE\.?$",
+                "end": r"(?i)^HOW THOMAS CONNOLLY MET THE BANSHEE\.?$",
+            },
             {"start": r"(?i)^GHOSTS\.?$", "end": r"(?i)^A DREAM\.?$"},
-            {"start": r"(?i)^WITCHES, FAIRY DOCTORS\.?$", "end": r"(?i)^BEWITCHED BUTTER \(DONEGAL\)\.?$"},
-            {"start": r"(?i)^T'YEER-NA-N-OGE\.?$", "end": r"(?i)^THE LEGEND OF O'DONOGHUE\.?$"},
-            {"start": r"(?i)^SAINTS, PRIESTS\.?$", "end": r"(?i)^THE PRIEST'S SOUL\.?$"},
+            {
+                "start": r"(?i)^WITCHES, FAIRY DOCTORS\.?$",
+                "end": r"(?i)^BEWITCHED BUTTER \(DONEGAL\)\.?$",
+            },
+            {
+                "start": r"(?i)^T'YEER-NA-N-OGE\.?$",
+                "end": r"(?i)^THE LEGEND OF O'DONOGHUE\.?$",
+            },
+            {
+                "start": r"(?i)^SAINTS, PRIESTS\.?$",
+                "end": r"(?i)^THE PRIEST'S SOUL\.?$",
+            },
             {"start": r"(?i)^GIANTS\.?$", "end": r"(?i)^THE GIANT'S STAIRS\.?$"},
             {"start": r"(?i)^THE DEVIL\.?$", "end": r"(?i)^THE DEMON CAT\.?$"},
-            {"start": r"(?i)^KINGS, QUEENS, PRINCESSES, EARLS, ROBBERS\.?$", "end": r"(?i)^THE TWELVE WILD GEESE\.?$"},
+            {
+                "start": r"(?i)^KINGS, QUEENS, PRINCESSES, EARLS, ROBBERS\.?$",
+                "end": r"(?i)^THE TWELVE WILD GEESE\.?$",
+            },
         ],
     },
     {
@@ -355,7 +374,6 @@ BOOKS = [
             "stop": r"^THE TALE OF\s*$",
         },
     },
-
     # --- The Junior Classics ---------------------------------------------
     {
         "file": "junior1.txt",
@@ -363,7 +381,10 @@ BOOKS = [
         "start": r"^MANABOZHO, THE MISCHIEF-MAKER\s*$",
         "segment": "allcaps",
         "drop_sections": [
-            {"start": r"^AESOP'S FABLES$", "end": r"^THE TOWN MOUSE AND THE COUNTRY MOUSE$"},
+            {
+                "start": r"^AESOP'S FABLES$",
+                "end": r"^THE TOWN MOUSE AND THE COUNTRY MOUSE$",
+            },
         ],
     },
     {
@@ -373,14 +394,35 @@ BOOKS = [
         "start_occ": "last",
         "segment": "allcaps",
         "drop_sections": [
-            {"start": r"^THE STORY OF KING ARTHUR$", "end": r"^OF ARTHUR'S BIRTH AND HOW HE BECAME KING$"},
-            {"start": r"^THE MABINOGION$", "end": r"^KYNON'S ADVENTURE AT THE FOUNTAIN$"},
-            {"start": r"^TALES FROM EARLY ENGLISH CHRONICLES$", "end": r"^THE ADVENTURES OF KING HORN$"},
-            {"start": r"^TALES TOLD BY CHAUCER'S CANTERBURY PILGRIMS$", "end": r"^THE OLD WOMAN AND THE KNIGHT$"},
-            {"start": r"^TALES FROM FRENCH AND ITALIAN CHRONICLES$", "end": r"^OGIER THE DANE$"},
-            {"start": r"^THE SPANISH CHRONICLE OF THE CID$", "end": r"^WHY DON SANCHO ATTACKED HIS NEIGHBORS$"},
+            {
+                "start": r"^THE STORY OF KING ARTHUR$",
+                "end": r"^OF ARTHUR'S BIRTH AND HOW HE BECAME KING$",
+            },
+            {
+                "start": r"^THE MABINOGION$",
+                "end": r"^KYNON'S ADVENTURE AT THE FOUNTAIN$",
+            },
+            {
+                "start": r"^TALES FROM EARLY ENGLISH CHRONICLES$",
+                "end": r"^THE ADVENTURES OF KING HORN$",
+            },
+            {
+                "start": r"^TALES TOLD BY CHAUCER'S CANTERBURY PILGRIMS$",
+                "end": r"^THE OLD WOMAN AND THE KNIGHT$",
+            },
+            {
+                "start": r"^TALES FROM FRENCH AND ITALIAN CHRONICLES$",
+                "end": r"^OGIER THE DANE$",
+            },
+            {
+                "start": r"^THE SPANISH CHRONICLE OF THE CID$",
+                "end": r"^WHY DON SANCHO ATTACKED HIS NEIGHBORS$",
+            },
             {"start": r"^TALES OF ROBIN HOOD$", "end": r"^ROBIN HOOD AND THE KNIGHT$"},
-            {"start": r"^DON QUIXOTE DE LA MANCHA$", "end": r"^AN INTRODUCTION TO THAT SPANISH GENTLEMAN$"},
+            {
+                "start": r"^DON QUIXOTE DE LA MANCHA$",
+                "end": r"^AN INTRODUCTION TO THAT SPANISH GENTLEMAN$",
+            },
         ],
     },
     {
@@ -389,16 +431,30 @@ BOOKS = [
         "start": r"^THE ARABIAN NIGHTS\s*$",
         "segment": "allcaps",
         "drop_sections": [
-            {"start": r"^THE ARABIAN NIGHTS$", "end": r"^ALI BABA AND THE FORTY THIEVES$"},
+            {
+                "start": r"^THE ARABIAN NIGHTS$",
+                "end": r"^ALI BABA AND THE FORTY THIEVES$",
+            },
             {"start": r"^ROBINSON CRUSOE$", "end": r"^ROBINSON CRUSOE IS SHIPWRECKED$"},
-            {"start": r"^GULLIVER'S TRAVELS$", "end": r"^GULLIVER IS SHIPWRECKED AND SWIMS FOR HIS LIFE$"},
-            {"start": r"^THE PLAYS OF SHAKESPEARE$", "end": r"^A MIDSUMMER-NIGHTS DREAM$"},
-            {"start": r"^PILGRIM'S PROGRESS\b", "end": r"^CHRISTIAN STARTS ON HIS JOURNEY$"},
+            {
+                "start": r"^GULLIVER'S TRAVELS$",
+                "end": r"^GULLIVER IS SHIPWRECKED AND SWIMS FOR HIS LIFE$",
+            },
+            {
+                "start": r"^THE PLAYS OF SHAKESPEARE$",
+                "end": r"^A MIDSUMMER-NIGHTS DREAM$",
+            },
+            {
+                "start": r"^PILGRIM'S PROGRESS\b",
+                "end": r"^CHRISTIAN STARTS ON HIS JOURNEY$",
+            },
             {"start": r"^IVANHOE AND GUY MANNERING$", "end": r"^IVANHOE$"},
-            {"start": r"^THE STARTLING ADVENTURES OF BARON MUNCHAUSEN$", "end": r"^AN ADVENTURE WITH A LION AND A CROCODILE$"},
+            {
+                "start": r"^THE STARTLING ADVENTURES OF BARON MUNCHAUSEN$",
+                "end": r"^AN ADVENTURE WITH A LION AND A CROCODILE$",
+            },
         ],
     },
-
     # --- Classic children's / adventure novels ---------------------------
     {
         "file": "alice.txt",
@@ -582,9 +638,7 @@ END_MARKER = re.compile(
     r"\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*{3}",
     re.IGNORECASE | re.DOTALL,
 )
-GUTENBERG_FOOTER_RE = re.compile(
-    r"(?im)^[ \t]*End of (?:the )?Project Gutenberg\b.*$"
-)
+GUTENBERG_FOOTER_RE = re.compile(r"(?im)^[ \t]*End of (?:the )?Project Gutenberg\b.*$")
 
 ILLUSTRATION_RE = re.compile(
     r"^\[(?:Illustration|Illustrated|Image|Picture|Plate|Photograph|Figure|Frontispiece|Decorat)\b",
@@ -603,9 +657,7 @@ PAREN_ATTRIBUTION_RE = re.compile(r"^\([^()]{1,160}\)\.?$")
 
 _NAME_PART = r"[A-Z][A-Za-z0-9.'\-]*"
 _NAME_PARTICLE = r"(?:de|da|del|des|di|du|la|le|van|von|the|of|and)"
-_AUTHOR_NAME = (
-    rf"{_NAME_PART}(?:\s+(?:{_NAME_PART}|{_NAME_PARTICLE})){{0,7}}\.?"
-)
+_AUTHOR_NAME = rf"{_NAME_PART}(?:\s+(?:{_NAME_PART}|{_NAME_PARTICLE})){{0,7}}\.?"
 ATTRIBUTION_RE = re.compile(
     r"^(?:"
     r"(?i:(?:Adapted|Retold|Translated|Taken|Abridged))\b.{0,160}"
@@ -734,12 +786,12 @@ def cut_gutenberg_markers(text):
         raise ValueError("Could not find START marker.")
     if not end or end.start() <= start.end():
         raise ValueError("Could not find END marker.")
-    body = text[start.end():end.start()]
+    body = text[start.end() : end.start()]
     # Older Gutenberg files include a plain-text footer just before the
     # *** END *** marker. Drop it so it never leaks into the corpus.
     footer = GUTENBERG_FOOTER_RE.search(body)
     if footer:
-        body = body[:footer.start()]
+        body = body[: footer.start()]
     return body
 
 
@@ -762,14 +814,14 @@ def cut_front_matter(text, regex, occurrence="first"):
     matches = list(re.finditer(regex, text, re.MULTILINE))
     if not matches:
         raise ValueError(f"No start-anchor match: {regex!r}")
-    return text[select_match(matches, occurrence).start():]
+    return text[select_match(matches, occurrence).start() :]
 
 
 def cut_back_matter(text, regex, occurrence="first"):
     matches = list(re.finditer(regex, text, re.MULTILINE))
     if not matches:
         raise ValueError(f"No end-anchor match: {regex!r}")
-    return text[:select_match(matches, occurrence).start()]
+    return text[: select_match(matches, occurrence).start()]
 
 
 def strip_indented_blocks(text):
@@ -842,12 +894,27 @@ def is_credit_line(s):
             s,
         )
         if m:
-            rest = s[m.end():]
+            rest = s[m.end() :]
             if not re.search(r"[;!?]", rest):
                 words = re.findall(r"[A-Za-z][A-Za-z'\-]*", rest)
                 allowed = {
-                    "by", "par", "the", "of", "de", "du", "des", "la", "le",
-                    "les", "d", "l", "ll", "dd", "esq", "ma", "ph",
+                    "by",
+                    "par",
+                    "the",
+                    "of",
+                    "de",
+                    "du",
+                    "des",
+                    "la",
+                    "le",
+                    "les",
+                    "d",
+                    "l",
+                    "ll",
+                    "dd",
+                    "esq",
+                    "ma",
+                    "ph",
                 }
                 if all(w[0].isupper() or w.lower() in allowed for w in words):
                     if s.endswith(".") or rest.strip() == "" or len(words) <= 1:
@@ -863,12 +930,26 @@ def is_credit_line(s):
                 s,
             )
             if m:
-                rest = s[m.end():]
+                rest = s[m.end() :]
                 if not re.search(r"[;!?]", rest):
                     words = re.findall(r"[A-Za-z][A-Za-z.'\-]*", rest)
                     allowed = {
-                        "de", "da", "del", "des", "du", "la", "le", "les",
-                        "van", "von", "of", "d", "l", "ll", "dd", "esq",
+                        "de",
+                        "da",
+                        "del",
+                        "des",
+                        "du",
+                        "la",
+                        "le",
+                        "les",
+                        "van",
+                        "von",
+                        "of",
+                        "d",
+                        "l",
+                        "ll",
+                        "dd",
+                        "esq",
                     }
                     if all(
                         w[0].isupper() or w.rstrip(".").lower() in allowed
@@ -1005,6 +1086,7 @@ def count_words(text):
 # TOC extraction / matching
 # ---------------------------------------------------------------------------
 
+
 def normalize_title(text):
     return "".join(ch.lower() for ch in text if ch.isalnum())
 
@@ -1017,11 +1099,7 @@ def normalize_title_no_parens(text):
 def parse_toc(marker_body, toc_cfg):
     lines = marker_body.splitlines()
     start_re = re.compile(toc_cfg["start"], re.MULTILINE)
-    stop_re = (
-        re.compile(toc_cfg["stop"], re.MULTILINE)
-        if toc_cfg.get("stop")
-        else None
-    )
+    stop_re = re.compile(toc_cfg["stop"], re.MULTILINE) if toc_cfg.get("stop") else None
     start_idx = None
     for i, line in enumerate(lines):
         if start_re.match(line.strip()):
@@ -1034,7 +1112,7 @@ def parse_toc(marker_body, toc_cfg):
     skip = {s.lower() for s in toc_cfg.get("skip", [])}
     entries = []
     if mode == "plain":
-        for line in lines[start_idx + 1:]:
+        for line in lines[start_idx + 1 :]:
             stripped = line.strip()
             if not stripped:
                 continue
@@ -1046,7 +1124,7 @@ def parse_toc(marker_body, toc_cfg):
                 continue
             entries.append(stripped)
     elif mode == "raw_lines":
-        for line in lines[start_idx + 1:]:
+        for line in lines[start_idx + 1 :]:
             stripped = line.strip()
             if stop_re and stop_re.match(stripped):
                 break
@@ -1057,7 +1135,7 @@ def parse_toc(marker_body, toc_cfg):
             entries.append(stripped)
     elif mode == "numbered":
         num_re = re.compile(r"^\s*\d+\.\s+(.+?)\s+\d+\s*$")
-        for line in lines[start_idx + 1:]:
+        for line in lines[start_idx + 1 :]:
             stripped = line.strip()
             if stop_re and stop_re.match(stripped):
                 break
@@ -1069,7 +1147,7 @@ def parse_toc(marker_body, toc_cfg):
                 if title.lower() not in skip:
                     entries.append(title)
     elif mode == "indented":
-        for line in lines[start_idx + 1:]:
+        for line in lines[start_idx + 1 :]:
             stripped = line.strip()
             if stop_re and stop_re.match(stripped):
                 break
@@ -1242,7 +1320,7 @@ def segment_by_toc(content, toc_titles, *, fuzzy=False, min_chars=MIN_SEGMENT_CH
 
     segments = []
     if marks[0][0] > 0:
-        prefix = content[:marks[0][0]]
+        prefix = content[: marks[0][0]]
         if prefix.strip():
             segments.append({"title": "Opening", "start": 0, "end": marks[0][0]})
     for j, (pos, title) in enumerate(marks):
@@ -1254,6 +1332,7 @@ def segment_by_toc(content, toc_titles, *, fuzzy=False, min_chars=MIN_SEGMENT_CH
 # ---------------------------------------------------------------------------
 # Heading segmentation
 # ---------------------------------------------------------------------------
+
 
 def _heading_base_checks(s, *, max_len, exclude_re):
     if not (2 <= len(s) <= max_len):
@@ -1416,7 +1495,9 @@ def segment(content, meta):
     min_chars = meta.get("min_chars", MIN_SEGMENT_CHARS)
     combine = meta.get("combine", False)
     exclude_re = meta.get("exclude_re") or (
-        r"^(?:FIRST|SECOND|THIRD|FOURTH)\s+STORY\b" if mode in ("allcaps", "titlecase") else None
+        r"^(?:FIRST|SECOND|THIRD|FOURTH)\s+STORY\b"
+        if mode in ("allcaps", "titlecase")
+        else None
     )
 
     if mode in ("allcaps", "titlecase"):
@@ -1431,9 +1512,9 @@ def segment(content, meta):
                 s = p.strip()
                 if require_prev_punct and idx > 0:
                     prev = paragraphs[idx - 1][1].strip()
-                    if prev and not prev.rstrip(
-                        " \t\n\"'”’»)]}"
-                    ).endswith((".", "!", "?", ":", ";")):
+                    if prev and not prev.rstrip(" \t\n\"'”’»)]}").endswith(
+                        (".", "!", "?", ":", ";")
+                    ):
                         continue
                 if is_allcaps_heading(
                     s,
@@ -1531,7 +1612,7 @@ def segment(content, meta):
 
     segments = []
     if marks[0][0] > 0:
-        prefix = content[:marks[0][0]]
+        prefix = content[: marks[0][0]]
         if prefix.strip():
             segments.append({"title": "Opening", "start": 0, "end": marks[0][0]})
     for i, (pos, title) in enumerate(marks):
@@ -1573,9 +1654,7 @@ def clean_book(meta):
             content, meta["start"], meta.get("start_occ", "first")
         )
     if meta.get("end"):
-        content = cut_back_matter(
-            content, meta["end"], meta.get("end_occ", "first")
-        )
+        content = cut_back_matter(content, meta["end"], meta.get("end_occ", "first"))
 
     content = reflow(content)
     content = normalize_typography(content)

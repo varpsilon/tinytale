@@ -10,8 +10,6 @@ Usage:
     python3 fetch_gutenberg.py --verify   # only verify/checksum existing files
 """
 
-from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -19,6 +17,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BOOKS_FILE = ROOT / "data/expansion/books.json"

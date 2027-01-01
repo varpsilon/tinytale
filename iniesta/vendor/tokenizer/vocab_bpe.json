@@ -1,0 +1,7 @@
+{
+  "kind": "bpe",
+  "tokenizer_file": "tokenizer.json",
+  "vocab_size": 8192,
+  "eos_token": "<|endoftext|>",
+  "eos_id": 0
+}

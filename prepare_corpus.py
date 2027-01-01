@@ -21,20 +21,20 @@ data/expansion/base/ the first time it runs.
 
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from difflib import SequenceMatcher
-from pathlib import Path
 import gzip
 import hashlib
 import json
 import re
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from difflib import SequenceMatcher
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-import prepare_data as pd  # noqa: E402
+import prepare_data as pd
 
 RAW_DIR = ROOT / "data/raw"
 PROCESSED_DIR = ROOT / "data/processed"
@@ -51,11 +51,26 @@ MIN_BOOK_CHARS = 8_000
 MIN_SEGMENT_CHARS = 300
 
 BASE_NOVEL_FILES = {
-    "alice.txt", "looking_glass.txt", "anne_gables.txt", "black_beauty.txt",
-    "gulliver.txt", "jungle_book.txt", "second_jungle.txt", "lilith.txt",
-    "little_women.txt", "peter_pan.txt", "phantastes.txt", "princess_curdie.txt",
-    "princess_goblin.txt", "robinson.txt", "secret_garden.txt", "treasure_island.txt",
-    "water_babies.txt", "wind_willows.txt", "winnie.txt", "wizard_oz.txt",
+    "alice.txt",
+    "looking_glass.txt",
+    "anne_gables.txt",
+    "black_beauty.txt",
+    "gulliver.txt",
+    "jungle_book.txt",
+    "second_jungle.txt",
+    "lilith.txt",
+    "little_women.txt",
+    "peter_pan.txt",
+    "phantastes.txt",
+    "princess_curdie.txt",
+    "princess_goblin.txt",
+    "robinson.txt",
+    "secret_garden.txt",
+    "treasure_island.txt",
+    "water_babies.txt",
+    "wind_willows.txt",
+    "winnie.txt",
+    "wizard_oz.txt",
 }
 
 # ---------------------------------------------------------------------------
@@ -79,9 +94,7 @@ STORY_RE = re.compile(
 )
 ROMAN_NUM_RE = re.compile(r"^([IVXLCDM]{1,7}|\d{1,3})([\.\)]?)\s+(.+)$")
 NUMERAL_ONLY_RE = re.compile(r"^([IVXLCDM]{1,7}|\d{1,3})\.?$")
-NUMBERED_HEAD_RE = re.compile(
-    r"^(?:[IVXLCDM]{1,6}|\d{1,2})[\.\)]\s+[A-Z][^\n]{1,85}$"
-)
+NUMBERED_HEAD_RE = re.compile(r"^(?:[IVXLCDM]{1,6}|\d{1,2})[\.\)]\s+[A-Z][^\n]{1,85}$")
 TOC_HEAD_RE = re.compile(
     r"^(?:\[?\s*(?:Illustration\s*:\s*)?)?"
     r"(?:TABLE\s+OF\s+CONTENTS|CONTENTS|LIST\s+OF\s+CHAPTERS|LIST\s+OF\s+CONTENTS)"
@@ -209,29 +222,143 @@ TRANS_TITLE_RE = re.compile(
 )
 
 STOPWORDS = {
-    "the", "and", "of", "to", "a", "in", "that", "it", "was", "he", "she",
-    "his", "her", "you", "i", "for", "with", "as", "had", "but", "at", "not",
-    "be", "on", "they", "my", "this", "by", "from", "or", "have", "were",
-    "said", "one", "all", "there", "so", "what", "when", "we", "would",
-    "could", "if", "up", "out", "into", "about", "him", "them", "their",
-    "then", "no", "do", "did", "your", "me", "will", "is", "are", "an",
+    "the",
+    "and",
+    "of",
+    "to",
+    "a",
+    "in",
+    "that",
+    "it",
+    "was",
+    "he",
+    "she",
+    "his",
+    "her",
+    "you",
+    "i",
+    "for",
+    "with",
+    "as",
+    "had",
+    "but",
+    "at",
+    "not",
+    "be",
+    "on",
+    "they",
+    "my",
+    "this",
+    "by",
+    "from",
+    "or",
+    "have",
+    "were",
+    "said",
+    "one",
+    "all",
+    "there",
+    "so",
+    "what",
+    "when",
+    "we",
+    "would",
+    "could",
+    "if",
+    "up",
+    "out",
+    "into",
+    "about",
+    "him",
+    "them",
+    "their",
+    "then",
+    "no",
+    "do",
+    "did",
+    "your",
+    "me",
+    "will",
+    "is",
+    "are",
+    "an",
 }
 
 MINOR_TITLE_WORDS = {
-    "a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet",
-    "of", "in", "on", "at", "to", "from", "by", "with", "without", "within",
-    "into", "onto", "upon", "over", "under", "between", "among", "through",
-    "during", "before", "after", "above", "below", "about", "against", "along",
-    "across", "around", "behind", "beyond", "beside", "besides", "as", "per",
-    "via", "vs", "than", "that", "if", "when", "while", "where", "how", "why",
-    "what", "who", "whom", "whose", "which", "am", "is", "are", "was", "were",
-    "be", "been", "being",
+    "a",
+    "an",
+    "the",
+    "and",
+    "but",
+    "or",
+    "nor",
+    "for",
+    "so",
+    "yet",
+    "of",
+    "in",
+    "on",
+    "at",
+    "to",
+    "from",
+    "by",
+    "with",
+    "without",
+    "within",
+    "into",
+    "onto",
+    "upon",
+    "over",
+    "under",
+    "between",
+    "among",
+    "through",
+    "during",
+    "before",
+    "after",
+    "above",
+    "below",
+    "about",
+    "against",
+    "along",
+    "across",
+    "around",
+    "behind",
+    "beyond",
+    "beside",
+    "besides",
+    "as",
+    "per",
+    "via",
+    "vs",
+    "than",
+    "that",
+    "if",
+    "when",
+    "while",
+    "where",
+    "how",
+    "why",
+    "what",
+    "who",
+    "whom",
+    "whose",
+    "which",
+    "am",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "being",
 }
 
 
 # ---------------------------------------------------------------------------
 # Small text helpers
 # ---------------------------------------------------------------------------
+
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -355,8 +482,26 @@ TOC_STRUCTURAL_ONLY_RE = re.compile(
     re.IGNORECASE,
 )
 TOC_CONT_WORDS = {
-    "and", "or", "the", "of", "in", "on", "with", "to", "a", "an",
-    "from", "by", "for", "at", "as", "his", "her", "their", "its", "but",
+    "and",
+    "or",
+    "the",
+    "of",
+    "in",
+    "on",
+    "with",
+    "to",
+    "a",
+    "an",
+    "from",
+    "by",
+    "for",
+    "at",
+    "as",
+    "his",
+    "her",
+    "their",
+    "its",
+    "but",
 }
 
 
@@ -388,14 +533,17 @@ def _toc_line_looks_prose(s: str) -> bool:
     t = s.strip()
     if not t:
         return False
-    if t.startswith(("\"", "'", "“", "‘")) and len(t) < 125:
+    if t.startswith(('"', "'", "“", "‘")) and len(t) < 125:
         # Quoted story titles are common in TOCs; only decide by lowercase
         # ratio + punctuation below.
         pass
     words = re.findall(r"[A-Za-z]+", t)
     if len(words) < 6:
         return False
-    if t.isupper() or sum(c.isupper() for c in t) / max(1, sum(c.isalpha() for c in t)) > 0.7:
+    if (
+        t.isupper()
+        or sum(c.isupper() for c in t) / max(1, sum(c.isalpha() for c in t)) > 0.7
+    ):
         return False
     # Numbered TOC entries can be sentence-case titles ending in a period
     # (e.g. "XI. The hound in the red jersey."). Only call them prose when
@@ -403,7 +551,7 @@ def _toc_line_looks_prose(s: str) -> bool:
     if len(t) <= 170:
         m = TOC_NUMBERED_LINE_RE.match(t)
         if m:
-            body = t[m.end():]
+            body = t[m.end() :]
             if len(re.findall(r"[.?!](?=\s|$)", body)) <= 1:
                 return False
     lower = sum(1 for w in words if w.islower())
@@ -472,14 +620,15 @@ def _clean_toc_line(s: str):
         r")(?:\s*[\.\)\-:]\s*|\s+)(?=[A-Z0-9\"'\[\(_*]|$)",
         "",
         t,
-        flags=re.I,
+        flags=re.IGNORECASE,
     )
     t = re.sub(
         r"^\s*(?:CHAPTER|CHAP\.?|STORY|TALE)\s+(?:[IVXLCDM]{1,7}|\d{1,3}|"
-        + CHAPTER_WORD + r")\s*[:\-]?\s*$",
+        + CHAPTER_WORD
+        + r")\s*[:\-]?\s*$",
         "",
         t,
-        flags=re.I,
+        flags=re.IGNORECASE,
     )
     t = t.strip(" .-*_")
     if len(t) < 2:
@@ -553,11 +702,8 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                 return True
             if TOC_STRUCTURAL_ONLY_RE.match(st2):
                 return True
-            if (
-                BARE_SECTION_LABEL_RE.match(st2)
-                and re.match(
-                    r"(?i)^(?:CHAPTER|CHAP\.?|PART|BOOK|STORY|TALE)\b", st2
-                )
+            if BARE_SECTION_LABEL_RE.match(st2) and re.match(
+                r"(?i)^(?:CHAPTER|CHAP\.?|PART|BOOK|STORY|TALE)\b", st2
             ):
                 return True
             j += 1
@@ -603,8 +749,7 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
             i += 1
             continue
         inline_head = re.match(
-            r"(?i)^(?:CHAPTER|CHAP\.?|PART|BOOK)\s+\S+"
-            r"(?:[.:)\-]\s*|\s+)(.*)$",
+            r"(?i)^(?:CHAPTER|CHAP\.?|PART|BOOK)\s+\S+" r"(?:[.:)\-]\s*|\s+)(.*)$",
             stripped_for_stop,
         )
         if inline_head:
@@ -616,9 +761,7 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                 lambda m: m.group(0)[:-1],
                 inline_head.group(1),
             )
-            if re.search(
-                r"[.?!]\s+[A-Za-z][a-z]*\s+[a-z]{2,}\s+[a-z]{2,}", tail
-            ):
+            if re.search(r"[.?!]\s+[A-Za-z][a-z]*\s+[a-z]{2,}\s+[a-z]{2,}", tail):
                 # A body chapter heading followed directly by an opening
                 # sentence on the same line (e.g. "CHAPTER I. A SOIRÉE ... On
                 # the evening").
@@ -680,16 +823,13 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                 # Some TOCs print a "PAGE" column header between the chapter
                 # label and its description. Skip it before reading the entry.
                 if TOC_SKIP_LINE_RE.match(st2.rstrip(".:")) and not (
-                    len(st2) <= 80
-                    and TOC_HARD_STOP_RE.match(st2.rstrip(".:"))
+                    len(st2) <= 80 and TOC_HARD_STOP_RE.match(st2.rstrip(".:"))
                 ):
                     jj = j + 1
                     while jj < len(lines):
                         rawj = lines[jj][1].rstrip("\r\n")
                         sj = rawj.strip()
-                        if not sj or TOC_SKIP_LINE_RE.match(
-                            sj.rstrip(".:")
-                        ):
+                        if not sj or TOC_SKIP_LINE_RE.match(sj.rstrip(".:")):
                             jj += 1
                             continue
                         break
@@ -710,11 +850,7 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                     last_k = k
                     found_page = _toc_line_has_page(raw2)
                     italic_desc = s2.startswith(("_", "*"))
-                    while (
-                        not found_page
-                        and k + 1 < len(lines)
-                        and len(acc) < 6
-                    ):
+                    while not found_page and k + 1 < len(lines) and len(acc) < 6:
                         k += 1
                         rawk = lines[k][1].rstrip("\r\n")
                         if not rawk.strip():
@@ -725,12 +861,9 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                         # wrapped description lines.
                         if TOC_NUMBERED_LINE_RE.match(rawk):
                             break
-                        if (
-                            BARE_SECTION_LABEL_RE.match(stk)
-                            and re.match(
-                                r"(?i)^(?:CHAPTER|CHAP\.?|PART|BOOK|STORY|TALE)\b",
-                                stk,
-                            )
+                        if BARE_SECTION_LABEL_RE.match(stk) and re.match(
+                            r"(?i)^(?:CHAPTER|CHAP\.?|PART|BOOK|STORY|TALE)\b",
+                            stk,
                         ):
                             break
                         acc.append(rawk)
@@ -746,14 +879,12 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                             joined = " ".join(x.strip() for x in acc)
                             if len(joined) > 320:
                                 break
-                    combined = stripped_for_stop + " " + " ".join(
-                        x.strip() for x in acc
+                    combined = (
+                        stripped_for_stop + " " + " ".join(x.strip() for x in acc)
                     )
                     title2, page2 = _clean_toc_line(combined)
                     page2 = bool(page2 or found_page)
-                    titleish2 = _toc_line_titleish(s2) or bool(
-                        re.match(r"^[A-Z]", st2)
-                    )
+                    titleish2 = _toc_line_titleish(s2) or bool(re.match(r"^[A-Z]", st2))
                     if title2 and (page2 or titleish2):
                         if pending is not None:
                             flush()
@@ -808,15 +939,11 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
             prev_text = pending["lines"][-1].rstrip()
             prev_words = prev_text.split()
             prev_last = prev_words[-1].lower().strip(".,;:-") if prev_words else ""
-            if has_page and lead_spaces > pending["indent"]:
-                cont = True
-            elif not numbered and not has_page and lead_spaces > pending["indent"] + 1:
-                cont = True
-            elif not numbered and not has_page and s[:1].islower():
-                cont = True
-            elif not numbered and not has_page and prev_text.endswith((",", "-", "--", ":", ";")):
-                cont = True
-            elif (
+            if has_page and lead_spaces > pending["indent"] or not numbered and not has_page and lead_spaces > pending["indent"] + 1 or not numbered and not has_page and s[:1].islower() or (
+                not numbered
+                and not has_page
+                and prev_text.endswith((",", "-", "--", ":", ";"))
+            ) or (
                 not numbered
                 and not has_page
                 and lead_spaces == pending["indent"]
@@ -873,8 +1000,7 @@ def _parse_toc_region(raw_body: str, start_offset: int, start_line_idx: int):
                         else:
                             next_tocish = False
                     elif (
-                        sum(1 for k in range(i + 1, j) if not lines[k][1].strip())
-                        >= 2
+                        sum(1 for k in range(i + 1, j) if not lines[k][1].strip()) >= 2
                     ):
                         # Two or more blank lines before the next heading mark
                         # a new section (body starts here), not a TOC entry.
@@ -1088,9 +1214,7 @@ def extract_toc(raw_body: str):
         if off > limit:
             break
         s = ln.strip()
-        m = re.match(
-            r"^([A-Z][^.!?]{2,95}?)\s{2,}(1[89]\d\d|20\d\d|\d{1,3})\s*$", s
-        )
+        m = re.match(r"^([A-Z][^.!?]{2,95}?)\s{2,}(1[89]\d\d|20\d\d|\d{1,3})\s*$", s)
         if m:
             title = clean_single_line(m.group(1)).strip(" .-*_")
             if len(title) >= 3 and not TOC_SKIP_LINE_RE.match(title):
@@ -1131,6 +1255,7 @@ def extract_toc(raw_body: str):
 # ---------------------------------------------------------------------------
 # Cleaning
 # ---------------------------------------------------------------------------
+
 
 def _remove_pg_noise_paragraphs(text: str) -> str:
     kept = []
@@ -1209,12 +1334,9 @@ def clean_expansion_book(meta: dict):
     # being mistaken for noise lines, so trim_back_matter can cut the section.
     for line in content.splitlines():
         st = line.strip()
-        if (
-            st
-            and (
-                (len(st) <= 90 and STRONG_BACK_HEADING_RE.match(st))
-                or re.match(r"^BY\s+AN\s+UNKNOWN\b", st, re.IGNORECASE)
-            )
+        if st and (
+            (len(st) <= 90 and STRONG_BACK_HEADING_RE.match(st))
+            or re.match(r"^BY\s+AN\s+UNKNOWN\b", st, re.IGNORECASE)
         ):
             protected.add(pd._title_key(st))
     content, n_noise = pd.strip_noise(content, protected_titles=protected)
@@ -1250,6 +1372,7 @@ def clean_expansion_book(meta: dict):
 # Heading detection / body start
 # ---------------------------------------------------------------------------
 
+
 def _strip_heading_num_prefix(s: str) -> str:
     s = clean_single_line(s)
     s = re.sub(
@@ -1257,12 +1380,14 @@ def _strip_heading_num_prefix(s: str) -> str:
         r"\s*(?:[\.\)\-:]\s*|\s+)(?=\S)",
         "",
         s,
-        flags=re.I,
+        flags=re.IGNORECASE,
     )
     return s.strip()
 
 
-def is_strict_titlecase_heading(s: str, *, max_len: int = 100, max_words: int = 12) -> bool:
+def is_strict_titlecase_heading(
+    s: str, *, max_len: int = 100, max_words: int = 12
+) -> bool:
     s = s.strip()
     if not pd.is_titlecase_heading(
         s, min_ratio=0.5, max_words=max_words, max_len=max_len, allow_period=True
@@ -1278,13 +1403,21 @@ def is_strict_titlecase_heading(s: str, *, max_len: int = 100, max_words: int = 
     last = words[-1].strip("\"'").rstrip(".:;").lower()
     if last in MINOR_TITLE_WORDS:
         return False
-    significant = [w for w in words if w.strip("\"'").rstrip(".:;").lower() not in MINOR_TITLE_WORDS]
+    significant = [
+        w
+        for w in words
+        if w.strip("\"'").rstrip(".:;").lower() not in MINOR_TITLE_WORDS
+    ]
     if not significant:
         return False
     cap = sum(1 for w in significant if w[:1].isupper() or w[:1].isdigit())
     if cap / len(significant) < 0.75:
         return False
-    if not (words[-1][:1].isupper() or words[-1][:1].isdigit() or words[-1].startswith(("'", '"'))):
+    if not (
+        words[-1][:1].isupper()
+        or words[-1][:1].isdigit()
+        or words[-1].startswith(("'", '"'))
+    ):
         return False
     if words[-1][:1] == "'" and len(words[-1]) > 1 and not words[-1][1:2].isupper():
         return False
@@ -1317,7 +1450,9 @@ def classify_heading(s: str):
                             pd.is_allcaps_heading(
                                 rest, allow_period=True, max_len=125, max_words=16
                             )
-                            or is_strict_titlecase_heading(rest, max_len=125, max_words=16)
+                            or is_strict_titlecase_heading(
+                                rest, max_len=125, max_words=16
+                            )
                         )
                     ):
                         return ("numbered", s)
@@ -1557,8 +1692,7 @@ def _split_inline_chapter_headings(content: str) -> str:
         if m and len(m.group(4)) >= 70:
             rest = m.group(4)
             has_prose = bool(
-                re.search(r"[.?!]\s+[A-Z]?[a-z]{2,}", rest)
-                and len(s) > 165
+                re.search(r"[.?!]\s+[A-Z]?[a-z]{2,}", rest) and len(s) > 165
             )
             if has_prose:
                 head = f"{m.group(1)} {m.group(2)}{m.group(3)}"
@@ -1585,8 +1719,7 @@ def _split_inline_chapter_headings(content: str) -> str:
                         and len(left.split()) <= 18
                         and not left.endswith((",", ";", ":"))
                         and (
-                            upper_ratio >= 0.65
-                            or left.startswith(("_", "*", "\"", "“"))
+                            upper_ratio >= 0.65 or left.startswith(("_", "*", '"', "“"))
                         )
                     ):
                         out.append(left)
@@ -1620,8 +1753,16 @@ def find_body_start(content: str, meta: dict, toc_titles):
         if PUBLICATION_META_RE.match(s):
             continue
         if s.strip(" .").upper() in (
-            "CHAPTER", "PART", "BOOK", "SECTION", "VOLUME",
-            "CONTENTS", "CHARACTERS", "ILLUSTRATED", "BY", "TO",
+            "CHAPTER",
+            "PART",
+            "BOOK",
+            "SECTION",
+            "VOLUME",
+            "CONTENTS",
+            "CHARACTERS",
+            "ILLUSTRATED",
+            "BY",
+            "TO",
         ):
             continue
         cls = classify_heading(s)
@@ -1682,7 +1823,9 @@ def find_body_start(content: str, meta: dict, toc_titles):
     if candidates:
         toc_cands = [c for c in candidates if c[2] == "toc_match"]
         meta_norm = normalized_title_key(meta["title"])
-        meta_author = normalized_title_key(meta.get("author", "")) if meta.get("author") else ""
+        meta_author = (
+            normalized_title_key(meta.get("author", "")) if meta.get("author") else ""
+        )
         if toc_cands:
             # A title-page heading equal to the book title is not the body
             # start when the TOC also yields later entries.
@@ -1724,17 +1867,10 @@ def find_body_start(content: str, meta: dict, toc_titles):
             # lines separate the two.
             if first[2] == "toc_match":
                 chapter_after = next(
-                    (
-                        c
-                        for c in candidates
-                        if c[2] == "chapter" and c[0] > first[0]
-                    ),
+                    (c for c in candidates if c[2] == "chapter" and c[0] > first[0]),
                     None,
                 )
-                if (
-                    chapter_after is not None
-                    and chapter_after[0] - first[0] <= 12000
-                ):
+                if chapter_after is not None and chapter_after[0] - first[0] <= 12000:
                     has_long_prose = False
                     for pidx in range(first[1] + 1, chapter_after[1]):
                         s_p = clean_single_line(paras[pidx][1])
@@ -1759,7 +1895,10 @@ def find_body_start(content: str, meta: dict, toc_titles):
                         )
                     )
                     if (
-                        (pcls is not None and pcls[0] in ("chapter", "numbered", "numeral", "numeral"))
+                        (
+                            pcls is not None
+                            and pcls[0] in ("chapter", "numbered", "numeral", "numeral")
+                        )
                         or (NUMERAL_ONLY_RE.match(prev_s) and len(prev_s) <= 8)
                         or prev_structural
                     ):
@@ -1786,7 +1925,7 @@ def find_body_start(content: str, meta: dict, toc_titles):
                 ):
                     has_front = False
                     has_meta = False
-                    for pidx in range(0, first_chapter[1]):
+                    for pidx in range(first_chapter[1]):
                         s_p = clean_single_line(paras[pidx][1])
                         c_p = classify_heading(s_p)
                         if c_p is not None and c_p[0] == "front":
@@ -1825,7 +1964,13 @@ def find_body_start(content: str, meta: dict, toc_titles):
                             between_prose = True
                             break
                     close = first_chapter[0] - earlier[0][0] <= 1500
-                    if has_front or has_meta or title_match or close or not between_prose:
+                    if (
+                        has_front
+                        or has_meta
+                        or title_match
+                        or close
+                        or not between_prose
+                    ):
                         first = first_chapter
             first_norm = normalized_title_key(first[3])
             if first[2] in ("allcaps", "titlecase") and first_norm == meta_norm:
@@ -1965,19 +2110,20 @@ def _tail_marker_reason(s: str):
         return "pg_tail"
     if re.search(r"(?i)transcriber'?s?\s+notes?\b", s):
         return "transcriber_tail"
-    if re.match(
-        r"(?i)^(?:note:\s*)?i have (?:also )?made the following changes", s
-    ):
+    if re.match(r"(?i)^(?:note:\s*)?i have (?:also )?made the following changes", s):
         return "correction_tail"
     if re.match(r"(?i)^in addition,\s+i have made the following changes", s):
         return "correction_tail"
     if re.match(r"(?i)^note:\s+i have omitted\b", s):
         return "correction_tail"
-    if re.match(r"(?i)^(?:on\s+)?page\s+\d+\b.*\b(?:omitted|changed|added|removed)\b", s) and len(s) <= 300:
-        return "correction_tail"
-    if re.match(
-        r"(?i)^page\s+(?:line\s+)?(?:original\s+)?changed\s+to\b", s
+    if (
+        re.match(
+            r"(?i)^(?:on\s+)?page\s+\d+\b.*\b(?:omitted|changed|added|removed)\b", s
+        )
+        and len(s) <= 300
     ):
+        return "correction_tail"
+    if re.match(r"(?i)^page\s+(?:line\s+)?(?:original\s+)?changed\s+to\b", s):
         return "correction_tail"
     if re.match(r"(?i)^page\s+original\s+(?:line\s+)?changed\s+to\b", s):
         return "correction_tail"
@@ -2052,9 +2198,8 @@ def trim_back_matter(content: str):
         if pos < total * 0.45:
             continue
         s = clean_single_line(p)
-        heading_match = (
-            (len(s) <= 90 and STRONG_BACK_HEADING_RE.match(s))
-            or (len(s) <= 240 and BACK_MATTER_PREFIX_LONG_RE.match(s))
+        heading_match = (len(s) <= 90 and STRONG_BACK_HEADING_RE.match(s)) or (
+            len(s) <= 240 and BACK_MATTER_PREFIX_LONG_RE.match(s)
         )
         if not heading_match:
             continue
@@ -2095,7 +2240,9 @@ def trim_back_matter(content: str):
             tail_chars = total - tail[0][0]
             if tail_chars <= max(9000, total * 0.06):
                 ad_like = sum(
-                    1 for _, p in tail if len(clean_single_line(p)) <= 700
+                    1
+                    for _, p in tail
+                    if len(clean_single_line(p)) <= 700
                     and PUBLISHER_AD_RE.search(clean_single_line(p))
                 )
                 if ad_like >= 2 or re.search(
@@ -2108,10 +2255,7 @@ def trim_back_matter(content: str):
                     if first_ad > 0:
                         prev_pos, prev_p = paras[first_ad - 1]
                         prev_s = clean_single_line(prev_p)
-                        if (
-                            len(prev_s) <= 200
-                            and PRINTER_COLOPHON_RE.match(prev_s)
-                        ):
+                        if len(prev_s) <= 200 and PRINTER_COLOPHON_RE.match(prev_s):
                             cut_pos = prev_pos
 
     # 3) Trailing PG / transcriber / correction / footnote block. Find the
@@ -2167,6 +2311,7 @@ def trim_back_matter(content: str):
 # ---------------------------------------------------------------------------
 # Segmentation
 # ---------------------------------------------------------------------------
+
 
 def segments_from_marks(content: str, marks, min_chars=MIN_SEGMENT_CHARS):
     deduped = []
@@ -2273,7 +2418,9 @@ def _candidate_score(segs, st, mode, total, kind):
     if kind == "collection":
         score += {"toc": 15, "allcaps": 10, "titlecase": 5, "chapter": -5}.get(mode, 0)
     elif kind == "novel":
-        score += {"chapter": 15, "toc": 10, "titlecase": -15, "allcaps": -5}.get(mode, 0)
+        score += {"chapter": 15, "toc": 10, "titlecase": -15, "allcaps": -5}.get(
+            mode, 0
+        )
     score += min(st["n_body"], 60) * 0.35
     if st["opening"] > max(1200, total * 0.01):
         score -= 15.0 + min(40.0, 100.0 * st["opening_ratio"])
@@ -2291,7 +2438,9 @@ def choose_segments(content: str, meta: dict, toc_titles: list[str]):
     paras = _paragraphs(content)
     kind = meta.get("kind", "auto")
 
-    toc_marks = [(pos, title) for pos, title, _ in match_toc_marks(toc_titles, paras, meta)]
+    toc_marks = [
+        (pos, title) for pos, title, _ in match_toc_marks(toc_titles, paras, meta)
+    ]
     toc_marks = _move_marks_over_numerals(toc_marks, paras)
     chapter_marks = _build_chapter_marks(paras)
     allcaps_marks = _build_class_marks(paras, "allcaps")
@@ -2332,6 +2481,7 @@ def choose_segments(content: str, meta: dict, toc_titles: list[str]):
 # Quality metrics / pipeline for one book
 # ---------------------------------------------------------------------------
 
+
 def quality_metrics(meta, content, segs, seg_mode, clean_info):
     words = count_words(content)
     letters = sum(c.isalpha() for c in content)
@@ -2341,15 +2491,16 @@ def quality_metrics(meta, content, segs, seg_mode, clean_info):
         sum(1 for w in tokens if w in STOPWORDS) / len(tokens) if tokens else 0.0
     )
     residue = {
-        "project_gutenberg": len(re.findall(r"PROJECT\s+GUTENBERG", content, re.I)),
-        "pgdp": len(re.findall(r"pgdp\.net|Distributed\s+Proofreading", content, re.I)),
-        "start_marker": len(re.findall(r"\*\*\*\s*(?:START|END)\b", content, re.I)),
-        "illustration": len(re.findall(r"\[Illustration", content, re.I)),
-        "transcriber": len(re.findall(r"Transcriber'?s?\s+Note", content, re.I)),
+        "project_gutenberg": len(re.findall(r"PROJECT\s+GUTENBERG", content, re.IGNORECASE)),
+        "pgdp": len(re.findall(r"pgdp\.net|Distributed\s+Proofreading", content, re.IGNORECASE)),
+        "start_marker": len(re.findall(r"\*\*\*\s*(?:START|END)\b", content, re.IGNORECASE)),
+        "illustration": len(re.findall(r"\[Illustration", content, re.IGNORECASE)),
+        "transcriber": len(re.findall(r"Transcriber'?s?\s+Note", content, re.IGNORECASE)),
         "contents_heading": len(re.findall(r"(?m)^CONTENTS\s*[.:]?$", content)),
-        "xheader": len(re.findall(r"x-header", content, re.I)),
+        "xheader": len(re.findall(r"x-header", content, re.IGNORECASE)),
         "page_number_para": sum(
-            1 for p in content.split("\n\n")
+            1
+            for p in content.split("\n\n")
             if len(p.strip()) <= 5 and re.fullmatch(r"\d{1,4}", p.strip())
         ),
     }
@@ -2469,6 +2620,7 @@ def process_book(meta):
 # Base snapshot helpers
 # ---------------------------------------------------------------------------
 
+
 def ensure_base_snapshot():
     BASE_DIR.mkdir(parents=True, exist_ok=True)
     base_manifest = BASE_DIR / "manifest.json"
@@ -2492,6 +2644,7 @@ def ensure_base_snapshot():
 # ---------------------------------------------------------------------------
 # Dedup
 # ---------------------------------------------------------------------------
+
 
 def _norm_story_text(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
@@ -2520,7 +2673,7 @@ def story_signature(text: str, k: int = 64):
     n = len(ids) - 4
     h = np.zeros(n, dtype=np.uint64)
     for j in range(5):
-        h = h * P + ids[j:j + n]
+        h = h * P + ids[j : j + n]
     h ^= h >> np.uint64(33)
     h *= np.uint64(0xFF51AFD7ED558CCD)
     h ^= h >> np.uint64(33)
@@ -2574,17 +2727,22 @@ class DuplicateIndex:
             self.buckets.setdefault(int(v), []).append(idx)
 
 
-def _add_story_segments_to_dup_index(index, book_meta, content, segments, source_label=None):
+def _add_story_segments_to_dup_index(
+    index, book_meta, content, segments, source_label=None
+):
     """Helper used when seeding the dedup index with base stories."""
     for seg in segments:
-        text = content[seg["start"]:seg["end"]]
+        text = content[seg["start"] : seg["end"]]
         exact, vals = story_signature(text)
-        index.add(exact, vals, book_meta.get("file", ""), seg["title"], len(text.split()))
+        index.add(
+            exact, vals, book_meta.get("file", ""), seg["title"], len(text.split())
+        )
 
 
 # ---------------------------------------------------------------------------
 # Selection / assembly
 # ---------------------------------------------------------------------------
+
 
 def _author_key(book):
     author = book.get("author", "") or ""
@@ -2710,7 +2868,7 @@ def main():
     for b in base_manifest["books"]:
         base_map[b["file"]] = b
         for story in b["stories"]:
-            text = base_combined[story["start"]:story["end"]]
+            text = base_combined[story["start"] : story["end"]]
             exact, vals = story_signature(text)
             dup_index.add(exact, vals, b["file"], story["title"], len(text.split()))
     print(f"Dedup index seeded with {len(dup_index.kept)} base stories")
@@ -2754,7 +2912,7 @@ def main():
         dropped_stories = 0
         dropped_chars = 0
         for seg in r["segments"]:
-            text = content[seg["start"]:seg["end"]]
+            text = content[seg["start"] : seg["end"]]
             exact, vals = story_signature(text)
             dup = dup_index.is_dup(exact, vals, seg["title"])
             if dup is not None:
@@ -2775,8 +2933,11 @@ def main():
             if not part:
                 continue
             final_segments.append(
-                {"title": kept_segments[len(final_segments)]["title"],
-                 "start": offset, "end": offset + len(part)}
+                {
+                    "title": kept_segments[len(final_segments)]["title"],
+                    "start": offset,
+                    "end": offset + len(part),
+                }
             )
             offset += len(part) + 2
         return {
@@ -2811,7 +2972,7 @@ def main():
         dropped_chars = 0
         new_sigs = []
         for seg in r["segments"]:
-            text = content[seg["start"]:seg["end"]]
+            text = content[seg["start"] : seg["end"]]
             exact, vals = story_signature(text)
             dup = dup_index.is_dup(exact, vals, seg["title"])
             if dup is not None:
@@ -2832,10 +2993,16 @@ def main():
             skipped.append((r["id"], f"mostly_duplicate:{dropped_stories}"))
             continue
         # diversity caps
-        if author_chars.get(akey, 0) + len(body_text) > target_chars * max_author_fraction:
+        if (
+            author_chars.get(akey, 0) + len(body_text)
+            > target_chars * max_author_fraction
+        ):
             skipped.append((r["id"], f"author_cap:{akey}"))
             continue
-        if group_chars.get(gkey, 0) + len(body_text) > target_chars * max_group_fraction:
+        if (
+            group_chars.get(gkey, 0) + len(body_text)
+            > target_chars * max_group_fraction
+        ):
             skipped.append((r["id"], f"group_cap:{gkey}"))
             continue
         # Avoid large overshoot on the final book; allow it if it's small
@@ -2887,6 +3054,7 @@ def main():
     )
     if skipped:
         from collections import Counter
+
         reasons = Counter(s[1].split(":")[0] for s in skipped)
         print(f"Skipped {len(skipped)} ranked books: {dict(reasons)}")
 
@@ -2918,7 +3086,9 @@ def main():
         title = r["title"]
         chunk = "\n\n" + title + "\n\n"
         parts.append(chunk)
-        content_base = len(combined_prefix) + sum(len(p) for p in parts[1:-1]) + len(chunk)
+        content_base = (
+            len(combined_prefix) + sum(len(p) for p in parts[1:-1]) + len(chunk)
+        )
         parts.append(body)
         stories = []
         for seg in payload["segments"]:
@@ -2983,7 +3153,9 @@ def main():
     for book in manifest_books:
         for story in book["stories"]:
             if not (0 <= story["start"] < story["end"] <= len(combined)):
-                raise AssertionError(f"Bad offsets for {book['title']} / {story['title']}")
+                raise AssertionError(
+                    f"Bad offsets for {book['title']} / {story['title']}"
+                )
             if story["end"] - story["start"] < 1:
                 raise AssertionError(f"Empty story in {book['title']}")
 

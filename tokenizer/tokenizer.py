@@ -58,9 +58,7 @@ class Tokenizer:
                 ids = []
                 for i, part in enumerate(parts):
                     if part:
-                        ids.extend(
-                            self._bpe.encode(part, add_special_tokens=False).ids
-                        )
+                        ids.extend(self._bpe.encode(part, add_special_tokens=False).ids)
                     if i < len(parts) - 1:
                         ids.append(self.eos_id)
                 return ids
@@ -90,9 +88,7 @@ class Tokenizer:
             if run:
                 parts.append(self._bpe.decode(run, skip_special_tokens=False))
             return "".join(parts)
-        return "".join(
-            self.chars[i] if 0 <= i < len(self.chars) else UNK for i in ids
-        )
+        return "".join(self.chars[i] if 0 <= i < len(self.chars) else UNK for i in ids)
 
     def save(self, path):
         path = Path(path)

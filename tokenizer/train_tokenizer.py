@@ -1,7 +1,7 @@
 """Train the byte-level BPE tokenizer on the training split only."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 # Allow `python3 tokenizer/train_tokenizer.py` from the repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -84,9 +84,7 @@ def main():
             f"EOS count mismatch in train: {train_eos} != {expected_train_eos}"
         )
     if val_text and val_eos != expected_val_eos:
-        raise ValueError(
-            f"EOS count mismatch in val: {val_eos} != {expected_val_eos}"
-        )
+        raise ValueError(f"EOS count mismatch in val: {val_eos} != {expected_val_eos}")
 
     print("BPE tokenizer trained!")
     print("-" * 35)

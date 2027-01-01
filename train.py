@@ -15,7 +15,6 @@ TinyTale training script.
   fail-loud checkpoint/tokenizer compatibility checks, and early stopping.
 """
 
-from pathlib import Path
 import contextlib
 import gzip
 import hashlib
@@ -24,6 +23,7 @@ import math
 import os
 import random
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -52,7 +52,7 @@ MAX_STEPS = max(0, int(os.environ.get("MAX_STEPS", config.MAX_STEPS)))
 EVAL_INTERVAL = max(1, int(os.environ.get("EVAL_INTERVAL", config.EVAL_INTERVAL)))
 EVAL_ITERS = max(1, int(os.environ.get("EVAL_ITERS", config.EVAL_ITERS)))
 SAVE_INTERVAL = max(1, int(os.environ.get("SAVE_INTERVAL", config.SAVE_INTERVAL)))
-LOG_INTERVAL = max(1, int(os.environ.get("LOG_INTERVAL", 50)))
+LOG_INTERVAL = max(1, int(os.environ.get("LOG_INTERVAL", "50")))
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", config.BATCH_SIZE))
 BLOCK_SIZE = int(os.environ.get("BLOCK_SIZE", config.BLOCK_SIZE))
 if BATCH_SIZE <= 0 or BLOCK_SIZE <= 0:
@@ -118,9 +118,7 @@ def env_flag(name, default):
 
 COMPILE_REQUESTED = env_flag("TORCH_COMPILE", USE_CUDA)
 COMPILE_MODE = os.environ.get("TORCH_COMPILE_MODE", "default")
-COMPRESS_GRADIENTS = env_flag(
-    "DDP_COMPRESS", WORLD_SIZE > 1 and USE_CUDA
-)
+COMPRESS_GRADIENTS = env_flag("DDP_COMPRESS", WORLD_SIZE > 1 and USE_CUDA)
 
 set_seed(config.SEED)
 
@@ -250,9 +248,7 @@ def tokenizer_signature(vocab_file):
         if not tok_path.is_absolute():
             tok_path = vocab_file.parent / tok_path
         if not tok_path.exists():
-            raise FileNotFoundError(
-                f"Tokenizer backend file missing: {tok_path}"
-            )
+            raise FileNotFoundError(f"Tokenizer backend file missing: {tok_path}")
         h.update(tok_path.read_bytes())
     return h.hexdigest()
 
@@ -350,7 +346,7 @@ def _encode_split_to_uint16(path, label, text):
     tmp = path.with_name(path.name + ".tmp")
     arr.tofile(str(tmp))
     if tmp.stat().st_size != len(ids) * 2:
-        raise IOError(f"Short token cache write for {label}: {tmp}")
+        raise OSError(f"Short token cache write for {label}: {tmp}")
     os.replace(tmp, path)
     return int(arr.shape[0])
 
@@ -405,9 +401,7 @@ class TokenStore:
         self.tensor = None
         self.cpu_tensor = None
         if device.startswith("cuda") and self.length <= GPU_DATA_TOKEN_LIMIT:
-            pinned = torch.empty(
-                host.shape, dtype=torch.long, pin_memory=True
-            )
+            pinned = torch.empty(host.shape, dtype=torch.long, pin_memory=True)
             pinned.copy_(host)
             self.tensor = torch.empty_like(host, device=device)
             self.tensor.copy_(pinned, non_blocking=True)
@@ -415,9 +409,7 @@ class TokenStore:
             del pinned
             self.on_device = True
         elif device.startswith("cuda"):
-            self.cpu_tensor = torch.empty(
-                host.shape, dtype=torch.long, pin_memory=True
-            )
+            self.cpu_tensor = torch.empty(host.shape, dtype=torch.long, pin_memory=True)
             self.cpu_tensor.copy_(host)
         else:
             self.cpu_tensor = host
@@ -553,8 +545,8 @@ def build_eval_chunks(data_store):
         valid = max(0, min(LOCAL_BATCH_SIZE, my_count - lo))
         if valid > 0:
             base = my_start + lo
-            xc = x_all[base:base + valid]
-            yc = y_all[base:base + valid]
+            xc = x_all[base : base + valid]
+            yc = y_all[base : base + valid]
         else:
             xc = x_all[:0]
             yc = y_all[:0]
@@ -592,11 +584,15 @@ def estimate_loss():
         for xc, yc, valid in chunks:
             with autocast_context():
                 logits = model(xc)
-                row_losses = F.cross_entropy(
-                    logits.reshape(-1, logits.size(-1)),
-                    yc.reshape(-1),
-                    reduction="none",
-                ).view(xc.size(0), BLOCK_SIZE).mean(dim=1)
+                row_losses = (
+                    F.cross_entropy(
+                        logits.reshape(-1, logits.size(-1)),
+                        yc.reshape(-1),
+                        reduction="none",
+                    )
+                    .view(xc.size(0), BLOCK_SIZE)
+                    .mean(dim=1)
+                )
             if valid > 0:
                 loss_sum = loss_sum + row_losses[:valid].sum()
                 loss_count = loss_count + valid
@@ -691,14 +687,10 @@ if CHECKPOINT.exists():
     try:
         optimizer.load_state_dict(saved["optimizer"])
     except (KeyError, ValueError) as e:
-        raise ValueError(
-            f"Could not restore optimizer from {CHECKPOINT}: {e}"
-        ) from e
+        raise ValueError(f"Could not restore optimizer from {CHECKPOINT}: {e}") from e
     # Keep optimizer state but apply the current run's weight decay/betas
     # (param group order matches the decay / no-decay groups above).
-    for group, weight_decay in zip(
-        optimizer.param_groups, (config.WEIGHT_DECAY, 0.0)
-    ):
+    for group, weight_decay in zip(optimizer.param_groups, (config.WEIGHT_DECAY, 0.0)):
         group["weight_decay"] = weight_decay
         group["betas"] = config.BETAS
     if needs_scaler:

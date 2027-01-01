@@ -18,10 +18,10 @@ marker so the byte-level BPE tokenizer can reserve an explicit EOS token and
 the language model learns where stories end.
 """
 
-from pathlib import Path
 import gzip
 import json
 import random
+from pathlib import Path
 
 SOURCE_FILE = Path("data/processed/combined.txt")
 SOURCE_GZ = Path("data/processed/combined.txt.gz")
@@ -182,20 +182,20 @@ def main():
                 book_chars,
                 val_chars,
                 method,
-                kind if kind in ("novel", "collection") else (
-                    "novel" if is_novel else "collection"
+                (
+                    kind
+                    if kind in ("novel", "collection")
+                    else ("novel" if is_novel else "collection")
                 ),
             )
         )
 
         for selected, docs in ((False, train_docs), (True, val_docs)):
             chosen = [
-                stories[i]
-                for i in range(len(stories))
-                if (i in val_idx) == selected
+                stories[i] for i in range(len(stories)) if (i in val_idx) == selected
             ]
             for story in chosen:
-                chunk = text[story["start"]:story["end"]].strip()
+                chunk = text[story["start"] : story["end"]].strip()
                 if chunk:
                     docs.append(chunk)
 
@@ -236,8 +236,7 @@ def main():
                 "val_chars": book_val_chars,
                 "val_method": method,
             }
-            for title, n_stories, n_val, book_chars, book_val_chars, method, kind
-            in per_book
+            for title, n_stories, n_val, book_chars, book_val_chars, method, kind in per_book
         ],
     }
     (OUTPUT_DIR / "split_manifest.json").write_text(
