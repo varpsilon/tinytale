@@ -61,6 +61,34 @@ class MagicBlock(nn.Module):
         return x
 
 
+class _NoRepeatNGram:
+    """Track emitted n-grams so the sampler can ban repeated continuations.
+
+    Amortized O(1) per generated token: one table insert and one lookup.
+    """
+
+    def __init__(self, n):
+        self.n = max(1, int(n))
+        self._table = {}
+        self._added = 0
+
+    def add(self, ids):
+        n = self.n
+        while self._added + n <= len(ids):
+            start = self._added
+            prefix = tuple(ids[start : start + n - 1])
+            self._table.setdefault(prefix, set()).add(ids[start + n - 1])
+            self._added += 1
+
+    def banned(self, suffix_ids):
+        n = self.n
+        if n == 1:
+            return tuple(self._table.get((), ()))
+        if len(suffix_ids) < n - 1:
+            return ()
+        return tuple(self._table.get(tuple(suffix_ids[-(n - 1) :]), ()))
+
+
 class TaleWizard(nn.Module):
     def __init__(self, vocab_size, block_size, n_embd, n_head, n_layer, dropout):
         super().__init__()
@@ -128,11 +156,22 @@ class TaleWizard(nn.Module):
         top_p,
         repetition_penalty,
         blocked_ids=None,
+        frequency_penalty=0.0,
+        presence_penalty=0.0,
+        banned_ids=None,
     ):
         logits = logits.float()
         if blocked_ids is not None and blocked_ids.numel() > 0:
             logits.index_fill_(-1, blocked_ids, -float("inf"))
         if temperature <= 0:
+            if banned_ids:
+                logits = logits.clone()
+                for b, ids in enumerate(banned_ids):
+                    if ids:
+                        idx = torch.as_tensor(
+                            list(ids), dtype=torch.long, device=logits.device
+                        )
+                        logits[b].index_fill_(0, idx, -float("inf"))
             return torch.argmax(logits, dim=-1, keepdim=True)
         if repetition_penalty and repetition_penalty > 1.0:
             logits = logits.clone()
@@ -142,6 +181,22 @@ class TaleWizard(nn.Module):
                 logits[b, ids] = torch.where(
                     vals > 0, vals / repetition_penalty, vals * repetition_penalty
                 )
+        if frequency_penalty or presence_penalty:
+            penalized = logits.clone()
+            for b in range(generated.size(0)):
+                ids, counts = torch.unique(generated[b], return_counts=True)
+                penalty = frequency_penalty * counts.to(penalized.dtype)
+                if presence_penalty:
+                    penalty = penalty + presence_penalty
+                penalized[b, ids] -= penalty
+            logits = penalized
+        if banned_ids:
+            for b, ids in enumerate(banned_ids):
+                if ids:
+                    idx = torch.as_tensor(
+                        list(ids), dtype=torch.long, device=logits.device
+                    )
+                    logits[b].index_fill_(0, idx, -float("inf"))
         logits = logits / temperature
         if top_k is not None and top_k > 0:
             k = min(top_k, logits.size(-1))
@@ -171,6 +226,9 @@ class TaleWizard(nn.Module):
         eos_id=None,
         blocked_ids=None,
         stream=None,
+        frequency_penalty=0.0,
+        presence_penalty=0.0,
+        no_repeat_ngram_size=0,
     ):
         if max_new_tokens <= 0:
             return idx
@@ -209,13 +267,27 @@ class TaleWizard(nn.Module):
             logits_out, cache_out = out
             return logits_out.float(), cache_out
 
+        trackers = None
+        if no_repeat_ngram_size and no_repeat_ngram_size >= 1:
+            trackers = [
+                _NoRepeatNGram(no_repeat_ngram_size) for _ in range(idx.size(0))
+            ]
+            for b in range(idx.size(0)):
+                trackers[b].add(idx[b].tolist())
+
         generated = idx
-        prompt_len = idx.shape[1]
         new_tokens = 0
         context = idx[:, -self.block_size :]
         logits, cache = run_forward(context)
         half = max(1, self.block_size // 2)
         for _ in range(max_new_tokens):
+            if trackers is not None:
+                banned_rows = [
+                    tracker.banned(generated[b].tolist())
+                    for b, tracker in enumerate(trackers)
+                ]
+            else:
+                banned_rows = None
             next_id = self._sample_next(
                 logits[:, -1, :],
                 generated,
@@ -224,11 +296,18 @@ class TaleWizard(nn.Module):
                 top_p,
                 repetition_penalty,
                 blocked_index,
+                frequency_penalty=frequency_penalty,
+                presence_penalty=presence_penalty,
+                banned_ids=banned_rows,
             )
-            if eos_id is not None and bool((next_id == eos_id).all()):
-                break
+            is_eos = eos_id is not None and bool((next_id == eos_id).all())
             generated = torch.cat([generated, next_id], dim=1)
+            if is_eos:
+                break
             new_tokens += 1
+            if trackers is not None:
+                for b, tracker in enumerate(trackers):
+                    tracker.add(generated[b].tolist())
             if stream is not None:
                 stream(next_id, generated, new_tokens)
             cache_len = cache[0][0].shape[2]

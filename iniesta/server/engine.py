@@ -332,12 +332,8 @@ class StoryEngine:
                 full_txt = tok.decode(generated[0].tolist())
                 cut = full_txt.rfind("\ufffd")
                 clean = full_txt if cut == -1 else full_txt[:cut]
-                body = (
-                    clean.removeprefix(prompt_dec)
-                )
-                delta = (
-                    body.removeprefix(emitted_text)
-                )
+                body = clean.removeprefix(prompt_dec)
+                delta = body.removeprefix(emitted_text)
                 if delta:
                     emitted_text += delta
                     yield {"type": "token", "delta": delta, "tokens": new_tokens}

@@ -42,6 +42,15 @@ One-shot example (root checkpoint):
 python3 generate.py "Once upon a time" 400 0.8 40 0.95 1.1 42
 ```
 
+Livelier sampling, or several takes at once:
+
+```bash
+python3 generate.py "Once upon a time" --frequency-penalty 0.4 --no-repeat-ngram 8 --variations 3 --save tale.txt
+```
+
+Final story is always tidy: trimmed to the last full sentence, never mid-word.
+`--save` with `--variations N` writes `NAME-1.txt ... NAME-N.txt`.
+
 ## train it
 
 On Kaggle 2×T4:

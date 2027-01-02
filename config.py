@@ -27,6 +27,10 @@ TEMPERATURE = 0.8
 TOP_K = 40
 TOP_P = 0.95
 REPETITION_PENALTY = 1.1
+FREQUENCY_PENALTY = 0.0  # logit -= this per prior occurrence (0 = off)
+PRESENCE_PENALTY = 0.0  # logit -= this once per seen token (0 = off)
+NO_REPEAT_NGRAM = 0  # ban tokens that would re-emit a seen N-gram (0 = off)
+VARIATIONS = 1  # takes per spark; seeds run seed, seed+1, ...
 
 SEED = 42
 CHECKPOINT_DIR = "checkpoints_bpe"

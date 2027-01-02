@@ -8,6 +8,16 @@ Positional CLI compatibility is preserved:
 Defaults come from config.py. Works with new BPE checkpoints (default
 checkpoints_bpe/) and legacy character-level checkpoints (checkpoints/ + the
 79-token char tokenizer).
+
+Sampling extras beyond the positional form:
+    --frequency-penalty P   subtract P per prior occurrence of a token
+    --presence-penalty P    subtract P once for any token already seen
+    --no-repeat-ngram N     ban any token that would re-emit a seen N-gram
+    --variations N          write N different tales (seeds seed..seed+N-1)
+
+The final story is always tidy: it is trimmed to the last complete sentence,
+never mid-word. The live stream is raw; the summary line reports the trimmed
+counts.
 """
 
 import hashlib
@@ -322,6 +332,9 @@ def main():
         epilog=(
             "Compatible with the old positional form:\n"
             '  python3 generate.py "Once upon a time" 400 0.8 40 0.95 1.1 42\n\n'
+            "Livelier sampling in one go:\n"
+            '  python3 generate.py "Once upon a time" --frequency-penalty 0.4 \\\n'
+            "      --no-repeat-ngram 8 --variations 3 --save tale.txt\n\n"
             "Checkpoint discovery checks, in order: repo root, checkpoints_bpe/, checkpoints/.\n"
             "Override with CHECKPOINT_DIR or --checkpoint /path/to/file.pt."
         ),
@@ -355,12 +368,44 @@ def main():
         "seed", nargs="?", type=int, default=int(getattr(config, "SEED", 42))
     )
     parser.add_argument(
+        "--frequency-penalty",
+        type=float,
+        default=float(getattr(config, "FREQUENCY_PENALTY", 0.0)),
+        help="subtract this from a token's logit for each prior occurrence "
+        "(0 = off). ~0.3–0.6 makes long tales less loopy.",
+    )
+    parser.add_argument(
+        "--presence-penalty",
+        type=float,
+        default=float(getattr(config, "PRESENCE_PENALTY", 0.0)),
+        help="subtract this once for any token that already appeared "
+        "(0 = off). nudges the tale toward new subjects.",
+    )
+    parser.add_argument(
+        "--no-repeat-ngram",
+        type=int,
+        metavar="N",
+        default=int(getattr(config, "NO_REPEAT_NGRAM", 0)),
+        help="ban any token that would re-emit a seen N-gram (0 = off). "
+        "8 is a sane floor for loop-prone small models.",
+    )
+    parser.add_argument(
+        "--variations",
+        type=int,
+        metavar="N",
+        default=int(getattr(config, "VARIATIONS", 1)),
+        help="write N takes of the same spark in one run (seeds seed, seed+1, ...).",
+    )
+    parser.add_argument(
         "--checkpoint",
         metavar="PATH",
         help="load a specific checkpoint instead of auto-discovery",
     )
     parser.add_argument(
-        "--save", metavar="PATH", help="write the trimmed story to PATH"
+        "--save",
+        metavar="PATH",
+        help="write the trimmed story to PATH (with --variations N, files "
+        "are named NAME-1.EXT ... NAME-N.EXT)",
     )
     args = parser.parse_args()
 
@@ -374,6 +419,14 @@ def main():
         parser.error("top_p must be in (0, 1]")
     if args.repetition_penalty < 1.0:
         parser.error("repetition_penalty must be >= 1.0")
+    if args.frequency_penalty < 0.0:
+        parser.error("frequency_penalty must be >= 0.0 (0 disables)")
+    if args.presence_penalty < 0.0:
+        parser.error("presence_penalty must be >= 0.0 (0 disables)")
+    if args.no_repeat_ngram < 0:
+        parser.error("no_repeat_ngram must be >= 0 (0 disables)")
+    if args.variations < 1:
+        parser.error("variations must be at least 1")
 
     if args.checkpoint:
         checkpoint = Path(args.checkpoint)
@@ -392,11 +445,7 @@ def main():
     if device == "cuda":
         torch.set_float32_matmul_precision("high")
         torch.backends.cuda.matmul.allow_tf32 = True
-    torch.manual_seed(args.seed)
-    if device == "cuda":
-        torch.cuda.manual_seed_all(args.seed)
 
-    t0 = time.perf_counter()
     state = torch_load(checkpoint, device)
     if isinstance(state, dict) and "model" in state:
         cfg = state.get("config") or {}
@@ -479,66 +528,96 @@ def main():
     dim(header)
     dim("  " + line("─", 58))
 
-    x = torch.tensor(ids, dtype=torch.long, device=device).unsqueeze(0)
     blocked_ids = blocked_generation_ids(tok)
     prompt_text = tok.decode(ids)
-    emitted_text = ""
 
-    def on_token(_next_id, generated, _new_tokens):
-        nonlocal emitted_text
-        full_text = tok.decode(generated[0].tolist())
-        cut = full_text.rfind("\ufffd")
-        clean = full_text if cut == -1 else full_text[:cut]
-        body = clean[len(prompt_text) :] if clean.startswith(prompt_text) else clean
-        delta = body[len(emitted_text) :] if body.startswith(emitted_text) else body
-        if delta:
-            emitted_text += delta
-            print(delta, end="", flush=True)
+    def save_path_for(base, take):
+        if args.variations == 1:
+            return base
+        suffix = base.suffix
+        stem = base.name[: -len(suffix)] if suffix else base.name
+        return base.with_name(f"{stem}-{take}{suffix}")
 
-    print()
-    accent(prompt)
-    t_generate = time.perf_counter()
-    try:
-        out = model.generate(
-            x,
-            args.max_new_tokens,
-            temperature=args.temperature,
-            top_k=args.top_k,
-            top_p=args.top_p,
-            repetition_penalty=args.repetition_penalty,
-            eos_id=tok.eos_id,
-            blocked_ids=blocked_ids,
-            stream=on_token,
-        )
-    except KeyboardInterrupt:
+    for take in range(1, args.variations + 1):
+        take_seed = args.seed + take - 1
+        torch.manual_seed(take_seed)
+        if device == "cuda":
+            torch.cuda.manual_seed_all(take_seed)
+
+        if args.variations > 1:
+            print()
+            accent(f"· take {take}/{args.variations} · seed {take_seed}")
+
+        x = torch.tensor(ids, dtype=torch.long, device=device).unsqueeze(0)
+        emitted_text = ""
+
+        def on_token(_next_id, generated, _new_tokens):
+            nonlocal emitted_text
+            full_text = tok.decode(generated[0].tolist())
+            cut = full_text.rfind("\ufffd")
+            clean = full_text if cut == -1 else full_text[:cut]
+            body = clean[len(prompt_text) :] if clean.startswith(prompt_text) else clean
+            delta = body[len(emitted_text) :] if body.startswith(emitted_text) else body
+            if delta:
+                emitted_text += delta
+                print(delta, end="", flush=True)
+
         print()
-        fail("interrupted — the engine is winding down…")
-        return 130
-
-    elapsed = time.perf_counter() - t_generate
-    new_tokens = out.shape[1] - len(ids)
-    full_text = tok.decode(out[0].tolist())
-    result = trim_clean_end(prompt_text, full_text, eos_token=tok.eos_token)
-    finish = "eos" if out[0][-1].item() == tok.eos_id else "length"
-
-    print()
-    dim("  " + line("─", 58))
-    word_count = len(result.split())
-    tps = new_tokens / elapsed if elapsed > 0 else 0.0
-    speed = format_seconds(elapsed)
-    ok(
-        f"  ✓ {word_count:,} words · {speed} · {tps:.1f} tok/s · finish={finish} · seed={args.seed}"
-    )
-
-    if args.save:
-        path = Path(args.save)
+        accent(prompt)
+        t_generate = time.perf_counter()
         try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(result.rstrip() + "\n", encoding="utf-8")
-            ok(f"  saved → {path}")
-        except OSError as exc:
-            fail(f"could not save story: {exc}")
-            return 1
+            out = model.generate(
+                x,
+                args.max_new_tokens,
+                temperature=args.temperature,
+                top_k=args.top_k,
+                top_p=args.top_p,
+                repetition_penalty=args.repetition_penalty,
+                eos_id=tok.eos_id,
+                blocked_ids=blocked_ids,
+                stream=on_token,
+                frequency_penalty=args.frequency_penalty,
+                presence_penalty=args.presence_penalty,
+                no_repeat_ngram_size=args.no_repeat_ngram,
+            )
+        except KeyboardInterrupt:
+            print()
+            fail("interrupted — the engine is winding down…")
+            return 130
+
+        elapsed = time.perf_counter() - t_generate
+        all_ids = out[0].tolist()
+        finish = "eos" if all_ids and all_ids[-1] == tok.eos_id else "length"
+        # EOS is part of the sequence now; decode without it so the saved
+        # story is clean text.
+        body_ids = [i for i in all_ids if i != tok.eos_id]
+        new_tokens = len(body_ids) - len(ids)
+        full_text = tok.decode(body_ids)
+        result = trim_clean_end(prompt_text, full_text, eos_token=tok.eos_token)
+        tidy_trimmed = result != full_text.rstrip()
+
+        print()
+        dim("  " + line("─", 58))
+        word_count = len(result.split())
+        tps = new_tokens / elapsed if elapsed > 0 else 0.0
+        speed = format_seconds(elapsed)
+        take_note = f" · take {take}/{args.variations}" if args.variations > 1 else ""
+        ok(
+            f"  ✓ {word_count:,} words · {speed} · {tps:.1f} tok/s · "
+            f"finish={finish} · seed={take_seed}{take_note}"
+        )
+        if tidy_trimmed:
+            dim("  ending tidy-trimmed to the last full sentence")
+
+        if args.save:
+            path = save_path_for(Path(args.save), take)
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(result.rstrip() + "\n", encoding="utf-8")
+                ok(f"  saved → {path}")
+            except OSError as exc:
+                fail(f"could not save story: {exc}")
+                return 1
     return 0
 
 
