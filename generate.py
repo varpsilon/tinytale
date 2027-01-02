@@ -642,6 +642,7 @@ def main():
         formatter.flush()
         print()
         print(line("─", 58))
+        print()
         word_count = len(result.split())
         tps = new_tokens / elapsed if elapsed > 0 else 0.0
         speed = format_seconds(elapsed)
