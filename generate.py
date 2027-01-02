@@ -299,16 +299,10 @@ def say(msg, code, file=sys.stdout):
         print(msg, file=file)
 
 
-def dim(msg):
-    say(msg, "90")
 
 
-def accent(msg):
-    say(msg, "36")
 
 
-def ok(msg):
-    say(msg, "32")
 
 
 def fail(msg):
@@ -463,12 +457,6 @@ def main():
     if not isinstance(weights, dict):
         fail(f"Unrecognized checkpoint weights in {checkpoint}")
         return 1
-    resume_step = state.get("step") if isinstance(state, dict) else None
-    ckpt_val = (
-        state.get("val_loss") or state.get("best_val")
-        if isinstance(state, dict)
-        else None
-    )
     for prefix in ("module.", "_orig_mod."):
         if weights and all(k.startswith(prefix) for k in weights):
             weights = {k[len(prefix) :]: v for k, v in weights.items()}
@@ -514,20 +502,6 @@ def main():
         fail("Prompt encoded to zero tokens.")
         return 1
 
-    params = sum(p.numel() for p in model.parameters())
-    step = resume_step if resume_step is not None else cfg.get("step")
-    val_loss = (
-        ckpt_val if ckpt_val is not None else cfg.get("val_loss") or cfg.get("best_val")
-    )
-    header = f"◆ tinytale · {checkpoint.name}"
-    if step is not None:
-        header += f" · step {step}"
-    if val_loss is not None:
-        header += f" · val {val_loss:.4f}"
-    header += f" · {params / 1e6:.1f}M params"
-    dim(header)
-    dim("  " + line("─", 58))
-
     blocked_ids = blocked_generation_ids(tok)
     prompt_text = tok.decode(ids)
 
@@ -546,7 +520,7 @@ def main():
 
         if args.variations > 1:
             print()
-            accent(f"· take {take}/{args.variations} · seed {take_seed}")
+            print(f"take {take}/{args.variations} · seed {take_seed}")
 
         x = torch.tensor(ids, dtype=torch.long, device=device).unsqueeze(0)
         emitted_text = ""
@@ -563,7 +537,7 @@ def main():
                 print(delta, end="", flush=True)
 
         print()
-        accent(prompt)
+        print(prompt)
         t_generate = time.perf_counter()
         try:
             out = model.generate(
@@ -594,27 +568,24 @@ def main():
         new_tokens = len(body_ids) - len(ids)
         full_text = tok.decode(body_ids)
         result = trim_clean_end(prompt_text, full_text, eos_token=tok.eos_token)
-        tidy_trimmed = result != full_text.rstrip()
 
         print()
-        dim("  " + line("─", 58))
+        print(line("─", 58))
         word_count = len(result.split())
         tps = new_tokens / elapsed if elapsed > 0 else 0.0
         speed = format_seconds(elapsed)
         take_note = f" · take {take}/{args.variations}" if args.variations > 1 else ""
-        ok(
-            f"  ✓ {word_count:,} words · {speed} · {tps:.1f} tok/s · "
+        print(
+            f"{word_count:,} words · {speed} · {tps:.1f} tok/s · "
             f"finish={finish} · seed={take_seed}{take_note}"
         )
-        if tidy_trimmed:
-            dim("  ending tidy-trimmed to the last full sentence")
 
         if args.save:
             path = save_path_for(Path(args.save), take)
             try:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(result.rstrip() + "\n", encoding="utf-8")
-                ok(f"  saved → {path}")
+                print(f"saved: {path}")
             except OSError as exc:
                 fail(f"could not save story: {exc}")
                 return 1
