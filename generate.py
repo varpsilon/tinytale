@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -288,6 +289,74 @@ def line(char="─", width=58):
     return char * width
 
 
+def _terminal_width():
+    try:
+        return shutil.get_terminal_size((80, 24)).columns
+    except OSError:
+        return 80
+
+
+class StoryFormatter:
+    """Word-wrapped paragraph formatting for the streamed story.
+
+    Words never break, lines stay within a sane width, paragraphs are
+    separated by exactly one blank line, and no line starts or ends with
+    stray whitespace. The prompt becomes the story's title line.
+    """
+
+    def __init__(self, width=None):
+        cols = _terminal_width()
+        self.width = width or min(76, max(40, cols - 2))
+        self.col = 0   # 0 means "fresh line"
+        self.word = []
+        self.gap = False
+
+    def feed(self, text):
+        for ch in text:
+            if ch in "\r\t":
+                ch = " "
+            if ch == "\n":
+                self._word()
+                if self.col:
+                    print()
+                    self.col = 0
+                self.gap = True
+            elif ch == " ":
+                self._word()
+            else:
+                self.word.append(ch)
+
+    def _word(self):
+        if not self.word:
+            return
+        w = "".join(self.word)
+        self.word.clear()
+        if self.gap:
+            print()  # exactly one blank line before a paragraph
+            self.gap = False
+        while len(w) > self.width:
+            print(w[: self.width])
+            w = w[self.width :]
+            self.col = 0
+        if self.col == 0:
+            print(w, end="")
+            self.col = len(w)
+        elif self.col + 1 + len(w) <= self.width:
+            print(" " + w, end="")
+            self.col += 1 + len(w)
+        else:
+            print()
+            print(w, end="")
+            self.col = len(w)
+
+    def flush(self):
+        self._word()
+        if self.col:
+            print()
+            self.col = 0
+
+
+
 def use_color():
     return sys.stdout.isatty() and not os.environ.get("NO_COLOR")
 
@@ -522,6 +591,9 @@ def main():
             print()
             print(f"take {take}/{args.variations} · seed {take_seed}")
 
+        formatter = StoryFormatter()
+        formatter.feed(prompt)
+
         x = torch.tensor(ids, dtype=torch.long, device=device).unsqueeze(0)
         emitted_text = ""
 
@@ -534,10 +606,8 @@ def main():
             delta = body[len(emitted_text) :] if body.startswith(emitted_text) else body
             if delta:
                 emitted_text += delta
-                print(delta, end="", flush=True)
+                formatter.feed(delta)
 
-        print()
-        print(prompt)
         t_generate = time.perf_counter()
         try:
             out = model.generate(
@@ -569,6 +639,7 @@ def main():
         full_text = tok.decode(body_ids)
         result = trim_clean_end(prompt_text, full_text, eos_token=tok.eos_token)
 
+        formatter.flush()
         print()
         print(line("─", 58))
         word_count = len(result.split())
