@@ -24,17 +24,21 @@ from model.transformer import GPT
 from tokenizer import Tokenizer
 
 CHECKPOINT_DIR = Path(os.environ.get("CHECKPOINT_DIR", config.CHECKPOINT_DIR))
+PROMPT_DEFAULT = "Once upon a time"
 
 
 def find_checkpoint():
-    """Prefer best.pt, then latest model.pt; fall back to legacy checkpoints/."""
+    """Prefer repo-root best.pt, then checkpoints_bpe/, then legacy checkpoints/."""
     if "CHECKPOINT_DIR" in os.environ:
-        dirs = [CHECKPOINT_DIR]
+        dirs = [Path(CHECKPOINT_DIR)]
     else:
-        dirs = [CHECKPOINT_DIR]
-        legacy = Path("checkpoints")
-        if legacy != CHECKPOINT_DIR:
-            dirs.append(legacy)
+        dirs = []
+        seen = set()
+        for directory in (Path("."), Path("checkpoints_bpe"), Path("checkpoints")):
+            resolved = directory.resolve()
+            if resolved not in seen:
+                seen.add(resolved)
+                dirs.append(directory)
     for directory in dirs:
         best = directory / "best.pt"
         latest = directory / "model.pt"
@@ -43,9 +47,7 @@ def find_checkpoint():
         if latest.exists():
             return latest
     searched = ", ".join(str(d / "best.pt") + " / " + str(d / "model.pt") for d in dirs)
-    raise FileNotFoundError(
-        f"Model not found. Searched: {searched} (train first with train.py)"
-    )
+    raise FileNotFoundError(f"No checkpoint found. Searched: {searched}")
 
 
 def torch_load(path, map_location):
@@ -272,66 +274,129 @@ def trim_clean_end(prompt_text, full_text, eos_token=None):
     return (prefix + cont).rstrip()
 
 
-def print_help():
-    print(
-        "usage: python3 generate.py [prompt] [max_new_tokens] [temperature] "
-        "[top_k] [top_p] [repetition_penalty] [seed]\n\n"
-        "all positional args are optional. temperature=0 gives greedy decoding.\n"
-        "checkpoint discovery prefers best.pt, then model.pt in checkpoints_bpe/\n"
-        "(override with CHECKPOINT_DIR).\n\n"
-        "defaults:\n"
-        "  prompt              Once upon a time\n"
-        f"  max_new_tokens      {getattr(config, 'GENERATE_MAX_TOKENS', 600)}\n"
-        f"  temperature         {getattr(config, 'TEMPERATURE', 0.8)}\n"
-        f"  top_k               {getattr(config, 'TOP_K', 40)}\n"
-        f"  top_p               {getattr(config, 'TOP_P', 0.95)}\n"
-        f"  repetition_penalty  {getattr(config, 'REPETITION_PENALTY', 1.1)}\n"
-        f"  seed                {getattr(config, 'SEED', 42)}\n\n"
-        "examples:\n"
-        "  python3 generate.py\n"
-        '  python3 generate.py "Once upon a time" 600 0.8 40 0.95 1.1 42'
-    )
+def line(char="─", width=58):
+    return char * width
+
+
+def use_color():
+    return sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+
+
+def say(msg, code, file=sys.stdout):
+    if use_color():
+        print(f"\033[{code}m{msg}\033[0m", file=file)
+    else:
+        print(msg, file=file)
+
+
+def dim(msg):
+    say(msg, "90")
+
+
+def accent(msg):
+    say(msg, "36")
+
+
+def ok(msg):
+    say(msg, "32")
+
+
+def fail(msg):
+    say(msg, "31", file=sys.stderr)
+
+
+def format_seconds(seconds):
+    if seconds < 60:
+        return f"{seconds:.1f}s"
+    minutes, secs = divmod(int(seconds), 60)
+    return f"{minutes}m {secs:02d}s"
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
-        print_help()
-        return
+    import argparse
+    import time
 
-    checkpoint = find_checkpoint()
+    parser = argparse.ArgumentParser(
+        description="Generate stories with a trained TinyTale checkpoint.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Compatible with the old positional form:\n"
+            '  python3 generate.py "Once upon a time" 400 0.8 40 0.95 1.1 42\n\n'
+            "Checkpoint discovery checks, in order: repo root, checkpoints_bpe/, checkpoints/.\n"
+            "Override with CHECKPOINT_DIR or --checkpoint /path/to/file.pt."
+        ),
+    )
+    parser.add_argument("prompt", nargs="?", default=PROMPT_DEFAULT)
+    parser.add_argument(
+        "max_new_tokens",
+        nargs="?",
+        type=int,
+        default=int(getattr(config, "GENERATE_MAX_TOKENS", 600)),
+    )
+    parser.add_argument(
+        "temperature",
+        nargs="?",
+        type=float,
+        default=float(getattr(config, "TEMPERATURE", 0.8)),
+    )
+    parser.add_argument(
+        "top_k", nargs="?", type=int, default=int(getattr(config, "TOP_K", 40))
+    )
+    parser.add_argument(
+        "top_p", nargs="?", type=float, default=float(getattr(config, "TOP_P", 0.95))
+    )
+    parser.add_argument(
+        "repetition_penalty",
+        nargs="?",
+        type=float,
+        default=float(getattr(config, "REPETITION_PENALTY", 1.1)),
+    )
+    parser.add_argument(
+        "seed", nargs="?", type=int, default=int(getattr(config, "SEED", 42))
+    )
+    parser.add_argument(
+        "--checkpoint",
+        metavar="PATH",
+        help="load a specific checkpoint instead of auto-discovery",
+    )
+    parser.add_argument(
+        "--save", metavar="PATH", help="write the trimmed story to PATH"
+    )
+    args = parser.parse_args()
 
-    prompt = sys.argv[1] if len(sys.argv) > 1 else "Once upon a time"
-    max_new_tokens = (
-        int(sys.argv[2])
-        if len(sys.argv) > 2
-        else int(getattr(config, "GENERATE_MAX_TOKENS", 600))
-    )
-    temperature = (
-        float(sys.argv[3])
-        if len(sys.argv) > 3
-        else float(getattr(config, "TEMPERATURE", 0.8))
-    )
-    top_k = int(sys.argv[4]) if len(sys.argv) > 4 else int(getattr(config, "TOP_K", 40))
-    top_p = (
-        float(sys.argv[5])
-        if len(sys.argv) > 5
-        else float(getattr(config, "TOP_P", 0.95))
-    )
-    repetition_penalty = (
-        float(sys.argv[6])
-        if len(sys.argv) > 6
-        else float(getattr(config, "REPETITION_PENALTY", 1.1))
-    )
-    seed = int(sys.argv[7]) if len(sys.argv) > 7 else int(getattr(config, "SEED", 42))
+    if args.max_new_tokens < 1:
+        parser.error("max_new_tokens must be at least 1")
+    if args.temperature < 0:
+        parser.error("temperature must be >= 0")
+    if args.top_k < 0:
+        parser.error("top_k must be >= 0 (0 disables top-k)")
+    if not (0.0 < args.top_p <= 1.0):
+        parser.error("top_p must be in (0, 1]")
+    if args.repetition_penalty < 1.0:
+        parser.error("repetition_penalty must be >= 1.0")
 
+    if args.checkpoint:
+        checkpoint = Path(args.checkpoint)
+        if not checkpoint.exists():
+            fail(f"No checkpoint at {checkpoint}")
+            return 1
+    else:
+        try:
+            checkpoint = find_checkpoint()
+        except FileNotFoundError as exc:
+            fail(str(exc))
+            return 1
+
+    prompt = args.prompt.strip() or PROMPT_DEFAULT
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cuda":
         torch.set_float32_matmul_precision("high")
         torch.backends.cuda.matmul.allow_tf32 = True
-    torch.manual_seed(seed)
+    torch.manual_seed(args.seed)
     if device == "cuda":
-        torch.cuda.manual_seed_all(seed)
+        torch.cuda.manual_seed_all(args.seed)
 
+    t0 = time.perf_counter()
     state = torch_load(checkpoint, device)
     if isinstance(state, dict) and "model" in state:
         cfg = state.get("config") or {}
@@ -347,12 +412,18 @@ def main():
         weights = state
 
     if not isinstance(weights, dict):
-        raise ValueError(f"Unrecognized checkpoint weights in {checkpoint}")
-    if weights:
-        for prefix in ("module.", "_orig_mod."):
-            if all(k.startswith(prefix) for k in weights):
-                weights = {k[len(prefix) :]: v for k, v in weights.items()}
-                break
+        fail(f"Unrecognized checkpoint weights in {checkpoint}")
+        return 1
+    resume_step = state.get("step") if isinstance(state, dict) else None
+    ckpt_val = (
+        state.get("val_loss") or state.get("best_val")
+        if isinstance(state, dict)
+        else None
+    )
+    for prefix in ("module.", "_orig_mod."):
+        if weights and all(k.startswith(prefix) for k in weights):
+            weights = {k[len(prefix) :]: v for k, v in weights.items()}
+            break
 
     if cfg:
         embedding_dim = cfg.get("n_embd", config.N_EMBD)
@@ -373,9 +444,10 @@ def main():
 
     tok = load_matching_tokenizer(vocab_size, tok_meta)
     if len(tok) != vocab_size:
-        raise ValueError(
+        fail(
             f"Tokenizer vocab size ({len(tok)}) does not match checkpoint ({vocab_size})."
         )
+        return 1
 
     model = GPT(vocab_size, block_size, embedding_dim, n_head, n_layer, dropout).to(
         device
@@ -383,34 +455,92 @@ def main():
     try:
         model.load_state_dict(weights)
     except RuntimeError as e:
-        raise ValueError(
-            f"Checkpoint weights do not match checkpoint architecture: {e}"
-        ) from e
+        fail(f"Checkpoint weights do not match checkpoint architecture: {e}")
+        return 1
     del weights, state
     model.eval()
 
-    if not prompt.strip():
-        prompt = "Once upon a time"
     ids = tok.encode(prompt)
     if not ids:
-        raise ValueError("Prompt encoded to zero tokens.")
+        fail("Prompt encoded to zero tokens.")
+        return 1
+
+    params = sum(p.numel() for p in model.parameters())
+    step = resume_step if resume_step is not None else cfg.get("step")
+    val_loss = (
+        ckpt_val if ckpt_val is not None else cfg.get("val_loss") or cfg.get("best_val")
+    )
+    header = f"◆ tinytale · {checkpoint.name}"
+    if step is not None:
+        header += f" · step {step}"
+    if val_loss is not None:
+        header += f" · val {val_loss:.4f}"
+    header += f" · {params / 1e6:.1f}M params"
+    dim(header)
+    dim("  " + line("─", 58))
+
     x = torch.tensor(ids, dtype=torch.long, device=device).unsqueeze(0)
     blocked_ids = blocked_generation_ids(tok)
-    out = model.generate(
-        x,
-        max_new_tokens,
-        temperature=temperature,
-        top_k=top_k,
-        top_p=top_p,
-        repetition_penalty=repetition_penalty,
-        eos_id=tok.eos_id,
-        blocked_ids=blocked_ids,
-    )
     prompt_text = tok.decode(ids)
+    emitted_text = ""
+
+    def on_token(_next_id, generated, _new_tokens):
+        nonlocal emitted_text
+        full_text = tok.decode(generated[0].tolist())
+        cut = full_text.rfind("\ufffd")
+        clean = full_text if cut == -1 else full_text[:cut]
+        body = clean[len(prompt_text) :] if clean.startswith(prompt_text) else clean
+        delta = body[len(emitted_text) :] if body.startswith(emitted_text) else body
+        if delta:
+            emitted_text += delta
+            print(delta, end="", flush=True)
+
+    print()
+    accent(prompt)
+    t_generate = time.perf_counter()
+    try:
+        out = model.generate(
+            x,
+            args.max_new_tokens,
+            temperature=args.temperature,
+            top_k=args.top_k,
+            top_p=args.top_p,
+            repetition_penalty=args.repetition_penalty,
+            eos_id=tok.eos_id,
+            blocked_ids=blocked_ids,
+            stream=on_token,
+        )
+    except KeyboardInterrupt:
+        print()
+        fail("interrupted — the engine is winding down…")
+        return 130
+
+    elapsed = time.perf_counter() - t_generate
+    new_tokens = out.shape[1] - len(ids)
     full_text = tok.decode(out[0].tolist())
     result = trim_clean_end(prompt_text, full_text, eos_token=tok.eos_token)
-    print(result)
+    finish = "eos" if out[0][-1].item() == tok.eos_id else "length"
+
+    print()
+    dim("  " + line("─", 58))
+    word_count = len(result.split())
+    tps = new_tokens / elapsed if elapsed > 0 else 0.0
+    speed = format_seconds(elapsed)
+    ok(
+        f"  ✓ {word_count:,} words · {speed} · {tps:.1f} tok/s · finish={finish} · seed={args.seed}"
+    )
+
+    if args.save:
+        path = Path(args.save)
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(result.rstrip() + "\n", encoding="utf-8")
+            ok(f"  saved → {path}")
+        except OSError as exc:
+            fail(f"could not save story: {exc}")
+            return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

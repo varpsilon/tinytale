@@ -48,7 +48,7 @@ Use CLI commands `weave`, `another`, `continue`, `batch 5`, `preset dreamy`, `se
 One-shot example (root checkpoint):
 
 ```bash
-CHECKPOINT_DIR=. python3 generate.py "Once upon a time" 400 0.8 40 0.95 1.1 42
+python3 generate.py "Once upon a time" 400 0.8 40 0.95 1.1 42
 ```
 
 ## train it

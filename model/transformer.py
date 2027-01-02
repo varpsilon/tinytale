@@ -170,6 +170,7 @@ class TaleWizard(nn.Module):
         repetition_penalty=1.1,
         eos_id=None,
         blocked_ids=None,
+        stream=None,
     ):
         if max_new_tokens <= 0:
             return idx
@@ -209,6 +210,8 @@ class TaleWizard(nn.Module):
             return logits_out.float(), cache_out
 
         generated = idx
+        prompt_len = idx.shape[1]
+        new_tokens = 0
         context = idx[:, -self.block_size :]
         logits, cache = run_forward(context)
         half = max(1, self.block_size // 2)
@@ -225,6 +228,9 @@ class TaleWizard(nn.Module):
             if eos_id is not None and bool((next_id == eos_id).all()):
                 break
             generated = torch.cat([generated, next_id], dim=1)
+            new_tokens += 1
+            if stream is not None:
+                stream(next_id, generated, new_tokens)
             cache_len = cache[0][0].shape[2]
             if cache_len + 1 > self.block_size:
                 # Re-anchor the KV cache on the recent tail of the story.
