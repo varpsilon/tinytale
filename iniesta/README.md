@@ -46,6 +46,14 @@ concurrent request gets a polite 409 instead of a frozen machine.
 
 API: `GET /api/status` · `POST /api/generate` (SSE) · `POST /api/cancel` · `POST /api/wake`
 
+## Going to the internet
+
+By default the studio binds `127.0.0.1`. To serve it publicly put it behind a
+TLS proxy (Caddy/nginx+basic auth) or run the Docker image and set
+`INIESTA_API_TOKEN` / `INIESTA_ALLOWED_HOSTS` — headers, per-IP rate limits,
+`/healthz`, and an optional bearer gate ship in `server/main.py`. The UI
+accepts the token once as `?token=…`. Full playbook: `../docs/DEPLOY.md`.
+
 ## House rules
 
 - One tale at a time. CPU inference has exactly one quill.

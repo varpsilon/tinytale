@@ -3,6 +3,34 @@
 
 const $ = (sel) => document.querySelector(sel);
 
+/* ───────────────────────── auth ───────────────────────── */
+
+// When the server sets INIESTA_API_TOKEN, every /api call needs a bearer
+// token. The studio accepts it once as ?token=..., keeps it in sessionStorage,
+// and strips it from the URL.
+const inkToken = (() => {
+  try {
+    const url = new URL(window.location.href);
+    const fromUrl = url.searchParams.get('token');
+    if (fromUrl) {
+      sessionStorage.setItem('iniesta_token', fromUrl);
+      url.searchParams.delete('token');
+      window.history.replaceState(null, '', url);
+      return fromUrl;
+    }
+    return sessionStorage.getItem('iniesta_token') || '';
+  } catch (_) {
+    return '';
+  }
+})();
+const authHeaders = (extra) => {
+  const h = Object.assign({}, extra || {});
+  if (inkToken) h.Authorization = `Bearer ${inkToken}`;
+  return h;
+};
+const isAuthError = (res) => res && res.status === 401;
+const AUTH_HINT = 'the studio door is locked — open it with ?token=… (the server admin has the key)';
+
 /* ───────────────────────── constants ───────────────────────── */
 
 const PRESETS = [
@@ -259,7 +287,12 @@ function paintStatus(s) {
 
 async function refreshStatus() {
   try {
-    const res = await fetch('/api/status', { cache: 'no-store' });
+    const res = await fetch('/api/status', { cache: 'no-store', headers: authHeaders() });
+    if (isAuthError(res)) {
+      statusPill.dataset.state = 'error';
+      statusText.textContent = AUTH_HINT;
+      return;
+    }
     paintStatus(await res.json());
   } catch (err) {
     statusPill.dataset.state = 'error';
@@ -274,7 +307,7 @@ statusRetry.addEventListener('click', async () => {
   statusRetry.hidden = true;
   statusPill.dataset.state = 'waking';
   statusText.textContent = 'waking the tale-engine…';
-  try { await fetch('/api/wake', { method: 'POST' }); } catch (_) { /* poll will recover */ }
+  try { await fetch('/api/wake', { method: 'POST', headers: authHeaders() }); } catch (_) { /* poll will recover */ }
   window.clearInterval(state.pollTimer);
   state.pollTimer = window.setInterval(refreshStatus, 1200);
 });
@@ -376,7 +409,7 @@ const FINISH_LINES = {
 async function weave({ continueDraft = false, newSeed = null } = {}) {
   if (state.generating) {
     setWeaveStatus('stopping the quill…');
-    try { await fetch('/api/cancel', { method: 'POST' }); } catch (_) { /* poll/toast will cope */ }
+    try { await fetch('/api/cancel', { method: 'POST', headers: authHeaders() }); } catch (_) { /* poll/toast will cope */ }
     return;
   }
   const promptText = continueDraft ? state.story : promptEl.value.trim();
@@ -408,9 +441,14 @@ async function weave({ continueDraft = false, newSeed = null } = {}) {
   try {
     const res = await fetch('/api/generate', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
+      headers: authHeaders({ 'Content-Type': 'application/json', 'Accept': 'text/event-stream' }),
       body: JSON.stringify({ ...settings, prompt: promptText, continue_draft: continueDraft }),
     });
+    if (isAuthError(res)) {
+      toast(AUTH_HINT);
+      setWeaveStatus('the door is locked…', true);
+      return;
+    }
     if (res.status === 409) {
       const detail = await res.json().catch(() => ({}));
       toast(detail.detail ?? 'iniesta is still weaving the current tale.');

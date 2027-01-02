@@ -1,0 +1,28 @@
+# keep the build context lean; the image contains only what the studio needs
+.git
+.github
+__pycache__/
+*.pyc
+.venv/
+venv/
+iniesta/.venv/
+
+# checkpoints are mounted at runtime, never baked in
+*.pt
+*.pth
+*.bin
+best.meta.json
+
+# corpus / training artifacts (not needed to serve)
+data/
+checkpoints/
+checkpoints_bpe/
+
+# dev / personal files
+blog.md
+notebook464b67beb3.ipynb
+my_first_story.txt
+tale-*.txt
+kaggle_snapshot/
+.pytest_cache/
+.ipynb_checkpoints/

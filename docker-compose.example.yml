@@ -1,0 +1,20 @@
+# Minimal production compose for iniesta.
+#   docker compose -f docker-compose.example.yml up --build
+# Put a TLS proxy (Caddy/nginx) in front of 127.0.0.1:8020 — see docs/DEPLOY.md.
+services:
+  iniesta:
+    build: .
+    ports:
+      - "127.0.0.1:8020:8020"   # localhost only; the proxy reaches it, the world does not
+    environment:
+      INIESTA_CHECKPOINT_DIR: /models
+      # INIESTA_API_TOKEN: change-me          # bearer required for /api/* (UI accepts ?token=)
+      # INIESTA_RATE_LIMIT: "30"              # /api/generate calls per window per client
+      # INIESTA_RATE_WINDOW: "60"             # seconds
+      # INIESTA_ALLOWED_HOSTS: studio.example.com
+    volumes:
+      - ./:/models:ro                        # best.pt must sit at the compose project root
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp

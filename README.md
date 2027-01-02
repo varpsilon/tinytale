@@ -51,6 +51,49 @@ python3 generate.py "Once upon a time" --frequency-penalty 0.4 --no-repeat-ngram
 Final story is always tidy: trimmed to the last full sentence, never mid-word.
 `--save` with `--variations N` writes `NAME-1.txt ... NAME-N.txt`.
 
+## measured (v1)
+
+No vibes, just numbers — every file referenced here is in the repo.
+
+| | |
+|---|---:|
+| bench hardware | this machine · 8 CPU cores · CPU-only torch |
+| cold load of `best.pt` | 1.7 s |
+| throughput | ~25.5 tok/s greedy · ~24.5 tok/s sampled |
+| peak resident memory | 1.2 GB |
+| eval (`eval.py`) | 24 fixed sparks × (greedy + 3 sampled seeds), 200 tokens |
+
+Generation-side quality, from `eval/v1_baseline.json` (2027-01-02):
+
+| profile | loop rate | distinct-3 | tidy-end rate | EOS finish |
+|---|---:|---:|---:|---:|
+| greedy | **1.00** | 0.26 | 0.13 | 0.00 |
+| sampled (t=0.8 k=40 p=0.95 rep=1.1) | 0.01 | 0.99 | 0.21 | 0.01 |
+
+The honest read: sampled mode never loops, greedy mode always does; almost
+nothing finishes cleanly inside 200 tokens. That is the known cost of this
+experiment — read `samples/v1_smoke.md` for five real outputs. Quality is the
+next lever (see ROADMAP.md), not more docs.
+
+Reproduce: `python3 eval.py --checkpoint best.pt --out eval/v1_baseline.json`
+(96 generations · ~40 min CPU) and `python3 bench.py --checkpoint best.pt --out eval/v1_bench.json`.
+
+## deploy
+
+`iniesta` can be internet-launched behind any TLS proxy — security headers,
+rate limiting, optional bearer auth, host allow-list, health check, and a
+Docker image are included.
+
+```bash
+docker build -t iniesta .
+docker run --rm -d --name iniesta -p 127.0.0.1:8020:8020 \
+  -v "$PWD:/models:ro" -e INIESTA_CHECKPOINT_DIR=/models \
+  -e INIESTA_ALLOWED_HOSTS=studio.example.com iniesta
+```
+
+Full playbook (Caddy/nginx+basic auth, systemd, compose, env vars, checklist):
+**[docs/DEPLOY.md](docs/DEPLOY.md)**
+
 ## train it
 
 On Kaggle 2×T4:
@@ -76,6 +119,9 @@ python3 train.py
 | `generate.py` | checkpoint loading, KV-cached sampling, clean endings |
 | `split_data.py` | story-aware 90/10 split, EOS-separated docs |
 | `prepare_corpus.py` | expansion pipeline: clean, segment, dedup, select, report |
+| `eval.py` / `bench.py` | generation-quality eval & performance benchmarks (frozen results in `eval/`) |
+| `samples/v1_smoke.md` | five real generations from the iniesta HTTP API |
+| `Dockerfile` · `docker-compose.example.yml` · `docs/DEPLOY.md` | production deployment path |
 | `tokenizer/` | byte-level BPE tokenizer |
 | `data/processed/` | prepared train/val split (gzipped) |
 | `data/expansion/` | pinned candidates, manifests, reports, base snapshot |
