@@ -6,7 +6,7 @@ it resident. Generation replicates ``model.transformer.TaleWizard.generate``
 the web UI can stream them over SSE.
 
 Reused from the training repo (not re-implemented):
-  - checkpoints: checkpoints_bpe/best.pt (preferred) and checkpoints_bpe/model.pt
+  - checkpoints: <repo root>/best.pt (preferred) and model.pt; $INIESTA_CHECKPOINT_DIR overrides the directory
   - tokenizer:   tokenizer/vocab_bpe.json via generate.load_matching_tokenizer
   - blocked ids: generate.blocked_generation_ids (never emit control bytes)
   - tidy trim:   generate.trim_clean_end (never end mid-word / mid-sentence)
