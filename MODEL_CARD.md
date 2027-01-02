@@ -63,8 +63,9 @@ Read that table before reaching for the dials:
 ## How to use
 
 ```bash
-pip install torch tokenizers
+pip install torch tokenizers huggingface_hub
 git clone https://github.com/varpsilon/tinytale && cd tinytale
+hf download varepsilon/tinytale best.pt --local-dir .
 python3 generate.py "Once upon a time" 200 0.8 40 0.95 1.1 42
 ```
 

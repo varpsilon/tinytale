@@ -21,11 +21,11 @@ The 56-book base corpus is preserved verbatim and expanded 5.0× with pinned, cl
 
 ## write with it
 
-`best.pt` is not tracked by git. Put a trained checkpoint at the repo root:
+`best.pt` is not tracked by git (516 MB) — download it from the Hub into the repo root:
 
 ```bash
-pwd
-# tinytale/best.pt
+pip install torch tokenizers huggingface_hub
+hf download varepsilon/tinytale best.pt --local-dir .
 ```
 
 One-shot example (root checkpoint):
