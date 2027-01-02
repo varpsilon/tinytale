@@ -69,8 +69,14 @@ hf download varepsilon/tinytale best.pt --local-dir .
 python3 generate.py "Once upon a time" 200 0.8 40 0.95 1.1 42
 ```
 
+Hand-picked showcase seed (best of a 14-candidate sweep — not typical):
+
+```bash
+python3 generate.py "Once upon a time" 400 0.9 40 0.95 1.1 33
+```
+
 `generate.py` finds `best.pt` at the repo root and verifies the tokenizer
-signature on load. 
+signature on load.
 
 ## Files
 

@@ -43,6 +43,15 @@ python3 generate.py "Once upon a time" --frequency-penalty 0.4 --no-repeat-ngram
 Final story is always tidy: trimmed to the last full sentence, never mid-word.
 `--save` with `--variations N` writes `NAME-1.txt ... NAME-N.txt`.
 
+And the showcase — a hand-picked seed with the best showcase output from a
+14-candidate sweep (not typical; see `eval/v1_baseline.json` for base rates):
+
+```bash
+python3 generate.py "Once upon a time" 400 0.9 40 0.95 1.1 33
+```
+
+The story it prints: [`samples/halo_seed33.md`](samples/halo_seed33.md).
+
 ## measured (v1)
 
 No vibes, just numbers — every file referenced here is in the repo.
