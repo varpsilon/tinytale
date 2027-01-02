@@ -5,7 +5,7 @@ a small english story model trained from scratch on public-domain fairy tales, f
 Project layout:
 
 - training/data pipeline and checkpoint format — this repo root
-- `iniesta/` — local story-writing studio (web + interactive CLI) for the trained checkpoint
+- `iniesta/` — local story-writing studio (web) for the trained checkpoint
 
 ## status
 
@@ -29,21 +29,12 @@ pwd
 # tinytale/best.pt
 ```
 
-Interactive CLI:
-
-```bash
-cd iniesta
-python3 cli.py
-```
-
 Web studio:
 
 ```bash
 cd iniesta
 ./run.sh
 ```
-
-Use CLI commands `weave`, `another`, `continue`, `batch 5`, `preset dreamy`, `settings`, `save`.
 
 One-shot example (root checkpoint):
 
@@ -79,7 +70,7 @@ python3 train.py
 | `tokenizer/` | byte-level BPE tokenizer |
 | `data/processed/` | prepared train/val split (gzipped) |
 | `data/expansion/` | pinned candidates, manifests, reports, base snapshot |
-| `iniesta/` | local web/CLI studio |
+| `iniesta/` | local web studio |
 
 ## sources & limits
 

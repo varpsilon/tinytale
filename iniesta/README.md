@@ -18,20 +18,6 @@ Requires: `python3` with `venv`, and the repo's torch/tokenizers (already on thi
 machine). First boot preloads `best.pt` from `INIESTA_CHECKPOINT_DIR` if set,
 otherwise the repo root. The status pill in the ribbon shows when the ink is awake.
 
-## Run the CLI
-
-If you want the same engine in the terminal, use the interactive CLI:
-
-```bash
-./cli.py
-```
-
-Useful commands inside it: `spark`, `weave`, `another`, `continue`, `batch 5`,
-`preset balanced`, `settings`, `checkpoint`, `save`, `help`, `quit`.
-
-See `cli.py` for non-interactive flags: `--prompt`, `--preset`, `--tokens`,
-`--seed`, `--batch`.
-
 ## The studio, briefly
 
 - **The Spark** — your prompt. Three of fourteen built-in spark chips sit in the

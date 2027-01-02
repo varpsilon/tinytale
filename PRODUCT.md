@@ -16,7 +16,7 @@ One primary user: the author of the TinyTale project (this machine), drafting an
 
 ## Product Purpose
 
-**iniesta** is a local story-writing studio for the TinyTale checkpoints in this repository. The same engine is also exposed as an interactive terminal app (`iniesta/cli.py`). It loads `best.pt` once, keeps the model warm in memory, and lets the author weave stories through a streaming web interface — or directly through the CLI — with direct control over decoding. Success = opening the page (or terminal), typing a spark of a prompt, and watching a story stream in, then reshaping it with one tap (continue, or re-roll with different dials) without leaving the keyboard much.
+**iniesta** is a local story-writing studio for the TinyTale checkpoints in this repository. It loads `best.pt` once, keeps the model warm in memory, and lets the author weave stories through a streaming web interface with direct control over decoding. Success = opening the page, typing a spark of a prompt, and watching a story stream in, then reshaping it with one tap (continue, or re-roll with different dials) without leaving the keyboard much.
 
 ## Positioning
 
@@ -30,7 +30,6 @@ Not an API wrapper around a hosted LLM. iniesta runs the author's own ~129M-para
 - The training-side environment (Kaggle) is separate; this web environment must not disturb it.
 - Invocation:
   - web: `iniesta/run.sh`, then a browser tab on a localhost port.
-  - CLI: `./cli.py` (or `python3 cli.py`) from `iniesta/`.
 
 ## Capabilities and Constraints
 
