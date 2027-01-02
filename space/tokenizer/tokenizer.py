@@ -38,6 +38,10 @@ class Tokenizer:
         from tokenizers import Tokenizer as HFTokenizer
 
         backend = HFTokenizer.from_file(str(tokenizer_file))
+        # tokenizers >= 1.0 moved encode/decode/vocab methods behind
+        # Tokenizer.compile(); older releases expose them directly.
+        if not hasattr(backend, "token_to_id") and hasattr(backend, "compile"):
+            backend = backend.compile()
         eos_id = backend.token_to_id(eos_token)
         if eos_id is None:
             raise ValueError(

@@ -1,4 +1,4 @@
 # Kaggle preinstalls torch; this pin is a minimum floor.
 torch>=2.1
-tokenizers>=0.15
+tokenizers>=0.15,<1.0
 numpy>=1.24
