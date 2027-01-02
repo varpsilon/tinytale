@@ -646,10 +646,11 @@ def main():
         word_count = len(result.split())
         tps = new_tokens / elapsed if elapsed > 0 else 0.0
         speed = format_seconds(elapsed)
-        take_note = f" · take {take}/{args.variations}" if args.variations > 1 else ""
+        finish_text = "found its ending" if finish == "eos" else "stopped at the length cap"
+        take_note = f" · take {take} of {args.variations}" if args.variations > 1 else ""
         print(
-            f"{word_count:,} words · {speed} · {tps:.1f} tok/s · "
-            f"finish={finish} · seed={take_seed}{take_note}"
+            f"{word_count:,} words in {speed} · {tps:.1f} tok/s · "
+            f"{finish_text} · seed {take_seed}{take_note}"
         )
 
         if args.save:
