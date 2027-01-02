@@ -1,9 +1,9 @@
-# inkwell v1 smoke samples
+# v1 smoke samples
 
 checkpoint: `best.pt (step 49750, val 3.3106)`  
 settings: `t=0.8 k=40 p=0.95 rep=1.1 tidy_ending=true`
 
-Generated 2027-01-02 on CPU through the inkwell HTTP API (the same binary briefly known as iniesta) (`POST /api/generate`), seed 42 for every spark. `finish=length` everywhere — the model rarely emits EOS inside 150 tokens; that is a known limitation, not a bug.
+Generated 2027-01-02 on CPU through the since-removed inkwell web app (the same binary briefly known as iniesta) (`POST /api/generate`), seed 42 for every spark. `finish=length` everywhere — the model rarely emits EOS inside 150 tokens; that is a known limitation, not a bug.
 
 
 ## Once upon a time

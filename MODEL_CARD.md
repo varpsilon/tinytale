@@ -69,8 +69,7 @@ python3 generate.py "Once upon a time" 200 0.8 40 0.95 1.1 42
 ```
 
 `generate.py` finds `best.pt` at the repo root and verifies the tokenizer
-signature on load. The tinytale studio in the repo serves the model over
-HTTP/SSE behind your own TLS proxy — see `docs/DEPLOY.md`.
+signature on load. 
 
 ## Files
 

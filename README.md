@@ -1,11 +1,10 @@
 # tinytale
 
-a small english story model trained from scratch on public-domain fairy tales, folk tales, myths, children's stories, adventure and school stories — plus a tiny local writing room to write with it.
+a small english story model trained from scratch on public-domain fairy tales, folk tales, myths, children's stories, adventure and school stories — plus a CLI to write with it.
 
 Project layout:
 
 - training/data pipeline and checkpoint format — this repo root
-- `inkwell/` — inkwell, the writing room: a tiny web app for the trained checkpoint
 
 ## status
 
@@ -27,13 +26,6 @@ The 56-book base corpus is preserved verbatim and expanded 5.0× with pinned, cl
 ```bash
 pwd
 # tinytale/best.pt
-```
-
-The writing room:
-
-```bash
-cd inkwell
-./run.sh
 ```
 
 One-shot example (root checkpoint):
@@ -78,22 +70,6 @@ the next lever is quality, not more docs.
 Reproduce: `python3 eval.py --checkpoint best.pt --out eval/v1_baseline.json`
 (96 generations · ~40 min CPU) and `python3 bench.py --checkpoint best.pt --out eval/v1_bench.json`.
 
-## deploy
-
-`inkwell` runs anywhere behind a TLS proxy — security headers,
-rate limiting, optional bearer auth, host allow-list, health check, and a
-Docker image are included.
-
-```bash
-docker build -t inkwell .
-docker run --rm -d --name inkwell -p 127.0.0.1:8020:8020 \
-  -v "$PWD:/models:ro" -e INKWELL_CHECKPOINT_DIR=/models \
-  -e INKWELL_ALLOWED_HOSTS=inkwell.example.com inkwell
-```
-
-Full playbook (Caddy/nginx+basic auth, systemd, compose, env vars, checklist):
-**[docs/DEPLOY.md](docs/DEPLOY.md)**
-
 ## train it
 
 On Kaggle 2×T4:
@@ -120,12 +96,10 @@ python3 train.py
 | `split_data.py` | story-aware 90/10 split, EOS-separated docs |
 | `prepare_corpus.py` | expansion pipeline: clean, segment, dedup, select, report |
 | `eval.py` / `bench.py` | generation-quality eval & performance benchmarks (frozen results in `eval/`) |
-| `samples/v1_smoke.md` | five real generations from the inkwell HTTP API |
-| `Dockerfile` · `docker-compose.example.yml` · `docs/DEPLOY.md` | production deployment path |
+| `samples/v1_smoke.md` | five real generations (recorded before the web app was removed) |
 | `tokenizer/` | byte-level BPE tokenizer |
 | `data/processed/` | prepared train/val split (gzipped) |
 | `data/expansion/` | pinned candidates, manifests, reports, base snapshot |
-| `inkwell/` | the writing room (web app) |
 
 ## sources & limits
 
