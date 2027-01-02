@@ -59,3 +59,12 @@ accepts the token once as `?token=…`. Full playbook: `../docs/DEPLOY.md`.
 - One tale at a time. CPU inference has exactly one quill.
 - Deterministic: same spark + same dials + same seed ⇒ the same tale.
 - Everything you see is real: the loss, the step, the speed. No fabricated chrome.
+
+## Legacy (archived 40k-step Kaggle) checkpoints
+
+Those checkpoints do not match the repo-root tokenizer — they need the
+archived one (sha256 `db4ddb…ac52fe`, the pair copied from the Kaggle session
+2027-01-01; preserved in git history under `inkwell/vendor/tokenizer/`).
+Point the engine at it and they load as before:
+
+    INKWELL_TOKENIZER_DIR=/path/to/archived/tokenizer ../inkwell/run.sh

@@ -48,17 +48,14 @@ CHECKPOINTS = {
 }
 
 APP_ROOT = Path(__file__).resolve().parents[1]
-VENDORED_TOKENIZER = APP_ROOT / "vendor" / "tokenizer"
-
-
 def _load_tokenizer(tok_meta, vocab_size=None):
     """Load the tokenizer these checkpoints were trained with.
 
-    Candidates in order: $INKWELL_TOKENIZER_DIR, the vendored training-time
-    copy (vendor/tokenizer/), then the repo-root tokenizer/ (which was
-    intentionally retrained for the next run and will not match). Strict
-    sha256 check against the checkpoint's recorded signature — a mismatched
-    tokenizer would encode prompts into the wrong id stream.
+    Candidates in order: $INKWELL_TOKENIZER_DIR, then the repo-root
+    tokenizer/. Strict sha256 check against the checkpoint's recorded
+    signature — a mismatched tokenizer would encode prompts into the wrong
+    id stream. The old archived 40k-step Kaggle checkpoint needs the
+    archived tokenizer (see inkwell/README.md); set INKWELL_TOKENIZER_DIR.
     """
     if not tok_meta:
         return repo_generate.load_matching_tokenizer(vocab_size, None)
@@ -69,7 +66,6 @@ def _load_tokenizer(tok_meta, vocab_size=None):
     env_dir = os.environ.get("INKWELL_TOKENIZER_DIR")
     if env_dir:
         candidates.append(Path(env_dir))
-    candidates.append(VENDORED_TOKENIZER)
     candidates.append(REPO_ROOT / "tokenizer")
 
     expected_file = tok_meta.get("file", "tokenizer/vocab_bpe.json")
