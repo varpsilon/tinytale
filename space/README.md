@@ -11,6 +11,11 @@ license: cc0-1.0
 
 # tinytale
 
+*Source for a minimal web Space demo of tinytale. Not currently deployed* —
+the free HF tier has no Gradio/Docker Spaces (they need PRO). If you upgrade,
+`hf repos create varepsilon/tinytale --type space --sdk gradio --public` +
+`hf upload varepsilon/tinytale . --repo-type space` and it goes live as-is.
+
 *the little engine of tales* — a 129M-parameter English story model trained
 from scratch on public-domain fairy tales, folk tales, myths and children's
 literature from Project Gutenberg. Type a spark, get a story. CPU-only,
