@@ -32,7 +32,7 @@ The 56-book base corpus is preserved verbatim and expanded 5.0× with pinned, cl
 
 ```bash
 pip install torch tokenizers huggingface_hub
-hf download varepsilon/tinytale best.pt --local-dir .
+hf download varepsilon/tinytale best.pt config.json --local-dir .
 ```
 
 One-shot example (root checkpoint):

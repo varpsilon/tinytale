@@ -44,7 +44,7 @@ No: you want an assistant, a factual answer, a tool that fixes your email, or so
 ```bash
 pip install torch tokenizers huggingface_hub
 git clone https://github.com/varpsilon/tinytale && cd tinytale
-hf download varepsilon/tinytale best.pt --local-dir .
+hf download varepsilon/tinytale best.pt config.json --local-dir .
 python3 generate.py "Once upon a time" 400 0.9 40 0.95 1.1 33
 ```
 
