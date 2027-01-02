@@ -5,7 +5,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-iniesta/.venv/
+inkwell/.venv/
 
 # checkpoints are mounted at runtime, never baked in
 *.pt

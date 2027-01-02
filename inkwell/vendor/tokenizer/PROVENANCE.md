@@ -21,8 +21,8 @@ records:
     390837abe08859a678a22ed5bd8974bc8f5d955843919d13858b8703b650f53d
 
 which matches the repo-root `tokenizer/vocab_bpe.json` + `tokenizer/tokenizer.json`.
-`iniesta` candidate order is: `$INIESTA_TOKENIZER_DIR`, vendored dir, repo-root
+`inkwell` candidate order is: `$INKWELL_TOKENIZER_DIR`, vendored dir, repo-root
 tokenizer/. The vendored copy will not match the current checkpoint; the repo-root
 copy will. To serve the archived checkpoints, set:
 
-    INIESTA_TOKENIZER_DIR=/path/to/iniesta/vendor/tokenizer
+    INKWELL_TOKENIZER_DIR=/path/to/inkwell/vendor/tokenizer

@@ -1,11 +1,11 @@
-/* iniesta — client behavior: dials, moods, streaming SSE, continuation */
+/* inkwell — client behavior: dials, moods, streaming SSE, continuation */
 'use strict';
 
 const $ = (sel) => document.querySelector(sel);
 
 /* ───────────────────────── auth ───────────────────────── */
 
-// When the server sets INIESTA_API_TOKEN, every /api call needs a bearer
+// When the server sets INKWELL_API_TOKEN, every /api call needs a bearer
 // token. The studio accepts it once as ?token=..., keeps it in sessionStorage,
 // and strips it from the URL.
 const inkToken = (() => {
@@ -13,12 +13,12 @@ const inkToken = (() => {
     const url = new URL(window.location.href);
     const fromUrl = url.searchParams.get('token');
     if (fromUrl) {
-      sessionStorage.setItem('iniesta_token', fromUrl);
+      sessionStorage.setItem('inkwell_token', fromUrl);
       url.searchParams.delete('token');
       window.history.replaceState(null, '', url);
       return fromUrl;
     }
-    return sessionStorage.getItem('iniesta_token') || '';
+    return sessionStorage.getItem('inkwell_token') || '';
   } catch (_) {
     return '';
   }
@@ -451,7 +451,7 @@ async function weave({ continueDraft = false, newSeed = null } = {}) {
     }
     if (res.status === 409) {
       const detail = await res.json().catch(() => ({}));
-      toast(detail.detail ?? 'iniesta is still weaving the current tale.');
+      toast(detail.detail ?? 'inkwell is still weaving the current tale.');
       setWeaveStatus('still weaving — one at a time, like all good tales.', true);
       return;
     }

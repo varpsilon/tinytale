@@ -1,4 +1,4 @@
-"""Warm-model engine for iniesta.
+"""inkwell — the little engine of tales. The warm-model heart of the writing room.
 
 Loads the TinyTale TaleWizard checkpoint once per chosen checkpoint and keeps
 it resident. Generation replicates ``model.transformer.TaleWizard.generate``
@@ -6,7 +6,7 @@ it resident. Generation replicates ``model.transformer.TaleWizard.generate``
 the web UI can stream them over SSE.
 
 Reused from the training repo (not re-implemented):
-  - checkpoints: <repo root>/best.pt (preferred) and model.pt; $INIESTA_CHECKPOINT_DIR overrides the directory
+  - checkpoints: <repo root>/best.pt (preferred) and model.pt; $INKWELL_CHECKPOINT_DIR overrides the directory
   - tokenizer:   tokenizer/vocab_bpe.json via generate.load_matching_tokenizer
   - blocked ids: generate.blocked_generation_ids (never emit control bytes)
   - tidy trim:   generate.trim_clean_end (never end mid-word / mid-sentence)
@@ -31,7 +31,7 @@ import torch
 import generate as repo_generate
 from model.transformer import GPT
 
-CHECKPOINT_DIR = Path(os.environ.get("INIESTA_CHECKPOINT_DIR", REPO_ROOT)).resolve()
+CHECKPOINT_DIR = Path(os.environ.get("INKWELL_CHECKPOINT_DIR", REPO_ROOT)).resolve()
 CHECKPOINTS = {
     "best": {
         "label": "best.pt",
@@ -54,7 +54,7 @@ VENDORED_TOKENIZER = APP_ROOT / "vendor" / "tokenizer"
 def _load_tokenizer(tok_meta, vocab_size=None):
     """Load the tokenizer these checkpoints were trained with.
 
-    Candidates in order: $INIESTA_TOKENIZER_DIR, the vendored training-time
+    Candidates in order: $INKWELL_TOKENIZER_DIR, the vendored training-time
     copy (vendor/tokenizer/), then the repo-root tokenizer/ (which was
     intentionally retrained for the next run and will not match). Strict
     sha256 check against the checkpoint's recorded signature — a mismatched
@@ -66,7 +66,7 @@ def _load_tokenizer(tok_meta, vocab_size=None):
     kind = tok_meta.get("kind")
     expected_sha = tok_meta.get("sha256")
     candidates = []
-    env_dir = os.environ.get("INIESTA_TOKENIZER_DIR")
+    env_dir = os.environ.get("INKWELL_TOKENIZER_DIR")
     if env_dir:
         candidates.append(Path(env_dir))
     candidates.append(VENDORED_TOKENIZER)
@@ -101,7 +101,7 @@ def _load_tokenizer(tok_meta, vocab_size=None):
     raise ValueError(
         f"No tokenizer matching the checkpoint's recorded signature was found. "
         f"Searched: {', '.join(str(c) for c in candidates)}. Details: {detail}. "
-        f"Set INIESTA_TOKENIZER_DIR to the tokenizer that shipped with the training run."
+        f"Set INKWELL_TOKENIZER_DIR to the tokenizer that shipped with the training run."
     )
 
 

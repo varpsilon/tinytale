@@ -51,7 +51,7 @@ public-domain story model** — not GPT-4. That's reachable with the budget we h
 - RoPE, RMSNorm, SwiGLU, QK-norm, tied embeddings (test), SDPA/flash already in.
 - Sizes to evaluate: **~250M** sweet spot on T4; 400M if we rent a bigger GPU.
 - Block 1024–2048 (RoPE), lower dropout (~0.1) since data is no longer scarce.
-- Keep v1 weights loading in `generate.py`/`iniesta` until v2 passes evals;
+- Keep v1 weights loading in `generate.py`/`inkwell` until v2 passes evals;
   checkpoint cfg carries arch version so both load.
 
 ### Phase 3 — final training run
@@ -81,4 +81,4 @@ public-domain story model** — not GPT-4. That's reachable with the budget we h
 
 ## Success gate for v2
 Beats v1 on every Phase 0 metric and passes side-by-side human review on 20 fixed
-prompts. Anything short of that doesn't ship to `iniesta`.
+prompts. Anything short of that doesn't ship to `inkwell`.

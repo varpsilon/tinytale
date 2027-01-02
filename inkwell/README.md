@@ -1,7 +1,7 @@
-# iniesta — the little engine of tales
+# inkwell — the little engine of tales
 
-A local, fully-offline story-writing studio for the TinyTale checkpoints in this
-repository. Type a spark, tune the dials, and iniesta weaves a story with
+A local, fully-offline writing room for the TinyTale checkpoints in this
+repository. Type a spark, tune the dials, and inkwell weaves a story with
 **your own** ~129M-parameter BPE GPT — token by token, straight into the page.
 
 No network, no API keys, no cloud. The model never leaves this machine.
@@ -15,10 +15,10 @@ No network, no API keys, no cloud. The model never leaves this machine.
 `OPEN=0 ./run.sh` to skip auto-opening the browser. `PORT=9000 ./run.sh` to change port.
 
 Requires: `python3` with `venv`, and the repo's torch/tokenizers (already on this
-machine). First boot preloads `best.pt` from `INIESTA_CHECKPOINT_DIR` if set,
+machine). First boot preloads `best.pt` from `INKWELL_CHECKPOINT_DIR` if set,
 otherwise the repo root. The status pill in the ribbon shows when the ink is awake.
 
-## The studio, briefly
+## inkwell, briefly
 
 - **The Spark** — your prompt. Three of fourteen built-in spark chips sit in the
   empty page; the die button rolls a fresh one. `⌘/Ctrl + Enter` weaves.
@@ -26,7 +26,7 @@ otherwise the repo root. The status pill in the ribbon shows when the ink is awa
 - **Choose the Ink** — `best.pt` (validation-selected current checkpoint). `model.pt` is an
   optional resume state and is currently absent; when present it carries optimizer baggage
   and wakes slower. Only one model is kept resident at a time; switching evicts the other. To force a
-  checkpoint directory, set `INIESTA_CHECKPOINT_DIR=/path/to/dir`.
+  checkpoint directory, set `INKWELL_CHECKPOINT_DIR=/path/to/dir`.
 - **The Dials** — temperature, top-K, top-P, repetition guard, tale length, seed
   (+ shuffle), a *Tidy ending* vow (never stop mid-word/mid-sentence), and an
   optional *halt phrase* that makes the quill stop before the phrase appears.
@@ -48,9 +48,9 @@ API: `GET /api/status` · `POST /api/generate` (SSE) · `POST /api/cancel` · `P
 
 ## Going to the internet
 
-By default the studio binds `127.0.0.1`. To serve it publicly put it behind a
+By default inkwell binds `127.0.0.1`. To serve it publicly put it behind a
 TLS proxy (Caddy/nginx+basic auth) or run the Docker image and set
-`INIESTA_API_TOKEN` / `INIESTA_ALLOWED_HOSTS` — headers, per-IP rate limits,
+`INKWELL_API_TOKEN` / `INKWELL_ALLOWED_HOSTS` — headers, per-IP rate limits,
 `/healthz`, and an optional bearer gate ship in `server/main.py`. The UI
 accepts the token once as `?token=…`. Full playbook: `../docs/DEPLOY.md`.
 

@@ -1,12 +1,12 @@
-"""iniesta — local story-writing studio for the TinyTale checkpoints.
+"""inkwell — the tinytale writing room.
 
-Run:  ../iniesta/run.sh            (or: python -m uvicorn server.main:app)
+Run:  ../inkwell/run.sh            (or: python -m uvicorn server.main:app)
 
 Production switches (all optional, all documented in ../docs/DEPLOY.md):
-  INIESTA_API_TOKEN     bearer token required for /api/* (except /api/health)
-  INIESTA_RATE_LIMIT    max /api/generate calls per INIESTA_RATE_WINDOW (default 30/60s)
-  INIESTA_RATE_WINDOW   rate-limit window in seconds (default 60)
-  INIESTA_ALLOWED_HOSTS comma-separated Host header allow-list (empty = any)
+  INKWELL_API_TOKEN     bearer token required for /api/* (except /api/health)
+  INKWELL_RATE_LIMIT    max /api/generate calls per INKWELL_RATE_WINDOW (default 30/60s)
+  INKWELL_RATE_WINDOW   rate-limit window in seconds (default 60)
+  INKWELL_ALLOWED_HOSTS comma-separated Host header allow-list (empty = any)
 
 Bind address is chosen by the launcher (run.sh / uvicorn --host / Docker).
 """
@@ -32,12 +32,12 @@ from .engine import ENGINE, MAX_NEW_TOKENS, REPO_ROOT
 
 STATIC_DIR = Path(__file__).resolve().parents[1] / "static"
 
-INIESTA_API_TOKEN = os.environ.get("INIESTA_API_TOKEN", "").strip()
-RATE_LIMIT = int(os.environ.get("INIESTA_RATE_LIMIT", "30"))
-RATE_WINDOW = int(os.environ.get("INIESTA_RATE_WINDOW", "60"))
+INKWELL_API_TOKEN = os.environ.get("INKWELL_API_TOKEN", "").strip()
+RATE_LIMIT = int(os.environ.get("INKWELL_RATE_LIMIT", "30"))
+RATE_WINDOW = int(os.environ.get("INKWELL_RATE_WINDOW", "60"))
 ALLOWED_HOSTS = [
     host.strip().lower()
-    for host in os.environ.get("INIESTA_ALLOWED_HOSTS", "").split(",")
+    for host in os.environ.get("INKWELL_ALLOWED_HOSTS", "").split(",")
     if host.strip()
 ]
 
@@ -93,7 +93,7 @@ def _json_response(status: int, payload: dict, extra_headers: dict[str, str] | N
     return status, headers, body
 
 
-class IniestaASGIMiddleware:
+class InkwellASGIMiddleware:
     """Pure-ASGI envelope: Host allow-list, rate limiting, optional bearer auth,
     and security headers on every response. SSE streams pass through untouched."""
 
@@ -174,16 +174,16 @@ async def lifespan(app: FastAPI):
         except Exception as exc:
             import sys
 
-            print(f"[iniesta] preload of best.pt failed: {exc}", file=sys.stderr)
+            print(f"[inkwell] preload of best.pt failed: {exc}", file=sys.stderr)
 
     threading.Thread(target=preload, daemon=True).start()
     yield
 
 
 app = FastAPI(
-    title="iniesta", version="1.1.0", lifespan=lifespan, docs_url=None, redoc_url=None
+    title="inkwell", version="2.0.0", lifespan=lifespan, docs_url=None, redoc_url=None
 )
-app.add_middleware(IniestaASGIMiddleware, token=INIESTA_API_TOKEN, allowed_hosts=ALLOWED_HOSTS)
+app.add_middleware(InkwellASGIMiddleware, token=INKWELL_API_TOKEN, allowed_hosts=ALLOWED_HOSTS)
 app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
 
 
@@ -205,6 +205,20 @@ class GenerateRequest(BaseModel):
 def index():
     return FileResponse(
         STATIC_DIR / "index.html", headers={"Cache-Control": "no-cache"}
+    )
+
+
+@app.get("/app.js", include_in_schema=False)
+def app_js():
+    return FileResponse(
+        STATIC_DIR / "app.js", headers={"Cache-Control": "no-cache"}
+    )
+
+
+@app.get("/styles.css", include_in_schema=False)
+def styles_css():
+    return FileResponse(
+        STATIC_DIR / "styles.css", headers={"Cache-Control": "no-cache"}
     )
 
 
@@ -252,7 +266,7 @@ def generate(req: GenerateRequest):
     if not ENGINE._busy.acquire(blocking=False):
         raise HTTPException(
             status_code=409,
-            detail="iniesta is still weaving the current tale. Stop it or wait for the ending.",
+            detail="inkwell is still weaving the current tale. Stop it or wait for the ending.",
         )
 
     def event_stream():

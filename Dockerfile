@@ -1,8 +1,8 @@
-# iniesta — CPU-only story studio image.
+# inkwell — CPU-only story studio image.
 # Build from the repo root:
-#   docker build -t iniesta .
+#   docker build -t inkwell .
 # Run (checkpoint mounted read-only at /models):
-#   docker run --rm -p 8020:8020 -v "$PWD:/models:ro" -e INIESTA_CHECKPOINT_DIR=/models iniesta
+#   docker run --rm -p 8020:8020 -v "$PWD:/models:ro" -e INKWELL_CHECKPOINT_DIR=/models inkwell
 # Or without Docker: see docs/DEPLOY.md (systemd + Caddy/nginx).
 
 FROM python:3.12-slim
@@ -17,14 +17,14 @@ WORKDIR /app
 RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1" \
  && pip install "tokenizers>=0.15" "numpy>=1.24"
 
-COPY iniesta/requirements.txt iniesta/requirements.txt
-RUN pip install -r iniesta/requirements.txt
+COPY inkwell/requirements.txt inkwell/requirements.txt
+RUN pip install -r inkwell/requirements.txt
 
 COPY . .
 RUN useradd --create-home --uid 10001 studio && chown -R studio:studio /app
 USER studio
 
-WORKDIR /app/iniesta
+WORKDIR /app/inkwell
 EXPOSE 8020
 
 # start_period is generous: best.pt takes a few seconds to mmap + warm up.

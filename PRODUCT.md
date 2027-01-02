@@ -16,20 +16,20 @@ One primary user: the author of the TinyTale project (this machine), drafting an
 
 ## Product Purpose
 
-**iniesta** is a local story-writing studio for the TinyTale checkpoints in this repository. It loads `best.pt` once, keeps the model warm in memory, and lets the author weave stories through a streaming web interface with direct control over decoding. Success = opening the page, typing a spark of a prompt, and watching a story stream in, then reshaping it with one tap (continue, or re-roll with different dials) without leaving the keyboard much.
+**inkwell** is the tinytale writing room for the checkpoints in this repository. It loads `best.pt` once, keeps the model warm in memory, and lets the author weave stories through a streaming web interface with direct control over decoding. Success = opening the page, typing a spark of a prompt, and watching a story stream in, then reshaping it with one tap (continue, or re-roll with different dials) without leaving the keyboard much.
 
 ## Positioning
 
-Not an API wrapper around a hosted LLM. iniesta runs the author's own ~129M-parameter BPE GPT (24 layers, 640 embd, vocab 8192, block 512) fully offline on this machine's CPU, with the exact checkpoint, tokenizer, and sampling code from this repository. No network, no keys, no tokens leaving the machine.
+Not an API wrapper around a hosted LLM. inkwell runs the author's own ~129M-parameter BPE GPT (24 layers, 640 embd, vocab 8192, block 512) fully offline on this machine's CPU, with the exact checkpoint, tokenizer, and sampling code from this repository. No network, no keys, no tokens leaving the machine.
 
 ## Operating Context
 
 - Runs on the author's Linux box (8 CPU cores, ~6 GB RAM, no GPU visible to torch; `torch 2.15.0+cpu`).
-- CPU inference only; generation is the bottleneck, so the studio is built around one warm model instance and KV-cached decoding.
+- CPU inference only; generation is the bottleneck, so inkwell is built around one warm model instance and KV-cached decoding.
 - Checkpoints: repo-root `best.pt` (~516 MB, current 50k-step run, best validation 3.3106) preferred; `model.pt` is an optional resume-state alternative and currently absent.
 - The training-side environment (Kaggle) is separate; this web environment must not disturb it.
 - Invocation:
-  - web: `iniesta/run.sh`, then a browser tab on a localhost port.
+  - web: `inkwell/run.sh`, then a browser tab on a localhost port.
 
 ## Capabilities and Constraints
 
@@ -40,7 +40,7 @@ Not an API wrapper around a hosted LLM. iniesta runs the author's own ~129M-para
 
 ## Brand Commitments
 
-- Name: **iniesta** (user's choice; lowercase wordmark).
+- Name: **inkwell** (lowercase wordmark; renamed from the codename on 2027-01-02).
 - Visual direction is user-pinned: **storybook whimsy** — playful illustrated children's-book style: brighter colors, rounded shapes, hand-drawn ornaments. The user pinned this explicitly; it outranks any roll or default.
 - Personality: warm, playful, a little magical, but the *controls* stay precise and legible — it is a writing tool first, a storybook second.
 

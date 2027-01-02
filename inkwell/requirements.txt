@@ -1,4 +1,4 @@
-# iniesta runtime deps. torch / tokenizers / numpy come from the system
+# inkwell runtime deps. torch / tokenizers / numpy come from the system
 # site-packages (venv is created with --system-site-packages) because this
 # machine's torch is a CPU build managed by the OS.
 fastapi>=0.110
