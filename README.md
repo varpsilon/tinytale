@@ -2,6 +2,13 @@
 
 a small english story model trained from scratch on public-domain fairy tales, folk tales, myths, children's stories, adventure and school stories — plus a CLI to write with it.
 
+![license: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-green)
+![params: 129M](https://img.shields.io/badge/params-129M-blue)
+![best val loss: 3.3106](https://img.shields.io/badge/best%20val%20loss-3.3106-orange)
+![runs on CPU](https://img.shields.io/badge/runs%20on-CPU-lightgrey)
+
+**the weights live on the Hub →** [varepsilon/tinytale](https://huggingface.co/varepsilon/tinytale) (public, CC0-1.0)
+
 Project layout:
 
 - training/data pipeline and checkpoint format — this repo root
@@ -15,7 +22,7 @@ Project layout:
 | vocab | 8,192-token byte-level BPE |
 | training | 50,000 steps · 204.8M tokens · ~6.8 epochs |
 | best validation | `3.3106` |
-| release checkpoint | not committed — bring your own `best.pt` |
+| release checkpoint | not committed — download from the Hub (below) |
 
 The 56-book base corpus is preserved verbatim and expanded 5.0× with pinned, cleaned, deduplicated Project Gutenberg books (`data/expansion/`).
 
@@ -31,8 +38,10 @@ hf download varepsilon/tinytale best.pt --local-dir .
 One-shot example (root checkpoint):
 
 ```bash
-python3 generate.py "Once upon a time" 400 0.8 40 0.95 1.1 42
+python3 generate.py "Once upon a time" 400 0.9 40 0.95 1.1 33
 ```
+
+That seed is the showcase — best of a 14-candidate sweep. The story it prints: [`samples/halo_seed33.md`](samples/halo_seed33.md).
 
 Livelier sampling, or several takes at once:
 
@@ -42,15 +51,6 @@ python3 generate.py "Once upon a time" --frequency-penalty 0.4 --no-repeat-ngram
 
 Final story is always tidy: trimmed to the last full sentence, never mid-word.
 `--save` with `--variations N` writes `NAME-1.txt ... NAME-N.txt`.
-
-And the showcase — a hand-picked seed with the best showcase output from a
-14-candidate sweep (not typical; see `eval/v1_baseline.json` for base rates):
-
-```bash
-python3 generate.py "Once upon a time" 400 0.9 40 0.95 1.1 33
-```
-
-The story it prints: [`samples/halo_seed33.md`](samples/halo_seed33.md).
 
 ## measured (v1)
 
@@ -74,26 +74,10 @@ Generation-side quality, from `eval/v1_baseline.json` (2027-01-02):
 The honest read: sampled mode never loops, greedy mode always does; almost
 nothing finishes cleanly inside 200 tokens. That is the known cost of this
 experiment — read `samples/v1_smoke.md` for five real outputs. Quality is the
-the next lever is quality, not more docs.
+next lever, not more docs.
 
 Reproduce: `python3 eval.py --checkpoint best.pt --out eval/v1_baseline.json`
 (96 generations · ~40 min CPU) and `python3 bench.py --checkpoint best.pt --out eval/v1_bench.json`.
-
-## train it
-
-On Kaggle 2×T4:
-
-```bash
-git clone https://github.com/varpsilon/tinytale.git
-cd tinytale
-PYTHONUNBUFFERED=1 python3 -m torch.distributed.run --standalone --nproc_per_node=2 train.py
-```
-
-Training builds the token cache from the gzipped split automatically and resumes from `checkpoints_bpe/model.pt` when present. Single GPU fallback:
-
-```bash
-python3 train.py
-```
 
 ## key pieces
 
@@ -106,9 +90,11 @@ python3 train.py
 | `prepare_corpus.py` | expansion pipeline: clean, segment, dedup, select, report |
 | `eval.py` / `bench.py` | generation-quality eval & performance benchmarks (frozen results in `eval/`) |
 | `samples/v1_smoke.md` | five real generations (recorded before the web app was removed) |
+| `samples/halo_seed33.md` | the hand-picked showcase seed and its story |
 | `tokenizer/` | byte-level BPE tokenizer |
 | `data/processed/` | prepared train/val split (gzipped) |
 | `data/expansion/` | pinned candidates, manifests, reports, base snapshot |
+| `data/raw/` | the 284-book source corpus (public domain) |
 
 ## sources & limits
 
