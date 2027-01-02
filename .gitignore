@@ -9,6 +9,7 @@ checkpoints/
 checkpoints_bpe/
 *.pt
 *.pth
+*.meta.json
 
 # Generated token cache
 data/processed/*.bin
