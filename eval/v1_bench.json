@@ -1,0 +1,38 @@
+{
+  "schema": "tinytale-bench/1",
+  "date": "2027-01-02T05:54:02+00:00",
+  "checkpoint": "best.pt",
+  "step": 49750,
+  "val_loss": 3.310554027557373,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "cpu_count": 8,
+  "model": {
+    "params": 128987392,
+    "params_millions": 129.0,
+    "block_size": 512,
+    "n_layer": 24,
+    "n_embd": 640,
+    "vocab_size": 8192
+  },
+  "load_seconds": 1.7,
+  "peak_rss_mb": 1217.8,
+  "benchmark": {
+    "prompt": "Once upon a time",
+    "max_new_tokens": 200,
+    "runs": {
+      "greedy": {
+        "elapsed_s": 7.83,
+        "tok_per_s": 25.5,
+        "new_tokens": 200,
+        "finish_reason": "length"
+      },
+      "sampled": {
+        "elapsed_s": 8.16,
+        "tok_per_s": 24.5,
+        "new_tokens": 200,
+        "finish_reason": "length"
+      }
+    }
+  }
+}
