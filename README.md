@@ -22,7 +22,7 @@ Project layout:
 | vocab | 8,192-token byte-level BPE |
 | training | 50,000 steps · 204.8M tokens · ~6.8 epochs |
 | best validation | `3.3106` |
-| release checkpoint | not committed — download from the Hub (below) |
+| release checkpoint | [varepsilon/tinytale](https://huggingface.co/varepsilon/tinytale) (public, CC0-1.0) |
 
 The 56-book base corpus is preserved verbatim and expanded 5.0× with pinned, cleaned, deduplicated Project Gutenberg books (`data/expansion/`).
 
