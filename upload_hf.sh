@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REPO_ID="${1:-varpsilon/tinytale}"
+REPO_ID="${1:-varepsilon/tinytale}"
 
 echo "· repo: $REPO_ID (model, public unless it exists)"
 hf repos create "$REPO_ID" --type model --public --exist-ok
