@@ -73,7 +73,7 @@ Generation-side quality, from `eval/v1_baseline.json` (2027-01-02):
 The honest read: sampled mode never loops, greedy mode always does; almost
 nothing finishes cleanly inside 200 tokens. That is the known cost of this
 experiment — read `samples/v1_smoke.md` for five real outputs. Quality is the
-next lever (see ROADMAP.md), not more docs.
+the next lever is quality, not more docs.
 
 Reproduce: `python3 eval.py --checkpoint best.pt --out eval/v1_baseline.json`
 (96 generations · ~40 min CPU) and `python3 bench.py --checkpoint best.pt --out eval/v1_bench.json`.
